@@ -86,8 +86,8 @@ CAMEL_LOWER_UPPER = re.compile(r"([a-z0-9])([A-Z])")
 CAMEL_ACRONYM = re.compile(r"([A-Z])([A-Z][a-z])")
 
 
-# The project's own public address holds the owner's account name on purpose; nothing else may.
-PUBLIC_REPO = re.compile(r"(?<![\w-])prix0007/bullmastiff(?![\w-])")
+# The project's own public addresses (repository and website) hold the owner's account name on purpose; nothing else may.
+PUBLIC_REPO = re.compile(r"(?<![\w-])(?:prix0007/bullmastiff|prix0007.github.io/bullmastiff)(?![\w-])")
 
 
 def sha(s):

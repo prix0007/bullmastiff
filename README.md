@@ -2,6 +2,8 @@
 
 <img src="frontend/public/logo.svg" width="96" alt="Bullmastiff logo: a bullmastiff head on a dark tile">
 
+**[Website](https://prix0007.github.io/bullmastiff/)** · **[Download for Mac](https://github.com/prix0007/bullmastiff/releases/latest)** · **[User guide](docs/user-guide.md)**
+
 Bullmastiff is a desktop app for your job search. It finds jobs, ranks them against your profile, tailors your resume to each one (and checks the keywords in the real PDF), drafts cover letters, application answers and interview prep, and tracks every application through outreach, replies and offers.
 
 It runs only on your computer. There is no Bullmastiff server and no account with us: your data stays in a folder on your Mac, and the app talks only to the services you connect (Claude for writing help, your Gmail for email, and job boards). It never invents experience: everything it writes comes from your own profile, and what a job asks for that your profile lacks is shown as a gap.

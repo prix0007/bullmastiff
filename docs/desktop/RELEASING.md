@@ -10,6 +10,7 @@ Automatic updates are not set up yet, so people update by downloading the newer 
 2. Actions → **dmg** → **Run workflow** on `main`. Download the signed DMG and `SHA256SUMS` from the run page.
 3. Open the DMG on a Mac and start the app. There must be no warning.
 4. `gh release create v0.1.0 --target main --notes-file NOTES.md Bullmastiff_0.1.0_universal.dmg SHA256SUMS tectonic-0.17.0-source.tar.gz`
+5. In `site/index.html`, update the download link, version and size. Pushing to `main` publishes the [website](https://prix0007.github.io/bullmastiff/).
 
 The Tectonic source archive must be on every release: the app bundles Tectonic, which contains GPL code. Download it from the tag in `desktop/sidecars.lock`.
 
