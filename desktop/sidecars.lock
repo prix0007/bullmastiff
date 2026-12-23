@@ -1,0 +1,11 @@
+# Sidecar binaries bundled with the desktop app (desktop-shell-macos D6), fetched and verified by
+# scripts/fetch-sidecars.sh. One line per target: name version target url sha256.
+#
+# The SHA-256 values are the archive digests GitHub publishes for the upstream release assets
+# (tectonic@0.17.0), re-checked locally on download. To bump: update all columns from the new
+# release's asset digests, run the script, and build.
+#
+# poppler / pdftotext (GPL) is deliberately NOT here. The portable PDF text reader is Pdfium,
+# pinned in desktop/pdfium.lock (desktop-core-portable D6).
+tectonic 0.17.0 aarch64-apple-darwin https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-aarch64-apple-darwin.tar.gz a3f1cac7c5678f01661a92212f58480ae3b0634115d880dbc59e2953ded45667
+tectonic 0.17.0 x86_64-apple-darwin https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-apple-darwin.tar.gz 7c90ef5b6ddb1eb1937e4337add5237b79338e4b9676459fa91187d24d6cdf80

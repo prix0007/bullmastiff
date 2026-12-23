@@ -1,0 +1,40 @@
+Senior Data Analyst - Example Corp (Remote, US)
+
+About Example Corp
+Example Corp is a fictional company used in this project's tests. We sell subscription software to small retailers and help them understand their sales, stock and customers.
+
+The team
+You will join the central analytics team of six analysts and two analytics engineers. We support finance, operations and product with reporting, analysis and experiments.
+
+The role
+We are looking for a Senior Data Analyst to own the reporting that finance and operations rely on, and to raise the bar for how the company answers questions with data.
+
+Responsibilities
+- Own core business dashboards in Looker and keep them accurate, fast and easy to read.
+- Write clear, well-tested SQL and build data models in dbt on our PostgreSQL warehouse.
+- Design and analyse A/B tests with product managers, and write up the results for a non-technical audience.
+- Build forecasting and cohort analyses that feed planning and budgeting.
+- Add data quality checks and help automate recurring reports in Python.
+- Mentor junior analysts and review their SQL.
+- Partner with stakeholders across finance, operations and product, and communicate findings clearly.
+
+Requirements
+- 4+ years of experience as a data analyst or in a similar analytics role.
+- Expert SQL and solid Python (pandas).
+- Experience with dbt and a BI tool such as Looker.
+- A strong grounding in statistics and A/B testing.
+- Experience with data visualization and building dashboards people use.
+- Strong communication skills.
+
+Nice to have
+- Experience with Airflow or another scheduler.
+- Familiarity with Tableau or Power BI.
+- Experience with Snowflake.
+
+Benefits
+- Remote-first, with a yearly team week.
+- Health, dental and vision cover.
+- A learning budget for courses and conferences.
+
+Equal opportunity
+Example Corp is an equal opportunity employer. We value diversity and do not discriminate on the basis of race, religion, gender, age, disability or veteran status. Read our privacy notice to learn how we handle applicant data.

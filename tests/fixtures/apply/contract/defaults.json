@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "work_authorized": true,
+  "needs_sponsorship": false,
+  "notice_period": "4 weeks",
+  "salary_expectation": null,
+  "eeo": {
+    "gender": null,
+    "race": null,
+    "hispanic_latino": null,
+    "veteran": "decline",
+    "disability": {
+      "label": "I do not want to answer"
+    }
+  }
+}

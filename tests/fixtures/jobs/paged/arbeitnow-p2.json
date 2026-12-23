@@ -1,0 +1,42 @@
+{
+ "data": [
+  {
+   "slug": "a1",
+   "company_name": "Paged Alpha Demo",
+   "title": "Frontend Engineer",
+   "description": "<p>Paged Alpha Demo builds React and TypeScript interfaces with Next.js. Fictional listing for the paging tests.</p>",
+   "remote": true,
+   "url": "https://www.arbeitnow.com/jobs/companies/demo/a1",
+   "tags": [
+    "Engineering"
+   ],
+   "job_types": [
+    "full time"
+   ],
+   "location": "Remote",
+   "created_at": 1796300000
+  },
+  {
+   "slug": "a3",
+   "company_name": "Paged Gamma Demo",
+   "title": "Senior Frontend Engineer",
+   "description": "<p>Paged Gamma Demo builds React and TypeScript interfaces with Next.js. Fictional listing for the paging tests.</p>",
+   "remote": true,
+   "url": "https://www.arbeitnow.com/jobs/companies/demo/a3",
+   "tags": [
+    "Engineering"
+   ],
+   "job_types": [
+    "full time"
+   ],
+   "location": "Remote",
+   "created_at": 1796300000
+  }
+ ],
+ "links": {
+  "next": "https://www.arbeitnow.com/api/job-board-api?page=3"
+ },
+ "meta": {
+  "current_page": 2
+ }
+}

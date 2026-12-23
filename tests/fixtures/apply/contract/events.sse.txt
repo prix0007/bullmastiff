@@ -1,0 +1,26 @@
+id: 1
+event: apply
+data: {"seq":1,"session_id":"ap-1765100000000-3fa9c1","type":"snapshot","state":"detecting","step":"Starting the browser","progress":null,"review_rev":0,"at_ms":1765100000000}
+
+id: 2
+event: apply
+data: {"seq":2,"session_id":"ap-1765100000000-3fa9c1","type":"state","state":"opening","step":"Opening the listing","progress":null,"review_rev":0,"at_ms":1765100001800}
+
+id: 3
+event: apply
+data: {"seq":3,"session_id":"ap-1765100000000-3fa9c1","type":"state","state":"filling","step":"Reading the form","progress":{"done":0,"total":15},"review_rev":0,"at_ms":1765100003100}
+
+id: 4
+event: apply
+data: {"seq":4,"session_id":"ap-1765100000000-3fa9c1","type":"progress","state":"filling","step":"Filling 4 of 15 fields","progress":{"done":4,"total":15},"review_rev":0,"at_ms":1765100004000}
+
+id: 24
+event: apply
+data: {"seq":24,"session_id":"ap-1765100000000-3fa9c1","type":"review","state":"needs_input","step":"2 fields need you","progress":{"done":15,"total":15},"review_rev":2,"at_ms":1765100009000}
+
+id: 31
+event: apply
+data: {"seq":31,"session_id":"ap-1765100000000-3fa9c1","type":"done","state":"submitted","step":"Application sent","progress":null,"review_rev":3,"at_ms":1765100063000}
+
+: ping
+

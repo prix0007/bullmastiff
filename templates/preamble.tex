@@ -1,0 +1,89 @@
+% Preamble derived from the original main.tex. Generated body is appended by the `resume` tool.
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{iftex}
+% ATS: make every glyph map to real Unicode text so parsers can extract it.
+\ifXeTeX
+  \usepackage{fontspec}          % Latin Modern OpenType: Unicode-native text layer
+\else\ifLuaTeX
+  \usepackage{fontspec}
+\else
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi\fi
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\hypersetup{pdftitle={@@PDF_TITLE@@}, pdfauthor={@@PDF_AUTHOR@@}, pdfsubject={Resume}, pdfkeywords={@@PDF_KEYWORDS@@}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+% ATS: never hyphenate words across lines (a split keyword is a missed keyword).
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% Page-count probe read back by the tool to keep the resume within the page limit. \clearpage
+% first ships out what is still waiting (a last section that spills onto a new page), then the page
+% counter is one past the last page.
+\newcommand{\resumepages}[1]{}
+\makeatletter
+\AtEndDocument{\clearpage\immediate\write\@mainaux{\string\resumepages{\the\numexpr\value{page}-1\relax}}}
+\makeatother

@@ -1,0 +1,23 @@
+Senior Frontend Engineer
+Who are we?
+Contoso builds payroll software used by 40,000 companies. We are a remote-first team behind Python-powered data science research.
+About the role
+Contoso is hiring a Senior Frontend Engineer to lead the web checkout.
+What you'll do
+- Own the Next.js checkout and its performance budgets
+- Build components in React with TypeScript
+- Review code and mentor engineers
+What you bring
+- 5+ years building web apps with React
+- Strong CSS and accessibility skills
+Nice to have
+- Playwright
+Perks
+- Annual AWS and Kubernetes conference budget
+- Home office stipend
+Compensation
+The salary range is $150,000 - $180,000 USD per year.
+Diversity & Inclusion
+Contoso welcomes veterans and people of every background. We provide reasonable accommodation and protect applicant privacy.
+Apply now
+Similar jobs

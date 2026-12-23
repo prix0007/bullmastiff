@@ -1,0 +1,20 @@
+{
+  "q": "\"design system\" react OR vue sr frontend -angular",
+  "location": null,
+  "remote_only": false,
+  "filters": {
+    "posted_within": "7d",
+    "salary_floor": { "amount": 2500000, "currency": "INR" },
+    "salary_required": false,
+    "work_modes": ["remote", "hybrid"],
+    "employment_types": ["full_time"],
+    "seniority_min": "mid",
+    "seniority_max": "staff",
+    "visa_sponsorship": false,
+    "must_have_keywords": ["typescript"],
+    "exclude_keywords": ["php"],
+    "sources": [],
+    "hide_ineligible": true
+  },
+  "rerank": "auto"
+}

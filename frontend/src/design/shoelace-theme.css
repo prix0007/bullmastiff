@@ -1,0 +1,91 @@
+/*
+ * Shoelace's dark theme, re-pointed at our tokens so its primitives look like the kit.
+ * Unlayered on purpose: Shoelace's own dark.css is unlayered, and this file is imported after it.
+ */
+:root.sl-theme-dark,
+.sl-theme-dark {
+  --sl-font-sans: var(--font);
+  --sl-font-mono: var(--font);
+  --sl-font-size-2x-small: var(--fs-xs);
+  --sl-font-size-x-small: var(--fs-xs);
+  --sl-font-size-small: var(--fs-sm);
+  --sl-font-size-medium: var(--fs-md);
+  --sl-font-size-large: var(--fs-lg);
+  --sl-font-size-x-large: var(--fs-xl);
+  --sl-font-size-2x-large: var(--fs-2xl);
+  --sl-spacing-3x-small: var(--sp-1);
+  --sl-spacing-2x-small: var(--sp-1);
+  --sl-spacing-x-small: var(--sp-2);
+  --sl-spacing-small: var(--sp-3);
+  --sl-spacing-medium: var(--sp-4);
+  --sl-spacing-large: var(--sp-6);
+  --sl-spacing-x-large: var(--sp-8);
+  --sl-border-radius-small: var(--radius-sm);
+  --sl-border-radius-medium: var(--radius);
+  --sl-border-radius-large: var(--radius-lg);
+  --sl-input-height-small: var(--ctl-sm);
+  --sl-input-height-medium: var(--ctl-md);
+  --sl-input-height-large: var(--ctl-lg);
+  --sl-panel-background-color: var(--panel);
+  --sl-panel-border-color: var(--line);
+  --sl-input-background-color: var(--panel-2);
+  --sl-input-border-color: var(--line-2);
+  --sl-input-color: var(--text);
+  --sl-color-primary-600: var(--accent);
+  --sl-color-primary-500: var(--accent);
+  --sl-color-primary-700: var(--accent);
+  --sl-color-danger-600: var(--bad);
+  --sl-color-success-600: var(--ok);
+  --sl-color-warning-600: var(--warn);
+  /* One focus treatment (polish D5): Shoelace draws its ring as an outline, like --focus-outline. */
+  --sl-focus-ring-color: var(--focus-color);
+  --sl-focus-ring-style: solid;
+  --sl-focus-ring-width: var(--focus-width);
+  --sl-focus-ring: var(--focus-outline);
+  --sl-focus-ring-offset: var(--focus-outline-offset);
+  --sl-input-border-color-hover: var(--accent);
+  --sl-input-border-color-focus: var(--accent);
+  --sl-input-focus-ring-color: var(--focus-color);
+  --sl-input-focus-ring-offset: 0;
+  --sl-input-label-color: var(--text);
+  --sl-input-help-text-color: var(--muted);
+  --sl-input-placeholder-color: var(--muted);
+  --sl-overlay-background-color: var(--scrim);
+  --sl-shadow-medium: var(--elev-2);
+  --sl-shadow-large: var(--elev-2);
+  --sl-shadow-x-large: var(--elev-3);
+  --sl-tooltip-background-color: var(--panel-3);
+  --sl-tooltip-color: var(--text);
+  --sl-tooltip-font-size: var(--fs-sm);
+  --sl-tooltip-border-radius: var(--radius);
+  --sl-tooltip-padding: var(--sp-1) var(--sp-2);
+  --sl-z-index-dropdown: var(--z-popover);
+  --sl-z-index-tooltip: var(--z-popover);
+  --sl-transition-fast: var(--dur-fast);
+  --sl-transition-medium: var(--dur);
+}
+
+/* A dialog's title is the modal standard's sentence-case fs-lg heading (polish p7; it replaced the
+   round 8 V6 panel heading). The full Shoelace part
+   theme (menus, selects, radios, switches, badges, tooltips, dialogs) is components/sl-parts.ts: it is in
+   controlStyles for shadow roots and adopted by the document in setupShoelace(). These dialog rules stay
+   here too so every light-DOM sl-dialog gets them even before setup runs (polish D8). */
+sl-dialog {
+  --width: var(--dialog-w);
+}
+sl-dialog::part(title) {
+  padding-bottom: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-strong);
+  letter-spacing: normal;
+  text-transform: none;
+}
+sl-dialog::part(body) {
+  padding-top: var(--sp-2);
+}
+sl-dialog::part(footer) {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}

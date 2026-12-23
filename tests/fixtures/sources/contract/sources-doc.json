@@ -1,0 +1,37 @@
+{
+  "basics": {
+    "name": "Your Name",
+    "email": "you@example.com",
+    "phone": "",
+    "location": null
+  },
+  "links": {
+    "linkedin": null,
+    "github": null,
+    "x": null,
+    "portfolio": {
+      "label": "jordan.example.com",
+      "url": "https://jordan.example.com",
+      "valid": true
+    },
+    "other": [
+      {
+        "label": "blog.example.com",
+        "url": "http://blog.example.com",
+        "valid": false
+      }
+    ]
+  },
+  "imports": [
+    {
+      "id": "imp-1765065600000-a1b2c3",
+      "file_name": "demo-resume.pdf",
+      "kind": "pdf",
+      "size": 24816,
+      "uploaded_ms": 1765065600000,
+      "chars": 905,
+      "pages": 1
+    }
+  ],
+  "profile_rev": "3f9a1c0d5e7b2a64"
+}

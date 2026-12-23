@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "boot",
+  "description": "The bundled boot page only (local app origin): ask for the session URL, retry a failed start, open the logs folder. The HUD's own origin gets no capability, so script there cannot call the shell.",
+  "windows": ["main"],
+  "permissions": ["allow-get-server-url", "allow-retry-start", "allow-open-logs"]
+}

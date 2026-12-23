@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id": "1a2b3c4d5e6f7081",
+      "title": "Senior Frontend Engineer",
+      "company": "Harbor Analytics",
+      "location": "Remote (EU)",
+      "remote": true,
+      "url": "https://boards.example.com/harbor/jobs/41",
+      "source": "Remotive",
+      "posted": "2026-11-28",
+      "tags": ["react", "typescript"],
+      "description": "Build the analytics dashboard in React and TypeScript.",
+      "fit": 78.5,
+      "matched": ["React", "TypeScript"],
+      "signals": 9
+    },
+    {
+      "id": "8f7e6d5c4b3a2910",
+      "title": "Frontend Developer",
+      "company": "Quill Labs",
+      "location": "Berlin",
+      "remote": false,
+      "url": "https://boards.example.com/quill/jobs/7",
+      "source": "Arbeitnow",
+      "posted": null,
+      "tags": [],
+      "description": "Vue and TypeScript product work.",
+      "fit": 52.0,
+      "matched": ["TypeScript"],
+      "signals": 5
+    }
+  ]
+}

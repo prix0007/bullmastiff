@@ -1,0 +1,8 @@
+{
+  "target": "profile_item",
+  "preset": "quantify",
+  "custom": null,
+  "item_id": "exp/0/b/1",
+  "expected": "Built the wallet SDK used by 3 teams",
+  "app_id": null
+}

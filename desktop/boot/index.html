@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Bullmastiff</title>
+  <link rel="stylesheet" href="boot.css">
+  <script src="boot.js" defer></script>
+</head>
+<body>
+  <main>
+    <img class="logo" src="logo.svg" alt="" width="56" height="56">
+
+    <section id="starting" aria-labelledby="starting-title" aria-busy="true">
+      <h1 id="starting-title" tabindex="-1">Starting…</h1>
+      <div class="spinner" role="progressbar" aria-label="Starting Bullmastiff"></div>
+      <p class="hint" id="slow" hidden>Still starting. The first launch takes a little longer.</p>
+    </section>
+
+    <section id="failed" aria-labelledby="failed-title" hidden>
+      <h1 id="failed-title" tabindex="-1">Bullmastiff couldn't start.</h1>
+      <p class="reason" id="reason" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="retry" class="primary">Retry</button>
+        <button type="button" id="logs" class="secondary">Open logs</button>
+      </div>
+      <p class="hint" id="logs-note" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

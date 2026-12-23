@@ -1,0 +1,251 @@
+# Master profile: the single source of truth for every tailored resume.
+#
+# FICTIONAL test profile (Jordan Sample, a data analyst in Springfield): every name, employer,
+# product, metric, contact and link here is made up (example.com / example.org, a 555 phone).
+# Never put real personal data in this file; scripts/check-personal-data.py
+# (tests/personal_data.rs) fails the build if it appears in tracked files.
+#
+# Write plain text. The tool escapes LaTeX for you (%, &, $, #, _ are safe).
+#   **bold**            -> \textbf{bold}
+#   [label](https://..) -> clickable underlined link
+#
+#   boost = N   -> base score so key achievements survive short JDs
+#
+# Keep MORE bullets here than fit on a page. For each job the tool picks the
+# most relevant ones (up to max_bullets per role) and trims until it fits the page limit.
+#   pin = true  -> always included
+#   tags        -> extra keywords that count toward relevance but are not printed
+
+# One is chosen per job (the best keyword match), unless --headline is passed.
+headlines = [
+  "Data Analyst (SQL, Python, dbt, Looker)",
+  "Senior Data Analyst (SQL, Python, dbt, Statistics)",
+  "Analytics Engineer (SQL, dbt, Python, PostgreSQL)",
+  "Data Analyst (Dashboards: React, TypeScript, D3.js)",
+  "Product Analyst (SQL, A/B Testing, Statistics, Python)",
+]
+
+certifications = "**dbt Fundamentals**, Example Academy (Jan--Mar 2023) | **Applied Statistics**, Example Academy (Sep--Dec 2022)"
+
+[basics]
+name = "Jordan Sample"
+first_name = "Jordan"
+phone = "+1 555 0100"
+email = "jordan.sample@example.com"
+links = [
+  { label = "example.com/in/jordan-sample", url = "https://example.com/in/jordan-sample" },
+  { label = "example.org/jordan-sample", url = "https://example.org/jordan-sample" },
+  { label = "jordan-sample.example.org", url = "https://jordan-sample.example.org" },
+]
+
+[layout]
+max_pages = 2
+max_projects = 3
+
+[[summaries]]
+text = "Data Analyst with 5 years of experience turning messy business data into clear answers with SQL, Python, dbt and Looker. Owns Ledgerline dashboards, the reporting suite finance and operations teams open every morning, with strong foundations in statistics, data modeling, data visualization and stakeholder communication. Uses AI-assisted development (Claude Code, Copilot) daily."
+
+[[summaries]]
+text = "Senior Data Analyst with 5 years of experience across analytics, forecasting and reporting in SQL, Python and dbt on PostgreSQL. Leads analytics for Ledgerline dashboards at Northwind Analytics, covering data modeling, data quality tests, CI/CD and self-serve Looker explores. Built Basketwise forecasting for a retail chain and shipped it to weekly planning."
+
+[[summaries]]
+text = "Analytics Engineer with 5 years of experience building reliable data pipelines and models in SQL, dbt and Python. Cut report refresh time from 40 to 12 minutes, added automated data quality tests to every model, and documented a shared metrics layer. Comfortable owning work end to end, from raw tables to the dashboard a manager reads."
+
+[[summaries]]
+text = "Data Analyst with 5 years of experience who also builds the dashboards people use: interactive data visualization in React, TypeScript and D3.js on top of SQL and dbt models. Leads Ledgerline dashboards, shipping user-facing reports end to end, and built Tidepool, a small open-data notebook, solo."
+
+[[summaries]]
+text = "Product Analyst with 5 years of experience in experimentation and statistics: A/B testing, cohort analysis, forecasting and clear write-ups for product teams. Strong in SQL, Python and Looker, with hands-on dbt and PostgreSQL. Uses AI-assisted development daily."
+
+[[skills]]
+category = "Languages"
+items = ["SQL", "Python", "JavaScript", "TypeScript", "HTML5", "CSS3"]
+
+[[skills]]
+category = "Analytics"
+items = ["dbt", "Looker", "statistics (regression, hypothesis testing, time series)", "A/B testing", "forecasting", "cohort analysis", "data modeling", "data visualization", "pandas", "Jupyter", "Excel", "data quality"]
+
+[[skills]]
+category = "Dashboards & Web"
+items = ["React", "D3.js", "Vite", "Recharts", "responsive design", "accessibility (a11y, WCAG)"]
+
+[[skills]]
+category = "Testing"
+items = ["pytest", "dbt tests", "Playwright", "unit testing", "data validation"]
+
+[[skills]]
+category = "Data platforms & APIs"
+items = ["PostgreSQL", "PostgreSQL 16", "BigQuery", "Airflow", "Airflow 2", "REST APIs", "Node.js"]
+
+[[skills]]
+category = "AI & LLMs"
+items = ["Claude Code", "GitHub Copilot", "ChatGPT", "AI-assisted development", "Anthropic API", "prompt engineering"]
+
+[[skills]]
+category = "DevOps & Cloud"
+items = ["Git", "GitHub Actions (CI/CD)", "Docker", "AWS (S3, Lambda)", "Agile/Scrum"]
+
+# ----------------------------------------------------------------- EXPERIENCE
+[[experience]]
+title = "Senior Data Analyst"
+company = "Northwind Analytics"
+location = "Springfield, USA"
+dates = "April 2024 -- Present"
+max_bullets = 8
+tech = ["SQL", "Python", "dbt", "Looker", "PostgreSQL 16", "BigQuery", "Airflow 2", "React", "TypeScript", "D3.js", "Docker", "GitHub Actions"]
+
+  [[experience.bullets]]
+  pin = true
+  text = "Lead analytics for **Ledgerline dashboards**, the reporting suite that finance and operations teams at Northwind Analytics open every morning; also delivered as a **white-label** report pack for partner clients"
+  tags = ["ownership", "leadership", "production", "reporting", "business intelligence"]
+
+  [[experience.bullets]]
+  boost = 4
+  text = "Rebuilt the Ledgerline reporting layer as **dbt** models on **PostgreSQL 16**: replaced 30 hand-run SQL scripts with tested, documented models and a shared metrics layer that every dashboard reads"
+  tags = ["data modeling", "ELT", "ETL", "data warehouse", "migration", "architecture", "metrics layer"]
+
+  [[experience.bullets]]
+  boost = 3
+  text = "Cut report refresh time from **40 to 12 minutes** by tuning query performance: heavy joins moved into incremental dbt models and new indexes, so morning dashboards are ready before the first meeting"
+  tags = ["performance", "optimization", "SQL tuning", "incremental models", "query performance"]
+
+  [[experience.bullets]]
+  text = "Reduced the monthly close report from **3 days to 1 day** by automating reconciliation checks in Python and scheduling them in **Airflow 2**"
+  tags = ["automation", "Python", "Airflow", "scheduling", "finance", "reporting"]
+
+  [[experience.bullets]]
+  text = "Built self-serve **Looker** explores with clear field descriptions and saved views, cutting ad hoc data requests to the team by about half"
+  tags = ["self-serve analytics", "Looker", "LookML", "business intelligence", "stakeholders"]
+
+  [[experience.bullets]]
+  boost = 2
+  text = "Added **automated data quality tests** to every dbt model (240 checks for uniqueness, freshness and accepted values) and gated pull requests on them in CI with **GitHub Actions**, catching broken source data before it reached a dashboard"
+  tags = ["testing", "data quality", "CI/CD", "GitHub Actions", "quality", "reliability", "data validation"]
+
+  [[experience.bullets]]
+  text = "Packaged the analytics toolchain in a small **Docker** image so new analysts run the same dbt and Python versions on day one"
+  tags = ["DevOps", "Docker", "developer experience", "onboarding"]
+
+  [[experience.bullets]]
+  text = "Kept customer data safe in reports: masked personal fields in shared models, scoped Looker access by team, and documented what each dashboard may show"
+  tags = ["privacy", "security", "data governance", "access control", "compliance"]
+
+  [[experience.bullets]]
+  boost = 2
+  text = "Designed and ran **A/B tests** for the pricing page with product managers, wrote the analysis plans and read-outs, and set a shared rule for sample size and stopping"
+  tags = ["experimentation", "A/B testing", "statistics", "product analytics", "hypothesis testing"]
+
+  [[experience.bullets]]
+  text = "Built interactive **data visualization** pages for Ledgerline in **React**, **TypeScript** and **D3.js**: a cash-flow explorer, cohort charts and a drill-down table for operations leads"
+  tags = ["data visualization", "charts", "dashboard", "frontend", "React", "D3.js", "user-facing"]
+
+  [[experience.bullets]]
+  text = "Wrote cohort and retention analyses in SQL and pandas that shaped the onboarding roadmap for the next two quarters"
+  tags = ["cohort analysis", "retention", "product analytics", "pandas", "insights"]
+
+  [[experience.bullets]]
+  text = "Co-wrote a **metrics dictionary** and its documentation with finance and product so revenue, churn and active users mean the same thing in every report"
+  tags = ["metrics", "documentation", "stakeholders", "collaboration", "data governance"]
+
+  [[experience.bullets]]
+  text = "Fixed accessibility issues across the dashboards, including colour-blind-unsafe palettes, filters that needed a mouse, and chart titles that only made sense to analysts"
+  tags = ["accessibility", "a11y", "WCAG", "data visualization", "UX"]
+
+  [[experience.bullets]]
+  text = "Use AI coding assistants (**Claude Code**) for SQL review and test scaffolding, with a checklist so every generated query is read and tested before it ships"
+  tags = ["AI", "LLM", "AI-assisted development", "developer productivity", "Copilot"]
+
+  [[experience.bullets]]
+  text = "Mentor two junior analysts through weekly SQL reviews and pairing; run the team's analytics office hours"
+  tags = ["mentoring", "mentorship", "leadership", "senior", "team lead", "collaboration", "communication"]
+
+[[experience]]
+title = "Data Analyst"
+company = "Northwind Analytics"
+location = "Springfield, USA"
+dates = "January 2023 -- March 2024"
+max_bullets = 3
+tech = ["SQL", "Python", "Looker", "Excel", "pandas", "Git"]
+
+  [[experience.bullets]]
+  pin = true
+  text = "Delivered **120+ reporting requests** in 12 months for finance and operations, from one-off SQL pulls to recurring Looker dashboards"
+  tags = ["productivity", "delivery", "reporting", "stakeholders"]
+
+  [[experience.bullets]]
+  text = "Built the first version of Ledgerline's revenue dashboard and its weekly email summary in Looker"
+  tags = ["dashboard", "reporting", "Looker", "business intelligence"]
+
+  [[experience.bullets]]
+  text = "Moved a set of spreadsheet reports into version-controlled SQL with Git, with a short guide for the next analyst"
+  tags = ["Git", "documentation", "Excel", "migration"]
+
+[[experience]]
+title = "Junior Data Analyst"
+company = "Contoso Retail"
+location = "Springfield, USA"
+dates = "July 2022 -- December 2022"
+max_bullets = 2
+tech = ["SQL", "Python", "Excel", "forecasting"]
+
+  [[experience.bullets]]
+  text = "Built **Basketwise forecasting**, a weekly demand forecast per store and product group in Python, now used in the weekly planning meeting"
+  tags = ["forecasting", "time series", "Python", "retail", "demand planning"]
+
+  [[experience.bullets]]
+  text = "Cleaned and joined point-of-sale and stock data for **18 stores** into one SQL table the buying team could query"
+  tags = ["data cleaning", "SQL", "retail", "data integration"]
+
+[[experience]]
+title = "Analytics Intern"
+company = "Contoso Retail Ltd"
+location = "Springfield, USA"
+dates = "August 2021 -- June 2022"
+max_bullets = 2
+tech = ["Excel", "SQL", "R"]
+
+  [[experience.bullets]]
+  text = "Analysed loyalty card data in R for the marketing team, delivering **6 campaign read-outs in 3 months**"
+  tags = ["marketing analytics", "R", "statistics", "reporting"]
+
+  [[experience.bullets]]
+  text = "Built a store-level **Excel** model for staffing hours and presented it to regional managers"
+  tags = ["Excel", "modeling", "presentation", "communication"]
+
+# ------------------------------------------------------------------- PROJECTS
+[[projects]]
+name = "Tidepool"
+stack = "Python, Jupyter, DuckDB, D3.js"
+dates = "February 2026 -- Present"
+tags = ["open data", "notebook", "data visualization", "Python", "side project", "founder", "product", "AI", "LLM", "Anthropic", "Claude"]
+bullets = [
+  "Creator of [tidepool.example.com](https://tidepool.example.com): a small **open-data notebook** that turns public city datasets into readable charts, with an LLM helper that drafts chart captions from the data",
+  "Built it solo: Python and Jupyter for the analysis, DuckDB for storage, a JavaScript front end in HTML, CSS and D3.js built with Vite, and caption drafts through the **Anthropic API** with prompt caching",
+  "Privacy-first by design: only public datasets, no accounts and no tracking",
+]
+
+[[projects]]
+name = "Sample Transit Board"
+stack = "SQL, PostgreSQL, Looker"
+dates = "February 2025 -- July 2025"
+tags = ["dashboard", "SQL", "public data", "transport"]
+bullets = [
+  "Built a public dashboard ([queries](https://example.org/jordan-sample/transit-sql), [notes](https://example.org/jordan-sample/transit-notes)) of sample bus on-time data with PostgreSQL and Looker",
+]
+
+[[projects]]
+name = "Pantry Planner"
+stack = "Python, pandas, SQLite"
+dates = "May 2024 -- August 2024"
+tags = ["Python", "forecasting", "pandas", "data pipeline", "database"]
+bullets = [
+  "Small weekly grocery forecast ([source](https://example.org/jordan-sample/pantry-planner)) that learns from past receipts stored in SQLite",
+]
+
+# ------------------------------------------------------------------ EDUCATION
+[[education]]
+school = "Example State University"
+location = "Springfield, USA"
+degree = "Bachelor of Science in Statistics, GPA: 3.6"
+dates = "August 2018 -- May 2022"
+bullets = ["Served as treasurer of the student statistics club, 2020--21"]

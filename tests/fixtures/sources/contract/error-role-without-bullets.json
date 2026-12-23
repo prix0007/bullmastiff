@@ -1,0 +1,5 @@
+{
+  "error": "Tick at least one bullet, or untick this role.",
+  "code": "role_without_bullets",
+  "field": "p9"
+}

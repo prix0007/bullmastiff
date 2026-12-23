@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>We Work Remotely: Programming Jobs</title>
+    <link>https://weworkremotely.com/categories/remote-programming-jobs</link>
+    <description>We Work Remotely: Programming Jobs</description>
+    <item>
+      <title>Ferrous Labs: Rust Backend Engineer</title>
+      <region>Anywhere in the World</region>
+      <country>Anywhere in the World</country>
+      <skills>Rust, PostgreSQL</skills>
+      <category>Back-End Programming</category>
+      <type>Full-Time</type>
+      <description><![CDATA[<p>Build our <strong>Rust</strong> services, PostgreSQL storage &amp; WebAssembly tooling.</p>]]></description>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0000</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/ferrous-labs-rust-backend-engineer</guid>
+      <link>https://weworkremotely.com/remote-jobs/ferrous-labs-rust-backend-engineer</link>
+    </item>
+    <item>
+      <title>Chainlight: Senior Web3 Frontend Engineer</title>
+      <region>Anywhere in the World</region>
+      <category>Front-End Programming</category>
+      <type>Full-Time</type>
+      <description>&lt;p&gt;Ship wallet flows with Next.js, wagmi and Solidity contracts on Ethereum. Rust is a plus.&lt;/p&gt;</description>
+      <pubDate>Thu, 03 Dec 2026 09:30:00 +0000</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/chainlight-senior-web3-frontend-engineer</guid>
+      <link>https://weworkremotely.com/remote-jobs/chainlight-senior-web3-frontend-engineer</link>
+    </item>
+  </channel>
+</rss>

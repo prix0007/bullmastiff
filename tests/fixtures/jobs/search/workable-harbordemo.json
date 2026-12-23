@@ -1,0 +1,66 @@
+{
+ "name": "Harbor Demo",
+ "description": "<p>Fictional.</p>",
+ "jobs": [
+  {
+   "title": "Frontend Developer",
+   "shortcode": "HD1A2B3C4D",
+   "code": "",
+   "employment_type": "Full-time",
+   "telecommuting": true,
+   "department": "Engineering",
+   "url": "https://apply.workable.com/j/HD1A2B3C4D",
+   "shortlink": "https://apply.workable.com/j/HD1A2B3C4D",
+   "application_url": "https://apply.workable.com/j/HD1A2B3C4D/apply",
+   "published_on": "2026-12-04",
+   "created_at": "2026-12-04",
+   "country": "India",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "education": "",
+   "experience": "Mid-Senior level",
+   "function": "Engineering",
+   "industry": "Computer Software",
+   "locations": [
+    {
+     "country": "India",
+     "countryCode": "IN",
+     "city": "Pune",
+     "region": "Maharashtra",
+     "hidden": false
+    }
+   ],
+   "description": "<p>Harbor Demo is a fictional company. React, TypeScript and accessibility.</p>"
+  },
+  {
+   "title": "Customer Success Manager",
+   "shortcode": "HD9Z8Y7X6W",
+   "code": "",
+   "employment_type": "Full-time",
+   "telecommuting": false,
+   "department": "Customers",
+   "url": "https://apply.workable.com/j/HD9Z8Y7X6W",
+   "shortlink": "https://apply.workable.com/j/HD9Z8Y7X6W",
+   "application_url": "https://apply.workable.com/j/HD9Z8Y7X6W/apply",
+   "published_on": "2026-11-30",
+   "created_at": "2026-11-30",
+   "country": "Germany",
+   "city": "Berlin",
+   "state": "",
+   "education": "",
+   "experience": "",
+   "function": "",
+   "industry": "",
+   "locations": [
+    {
+     "country": "Germany",
+     "countryCode": "DE",
+     "city": "Berlin",
+     "region": "Berlin",
+     "hidden": false
+    }
+   ],
+   "description": "<p>Fictional.</p>"
+  }
+ ]
+}

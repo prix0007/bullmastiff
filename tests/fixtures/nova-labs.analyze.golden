@@ -1,0 +1,13 @@
+=== ATS keyword report ===
+Keyword match vs JD:             81.5%  (16 of 21 terms on resume)
+Coverage of what you can claim:  91.7%  (JD terms found anywhere in your profile)
+Headline: Analytics Engineer (SQL, dbt, Python, PostgreSQL)
+
+Matched (16): Analytics (x6), CI/CD (x2), Git (x2), dbt (x2), documentation (x2), Airflow (x1), BigQuery (x1), GitHub (x1), GitHub Actions (x1), Looker (x1), PostgreSQL (x1), Python (x1), SQL (x1), dashboards (x1), data modeling (x1), performance (x1)
+
+In your profile but cut for space (2): communication (x1), data pipelines (x1)
+
+Gaps: JD asks for these and your profile never mentions them (3): Kubernetes (x1), Spark (x1), Terraform (x1)
+  -> Add one to data/profile.toml only if you genuinely have that experience.
+
+Repeated JD terms not in the lexicon (review; add to data/lexicon.txt if they're skills): Labs (x4), Nova (x4), CD (x2), CI (x2), Engineer (x2)

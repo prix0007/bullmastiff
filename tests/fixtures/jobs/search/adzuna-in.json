@@ -1,0 +1,46 @@
+{
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "count": 3,
+  "mean": 1650000.5,
+  "results": [
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "4987321650",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.fictional",
+      "title": "Senior <strong>Frontend</strong> Engineer",
+      "description": "Nimbus Demo is hiring a Senior Frontend Engineer to build our dashboard in React and TypeScript…",
+      "created": "2026-12-05T09:14:22Z",
+      "redirect_url": "https://www.adzuna.in/land/ad/4987321650?se=fictional&v=1",
+      "location": { "__CLASS__": "Adzuna::API::Response::Location", "display_name": "Bengaluru, India", "area": ["India", "Karnataka", "Bengaluru"] },
+      "company": { "__CLASS__": "Adzuna::API::Response::Company", "display_name": "Nimbus Demo" },
+      "category": { "__CLASS__": "Adzuna::API::Response::Category", "tag": "it-jobs", "label": "IT Jobs" },
+      "salary_min": 2400000,
+      "salary_max": 3200000,
+      "salary_is_predicted": "0",
+      "contract_time": "full_time",
+      "contract_type": "permanent"
+    },
+    {
+      "id": "4987321651",
+      "title": "React Developer",
+      "description": "Acme Fintech Demo needs a React developer for its trading app. Hybrid in Koramangala.",
+      "created": "2026-12-06T10:00:00Z",
+      "redirect_url": "https://www.adzuna.in/land/ad/4987321651?se=fictional&v=1",
+      "location": { "display_name": "Bengaluru, Karnataka", "area": ["India", "Karnataka", "Bengaluru"] },
+      "company": { "display_name": "Acme Fintech Demo Pvt Ltd" },
+      "salary_min": 1500000,
+      "salary_max": 2000000,
+      "salary_is_predicted": "1",
+      "contract_time": "full_time"
+    },
+    {
+      "id": 4987321652,
+      "title": "Frontend Engineer (Remote)",
+      "description": "Globex Labs Demo: Vue and TypeScript, remote within India.",
+      "created": "2026-12-07T08:00:00Z",
+      "redirect_url": "https://www.adzuna.in/land/ad/4987321652?se=fictional&v=1",
+      "location": { "display_name": "India", "area": ["India"] },
+      "company": { "display_name": "Globex Labs Demo" }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+# Desktop CI (desktop-shell-macos 8.2): on every pull request, build an unsigned (ad-hoc) macOS app and run
+# the Rust tests and clippy (0 warnings), plus `cargo deny` when a deny.toml exists.
+# No secrets are used here, so forks get the same checks. Signing lives only in release.yml.
+#
+# Third-party code: only first-party GitHub actions, each pinned by commit SHA.
+name: desktop-ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: desktop-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Tests never touch real services (fake mail, assistant and keychain; no auto-apply browser).
+  RESUME_FAKE_MAIL: "1"
+  RESUME_FAKE_ASSISTANT: "1"
+  RESUME_FAKE_KEYCHAIN: "1"
+  RESUME_NO_APPLY_BROWSER: "1"
+  RESUME_SCHEDULER: "off"
+
+jobs:
+  macos:
+    name: macOS app (unsigned), tests and clippy
+    runs-on: macos-26
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rust toolchain (stable, aarch64 target, clippy)
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+          rustup target add aarch64-apple-darwin
+
+      - name: Cache cargo and target
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.cargo/bin/cargo-tauri
+            target
+          key: desktop-ci-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: desktop-ci-${{ runner.os }}-
+
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Tools the tests run (tectonic, pdftotext)
+        run: brew install tectonic poppler
+
+      - name: Sidecars (checksum-pinned tectonic)
+        run: scripts/fetch-sidecars.sh --target aarch64-apple-darwin
+
+      - name: Frontend (typecheck, unit tests, dist is fresh)
+        run: scripts/check-frontend-dist.sh
+
+      - name: Rust tests
+        run: |
+          cargo test --locked
+          cargo test --locked -p bullmastiff-desktop
+          # The owner runs the release binary from a checkout with data/: pin that on a release build
+          # too. CI=true here, so an existing data/ fails instead of skipping.
+          cargo test --locked --release --test checkout_data
+
+      # desktop-core-portable "Migration Plan": a release binary run from a checkout with data/
+      # keeps using it. CI's fresh clone has no data/, so the ignored guard runs here. cp-dirs
+      # drops the --skip once runtime checkout detection lands.
+      - name: Checkout data/ compatibility (release)
+        run: cargo test --locked --release --test checkout_data_compat -- --include-ignored
+
+      - name: Clippy (0 warnings)
+        run: |
+          cargo clippy --locked --release --all-targets -- -D warnings
+          cargo clippy --locked -p bullmastiff-desktop --all-targets -- -D warnings
+
+      - name: cargo deny (when configured)
+        run: |
+          if [ -f deny.toml ]; then
+            command -v cargo-deny >/dev/null || cargo install cargo-deny --locked
+            cargo deny --locked check
+          else
+            echo "No deny.toml yet (desktop-security-hardening adds it); skipped."
+          fi
+
+      - name: Personal-data guard
+        run: python3 scripts/check-personal-data.py
+
+      - name: tauri-cli (exact version, as in release.yml)
+        # The cached binary is reused only when it is the pinned version.
+        run: |
+          if [ "$(cargo tauri --version 2>/dev/null)" != "tauri-cli 2.13.0" ]; then
+            cargo install tauri-cli --version "=2.13.0" --locked --force
+          fi
+
+      - name: Build the unsigned app (aarch64)
+        # No APPLE_* variables in this workflow: an unsigned, not-notarized build.
+        run: scripts/build-desktop.sh --arch aarch64 --skip-frontend
+
+      - name: Upload the unsigned build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bullmastiff-unsigned-aarch64
+          path: target/desktop-dist/
+          retention-days: 7
+          if-no-files-found: error

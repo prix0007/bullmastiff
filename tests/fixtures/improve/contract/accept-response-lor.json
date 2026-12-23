@@ -1,0 +1,25 @@
+{
+  "applied": ["p1"],
+  "letter": {
+    "id": "lor-3",
+    "recommender_id": "rec-1",
+    "app_id": "app-12",
+    "addressee": "Dear Demo Robotics Hiring Committee",
+    "body": "…",
+    "status": "draft",
+    "created_ms": 1765090000000,
+    "updated_ms": 1765100005000,
+    "sent_for_review_ms": null,
+    "approved_ms": null,
+    "polished": true,
+    "pdf": null
+  },
+  "previous_status": "approved",
+  "approval_cleared": true,
+  "base": { "letter_id": "lor-3", "version": 1765100005000 },
+  "proposals": [
+    { "id": "p1", "item_ref": "para:1", "label": "Paragraph 2", "range": { "start": 32, "end": 117 }, "before": "…", "after": "…", "rationale": "…", "borrowed": [], "guard": { "status": "ok" }, "status": "applied" },
+    { "id": "p2", "item_ref": "para:2", "label": "Paragraph 3", "range": { "start": 185, "end": 246 }, "before": "…", "after": "…", "rationale": "…", "borrowed": [], "guard": { "status": "blocked", "reason": "adds numbers not in the recommender's evidence (47%)" }, "status": "open" }
+  ],
+  "can_undo": true
+}

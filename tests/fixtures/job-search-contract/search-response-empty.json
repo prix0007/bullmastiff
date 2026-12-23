@@ -1,0 +1,100 @@
+{
+  "search_id": "s4-18d2f0a1c00",
+  "results": [],
+  "errors": [],
+  "waiting": [],
+  "searched": [
+    "remotive",
+    "arbeitnow"
+  ],
+  "watchlist_invalid": [],
+  "filtered": [],
+  "filtered_counts": {},
+  "active_filters": [
+    {
+      "kind": "posted",
+      "origin": "quick",
+      "hidden": 0
+    }
+  ],
+  "query": {
+    "raw": "fronted reakt",
+    "groups": [
+      {
+        "any": [
+          {
+            "text": "fronted",
+            "phrase": false,
+            "expanded": []
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "text": "reakt",
+            "phrase": false,
+            "expanded": []
+          }
+        ]
+      }
+    ],
+    "excluded": [],
+    "source_queries": [
+      "fronted reakt"
+    ],
+    "notes": []
+  },
+  "grouped": 0,
+  "did_you_mean": [
+    {
+      "kind": "spelling",
+      "label": "Search for “frontend react”",
+      "q": "frontend react",
+      "shows": null
+    },
+    {
+      "kind": "drop_filter",
+      "label": "Clear “Posted: past 24 hours”",
+      "filters_patch": {
+        "posted_within": "any"
+      },
+      "shows": 0
+    }
+  ],
+  "has_more": false,
+  "exhausted": {
+    "arbeitnow": true,
+    "remotive": true
+  },
+  "totals": {
+    "shown": 0,
+    "hidden": 0
+  },
+  "rank_step": {
+    "will_run": false,
+    "skipped": "too_few",
+    "top_n": 20,
+    "cached": 0,
+    "to_send": 0,
+    "timeout_ms": 20000,
+    "usage": {
+      "used": 3,
+      "cap": 20
+    },
+    "applied": null
+  },
+  "rerank_offer": {
+    "show": false
+  },
+  "preferences_saved": true,
+  "rerank": {
+    "enabled": true,
+    "top_n": 20,
+    "connected": true
+  },
+  "ranking": "hand",
+  "dismissed": [],
+  "feedback": {},
+  "also": []
+}

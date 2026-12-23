@@ -1,0 +1,14 @@
+{
+  "status": "timed_out",
+  "message": "The rerank timed out after 20s; showing the match-score order.",
+  "retry": true,
+  "top_n": 20,
+  "order": [],
+  "reranked": [],
+  "usage": { "used": 4, "cap": 20 },
+  "fallback": true,
+  "notice": "Claude took longer than 20 s, so results are in match-score order.",
+  "elapsed_ms": 20003,
+  "sent": 6,
+  "cached": 14
+}

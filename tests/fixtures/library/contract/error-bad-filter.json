@@ -1,0 +1,11 @@
+{
+  "examples": [
+    { "request": "/api/library?kind=resume", "status": 400, "body": { "error": "kind must be one or more of cover_letter, answers, interview_prep, recommendation_letter, outreach_email", "retryable": false, "field": "kind" } },
+    { "request": "/api/library?status=pending", "status": 400, "body": { "error": "status must be one or more of draft, in_review, approved, sent, failed", "retryable": false, "field": "status" } },
+    { "request": "/api/library?limit=500", "status": 400, "body": { "error": "limit must be between 1 and 200", "retryable": false, "field": "limit" } },
+    { "request": "/api/library?mission_id=..%2Fx", "status": 400, "body": { "error": "mission_id is not a valid id", "retryable": false, "field": "mission_id" } },
+    { "request": "/api/library?q=<201 characters>", "status": 400, "body": { "error": "q is too long: at most 200 characters", "retryable": false, "field": "q" } },
+    { "request": "/api/library?sort=random", "status": 400, "body": { "error": "sort must be updated_desc, updated_asc, title or job", "retryable": false, "field": "sort" } },
+    { "request": "/api/library?colour=red", "status": 400, "body": { "error": "the request is not valid: unknown parameter colour", "retryable": false } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "replace": {
+    "exp/0/b/1": "Shipped a TypeScript design system used by four product teams."
+  },
+  "hide": [
+    "exp/0/b/3"
+  ],
+  "was": {
+    "exp/0/b/1": "Shipped a design system used by product teams."
+  }
+}

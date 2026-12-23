@@ -1,0 +1,97 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "a1b2c3d4-0000-4000-8000-000000000001",
+   "title": "Frontend Engineer",
+   "department": "Engineering",
+   "team": "Web",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "secondaryLocations": [
+    {
+     "location": "Remote - India",
+     "address": {
+      "postalAddress": {
+       "addressCountry": "India"
+      }
+     }
+    }
+   ],
+   "publishedAt": "2026-12-02T08:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "addressLocality": "Bengaluru",
+     "addressRegion": "Karnataka",
+     "addressCountry": "India"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/lumendemo/a1b2c3d4-0000-4000-8000-000000000001",
+   "applyUrl": "https://jobs.ashbyhq.com/lumendemo/a1b2c3d4-0000-4000-8000-000000000001/application",
+   "descriptionHtml": "<p>Lumen Demo is fictional.</p>",
+   "descriptionPlain": "Lumen Demo is a fictional company. Build React, TypeScript and Next.js interfaces.",
+   "compensation": {
+    "compensationTierSummary": "₹30L – ₹45L",
+    "scrapeableCompensationSalarySummary": "₹30L - ₹45L",
+    "compensationTiers": [],
+    "summaryComponents": [
+     {
+      "compensationType": "Salary",
+      "interval": "1 YEAR",
+      "currencyCode": "INR",
+      "minValue": 3000000,
+      "maxValue": 4500000
+     }
+    ]
+   }
+  },
+  {
+   "id": "a1b2c3d4-0000-4000-8000-000000000002",
+   "title": "Senior Software Engineer, Platform",
+   "department": "Engineering",
+   "team": "Platform",
+   "employmentType": "FullTime",
+   "location": "Remote",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-03T08:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United States"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/lumendemo/a1b2c3d4-0000-4000-8000-000000000002",
+   "applyUrl": "https://jobs.ashbyhq.com/lumendemo/a1b2c3d4-0000-4000-8000-000000000002/application",
+   "descriptionHtml": "<p>Fictional.</p>",
+   "descriptionPlain": "Lumen Demo is a fictional company. Rust and Go services.",
+   "compensation": {
+    "compensationTierSummary": "$150K – $190K",
+    "scrapeableCompensationSalarySummary": "$150K - $190K",
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  },
+  {
+   "id": "a1b2c3d4-0000-4000-8000-000000000003",
+   "title": "Unlisted Role",
+   "department": "",
+   "team": "",
+   "employmentType": "FullTime",
+   "location": "Remote",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-03T08:00:00.000+00:00",
+   "isListed": false,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "jobUrl": "https://jobs.ashbyhq.com/lumendemo/a1b2c3d4-0000-4000-8000-000000000003",
+   "applyUrl": "",
+   "descriptionHtml": "",
+   "descriptionPlain": "hidden"
+  }
+ ]
+}

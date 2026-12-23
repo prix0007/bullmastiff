@@ -1,0 +1,93 @@
+{
+  "_comment": "Illustrative E9 rows (fictional). The real fixture is evals/fixtures/eligibility.jsonl, one object per line, at least 60 rows.",
+  "rows": [
+    {
+      "title": "React Developer",
+      "location": "Remote (US only)",
+      "remote": true,
+      "description": "Build dashboards.",
+      "user_regions": [
+        "IN"
+      ],
+      "expect": "hide",
+      "expect_regions": [
+        "US"
+      ],
+      "expect_label": "Only US"
+    },
+    {
+      "title": "Frontend Engineer",
+      "location": "Remote",
+      "remote": true,
+      "description": "You must be authorised to work in the UK.",
+      "user_regions": [
+        "IN"
+      ],
+      "expect": "hide",
+      "expect_regions": [
+        "GB"
+      ],
+      "expect_label": "Only UK"
+    },
+    {
+      "title": "UI Engineer",
+      "location": "Remote",
+      "remote": true,
+      "description": "Work US time zones (UTC-8 to UTC-5).",
+      "user_regions": [
+        "IN"
+      ],
+      "expect": "hide",
+      "expect_regions": [],
+      "expect_label": "Only US time zones"
+    },
+    {
+      "title": "Web Engineer",
+      "location": "Remote",
+      "remote": true,
+      "description": "We are a US company and hire anywhere in the world.",
+      "user_regions": [
+        "IN"
+      ],
+      "expect": "keep",
+      "expect_regions": []
+    },
+    {
+      "title": "Frontend Developer",
+      "location": "Remote",
+      "remote": true,
+      "description": "Our office is in Indianapolis, Indiana; we hire remotely anywhere in the world.",
+      "user_regions": [
+        "IN"
+      ],
+      "expect": "keep",
+      "expect_regions": []
+    },
+    {
+      "title": "Frontend Engineer",
+      "location": "Remote - CA",
+      "remote": true,
+      "description": "Join our team.",
+      "user_regions": [
+        "IN"
+      ],
+      "expect": "check",
+      "expect_regions": [
+        "CA"
+      ]
+    },
+    {
+      "title": "React Engineer",
+      "location": "Remote (APAC)",
+      "remote": true,
+      "description": "Overlap with Singapore hours.",
+      "user_regions": [
+        "IN"
+      ],
+      "expect": "keep",
+      "expect_regions": [
+        "APAC"
+      ]
+    }
+  ]
+}

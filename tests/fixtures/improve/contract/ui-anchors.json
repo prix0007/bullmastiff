@@ -1,0 +1,51 @@
+{
+  "testids": {
+    "panel": "improve-panel",
+    "preset": "improve-preset-<preset id>",
+    "custom": "improve-custom",
+    "role": "improve-role",
+    "ask": "improve-ask",
+    "cancel": "improve-cancel",
+    "retry": "improve-retry",
+    "connect_cta": "improve-connect",
+    "usage": "improve-usage",
+    "proposal": "improve-proposal-<id>",
+    "guard_chip": "improve-guard-<id>",
+    "blocked_reason": "improve-blocked-<id>",
+    "accept": "improve-accept-<id>",
+    "reject": "improve-reject-<id>",
+    "accept_all": "improve-accept-all",
+    "undo": "improve-undo",
+    "close": "improve-close",
+    "suggestion": "improve-suggestion-<id>",
+    "goto_item": "improve-goto-<id>",
+    "diff": "improve-diff-<id>",
+    "letters_open": "letter-ask-claude",
+    "profile_item_open": "pitem-ask-claude",
+    "profile_review_open": "profile-review-claude"
+  },
+  "data_tutorial": {
+    "letters-ask-claude": "Letters: the Ask Claude button on the letter panel",
+    "improve-presets": "panel: the preset chips",
+    "improve-ask": "panel: Ask Claude",
+    "improve-first-proposal": "panel: the first proposal article",
+    "improve-blocked": "panel: the first blocked proposal's reason",
+    "improve-accept": "panel: the first safe proposal's Accept",
+    "improve-undo": "panel: footer Undo",
+    "profile-ask-claude": "Profile: the first item's Ask Claude button",
+    "profile-review-claude": "Profile: Review my whole profile",
+    "improve-goto": "panel: the first suggestion's Go to item"
+  },
+  "signals": [
+    "improve:answered",
+    "improve:accepted",
+    "improve:undone",
+    "improve:goto"
+  ],
+  "events": {
+    "hud-improve-applied": "{ target, applied: string[], letter?, approval_cleared?, items? }",
+    "hud-improve-undone": "{ target, letter? }",
+    "hud-improve-focus-item": "{ item_ref }",
+    "hud-improve-close": "{}"
+  }
+}

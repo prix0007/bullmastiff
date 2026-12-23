@@ -1,0 +1,26 @@
+{
+ "data": [
+  {
+   "slug": "a4",
+   "company_name": "Paged Delta Demo",
+   "title": "Frontend Engineer (React)",
+   "description": "<p>Paged Delta Demo builds React and TypeScript interfaces with Next.js. Fictional listing for the paging tests.</p>",
+   "remote": true,
+   "url": "https://www.arbeitnow.com/jobs/companies/demo/a4",
+   "tags": [
+    "Engineering"
+   ],
+   "job_types": [
+    "full time"
+   ],
+   "location": "Remote",
+   "created_at": 1796300000
+  }
+ ],
+ "links": {
+  "next": null
+ },
+ "meta": {
+  "current_page": 3
+ }
+}

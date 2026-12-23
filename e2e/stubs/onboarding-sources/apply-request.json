@@ -1,0 +1,28 @@
+{
+  "accepted": [
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p9",
+    "p10",
+    "p11",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+  ],
+  "profile_rev": "3f9a1c0d5e7b2a64",
+  "sources": {
+    "basics": {
+      "headline": "Data Analyst"
+    },
+    "links": {
+      "linkedin": null,
+      "github": null,
+      "x": "https://x.com/demo_jsample",
+      "portfolio": "https://jordan.example.com",
+      "other": []
+    }
+  }
+}

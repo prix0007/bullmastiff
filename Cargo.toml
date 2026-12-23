@@ -1,0 +1,78 @@
+[package]
+name = "resume"
+version = "0.1.0"
+edition = "2021"
+# Not a crates.io package (cargo-deny: private crates need no license field).
+publish = false
+description = "Tailors a LaTeX resume to a job description and compiles it to PDF"
+# To change it, change LICENSE, NOTICE and every manifest together.
+license = "Apache-2.0"
+repository = "https://github.com/prix0007/bullmastiff"
+
+[dependencies]
+aho-corasick = "1"
+anyhow = "1"
+axum = { version = "0.8", features = ["multipart"] }
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+ego-tree = "0.11.1"
+# The per-launch session token (desktop-security-hardening D1, minimal; src/app.rs).
+getrandom = "0.2"
+imap = "2.4"
+# Secrets in the OS keyring on every platform (desktop-core-portable D4): macOS Keychain,
+# Windows Credential Manager, Linux Secret Service. RESUME_FAKE_KEYCHAIN=1 uses keyring::mock.
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+include_dir = "0.7"
+lettre = { version = "0.11.26", default-features = false, features = ["builder", "smtp-transport", "native-tls", "hostname"] }
+mailparse = "0.15"
+native-tls = "0.2"
+quick-xml = "0.42"
+# NFKC, for comparing a built PDF's text with what was printed (already in the tree through `url`).
+icu_normalizer = { version = "2", default-features = false, features = ["compiled_data"] }
+regex = "1"
+rusqlite = { version = "0.43", features = ["bundled", "fallible_uint"] }
+scraper = "0.29.0"
+serde = { version = "1", features = ["derive"] }
+# The cache key of the summary polish (summary-follows-title D3).
+sha2 = "0.10"
+subtle = "2.6"
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "fs", "signal"] }
+# Auto-apply's event stream (add-auto-apply D27).
+tokio-stream = { version = "0.1", features = ["sync"] }
+toml = "0.8"
+toml_edit = "0.22"
+# Auto-apply's in-house CDP client (add-auto-apply D2): no TLS, loopback only.
+tungstenite = { version = "0.26", default-features = false, features = ["handshake"] }
+ureq = "2"
+url = "2.5.9"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+
+# The desktop build's fd 2 log redirect (src/core/crash.rs, `desktop` feature).
+libc = { version = "0.2", optional = true }
+pdfium-render = { version = "=0.9.6", default-features = false, features = ["thread_safe", "pdfium_8125"] }
+# The auto-apply browser's version from its Info.plist (desktop-first-run D6).
+plist = "1"
+
+[features]
+# The shipped desktop app: test-only hooks such as RESUME_ALLOW_PRIVATE_FETCH are ignored
+# (desktop-security-hardening 8.2). The desktop crate turns it on.
+shipped = []
+# Built into the macOS app (desktop/): the daily log redirect.
+desktop = ["dep:libc"]
+
+[dev-dependencies]
+http-body-util = { version = "0.1", features = ["channel"] }
+tempfile = "3.27.0"
+libc = "0.2"
+tower = { version = "0.5", features = ["util"] }
+tokio = { version = "1", features = ["test-util"] }
+
+# The process umask for private data files (desktop-security-hardening D2).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# The desktop app (desktop-shell-macos): `cargo build` / `cargo test` here still build only this
+# package (the root is the default member); use `-p bullmastiff-desktop` or `--workspace`.
+[workspace]
+members = [".", "desktop"]

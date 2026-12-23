@@ -1,0 +1,11 @@
+{
+ "id": "1",
+ "subdomain": "tidewaydemo",
+ "name": "Tideway Labs",
+ "url": "https://tideway.example",
+ "details": {
+  "overview": {
+   "description": "<p>Tides.</p>"
+  }
+ }
+}

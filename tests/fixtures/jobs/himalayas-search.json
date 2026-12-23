@@ -1,0 +1,101 @@
+{
+ "comments": "fixture",
+ "updatedAt": 1797017431,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 3,
+ "jobs": [
+  {
+   "title": "Senior Frontend Engineer II",
+   "excerpt": "",
+   "companyName": "Tideway Labs",
+   "companySlug": "tideway-labs",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Portugal"
+   ],
+   "timezoneRestrictions": [
+    0
+   ],
+   "categories": [
+    "Frontend-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Near-miss job: a different posting.</p><p><strong>About the role</strong></p><p>Tideway Labs builds developer tools for testing smart contracts. We are looking for a Senior Frontend Engineer to own our web app.</p><h3>Responsibilities</h3><ul><li>Build user-facing features in React, TypeScript and Next.js</li><li>Own performance, accessibility and testing of the web app</li><li>Work with design &amp; product on new flows</li><li>Review code and mentor other engineers</li></ul><h3>Requirements</h3><ul><li>5+ years of experience with React and TypeScript</li><li>Experience with GraphQL, REST APIs and CI/CD</li><li>Strong written communication &amp; ownership</li></ul><h3>Benefits</h3><ul><li>Fully remote</li><li>Learning budget</li><li>Flexible hours</li></ul>",
+   "pubDate": 1797007398,
+   "expiryDate": 1802191398,
+   "applicationLink": "https://himalayas.app/companies/tideway-labs/jobs/senior-frontend-engineer-ii?utm_source=api",
+   "guid": "https://himalayas.app/companies/tideway-labs/jobs/senior-frontend-engineer-ii"
+  },
+  {
+   "title": "Senior Frontend Engineer",
+   "excerpt": "",
+   "companyName": "Tideway Labs",
+   "companySlug": "tideway-labs",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Portugal",
+    "Spain"
+   ],
+   "timezoneRestrictions": [
+    0
+   ],
+   "categories": [
+    "Frontend-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p><strong>About the role</strong></p><p>Tideway Labs builds developer tools for testing smart contracts. We are looking for a Senior Frontend Engineer to own our web app.</p><h3>Responsibilities</h3><ul><li>Build user-facing features in React, TypeScript and Next.js</li><li>Own performance, accessibility and testing of the web app</li><li>Work with design &amp; product on new flows</li><li>Review code and mentor other engineers</li></ul><h3>Requirements</h3><ul><li>5+ years of experience with React and TypeScript</li><li>Experience with GraphQL, REST APIs and CI/CD</li><li>Strong written communication &amp; ownership</li></ul><h3>Benefits</h3><ul><li>Fully remote</li><li>Learning budget</li><li>Flexible hours</li></ul>",
+   "pubDate": 1797007398,
+   "expiryDate": 1802191398,
+   "applicationLink": "https://himalayas.app/companies/tideway-labs/jobs/senior-frontend-engineer?utm_source=api",
+   "guid": "https://himalayas.app/companies/tideway-labs/jobs/senior-frontend-engineer"
+  },
+  {
+   "title": "Senior Frontend Engineer",
+   "excerpt": "",
+   "companyName": "Harbor Works",
+   "companySlug": "harbor-works",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    0
+   ],
+   "categories": [
+    "Frontend-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Another company's posting.</p><p><strong>About the role</strong></p><p>Tideway Labs builds developer tools for testing smart contracts. We are looking for a Senior Frontend Engineer to own our web app.</p><h3>Responsibilities</h3><ul><li>Build user-facing features in React, TypeScript and Next.js</li><li>Own performance, accessibility and testing of the web app</li><li>Work with design &amp; product on new flows</li><li>Review code and mentor other engineers</li></ul><h3>Requirements</h3><ul><li>5+ years of experience with React and TypeScript</li><li>Experience with GraphQL, REST APIs and CI/CD</li><li>Strong written communication &amp; ownership</li></ul><h3>Benefits</h3><ul><li>Fully remote</li><li>Learning budget</li><li>Flexible hours</li></ul>",
+   "pubDate": 1797007398,
+   "expiryDate": 1802191398,
+   "applicationLink": "https://himalayas.app/companies/harbor-works/jobs/senior-frontend-engineer?utm_source=api",
+   "guid": "https://himalayas.app/companies/harbor-works/jobs/senior-frontend-engineer"
+  }
+ ]
+}

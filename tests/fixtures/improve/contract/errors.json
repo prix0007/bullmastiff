@@ -1,0 +1,24 @@
+{
+  "shape": { "error": "human message (shown as is)", "code": "machine code", "extra": "per code, below" },
+  "codes": [
+    { "http": 400, "code": "bad_request", "extra": [], "retry": false, "panel": "message" },
+    { "http": 400, "code": "needs_job", "extra": [], "retry": false, "panel": "hide Match this job; message" },
+    { "http": 404, "code": "not_found", "extra": [], "retry": false, "panel": "message + Close" },
+    { "http": 404, "code": "session_expired", "extra": [], "retry": false, "panel": "These suggestions expired. Ask again." },
+    { "http": 409, "code": "not_connected", "extra": ["can_connect"], "retry": false, "panel": "Connect Claude in Settings CTA (#settings-connections)" },
+    { "http": 409, "code": "stale", "extra": ["ids"], "retry": false, "panel": "This text changed since you asked. Ask again." },
+    { "http": 409, "code": "already_applied", "extra": ["ids"], "retry": false, "panel": "refresh list" },
+    { "http": 409, "code": "nothing_to_undo", "extra": [], "retry": false, "panel": "Undo disabled" },
+    { "http": 409, "code": "tutorial_sandbox", "extra": [], "retry": false, "panel": "never reached (sandbox mocks improve routes)" },
+    { "http": 422, "code": "blocked_proposal", "extra": ["ids", "reason"], "retry": false, "panel": "reason on the proposal; Accept removed" },
+    { "http": 429, "code": "improve_cap", "extra": ["usage"], "retry": false, "panel": "Daily limit reached. It resets at 00:00 UTC." },
+    { "http": 502, "code": "provider_failed", "extra": [], "retry": true, "panel": "Claude couldn't answer + Retry" }
+  ],
+  "examples": [
+    { "error": "Claude isn't connected. Connect it in Settings → Connections.", "code": "not_connected", "can_connect": true },
+    { "error": "This letter changed since you asked. Ask Claude again.", "code": "stale", "ids": ["p2"] },
+    { "error": "Blocked: adds numbers not in the recommender's evidence (47%)", "code": "blocked_proposal", "ids": ["p2"], "reason": "adds numbers not in the recommender's evidence (47%)" },
+    { "error": "Daily limit reached (60 of 60 today). It resets at 00:00 UTC.", "code": "improve_cap", "usage": { "used": 60, "cap": 60, "day": "2026-12-07" } },
+    { "error": "Claude couldn't answer: the request timed out", "code": "provider_failed" }
+  ]
+}

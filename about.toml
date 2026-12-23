@@ -1,0 +1,41 @@
+# cargo-about configuration (desktop-oss-release D7): the licenses the shipped Rust code may use,
+# for THIRD_PARTY_NOTICES.md (scripts/notices.sh renders about.hbs with it). Keep this list in step
+# with deny.toml's [licenses] allow list when that file exists.
+accepted = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "MIT",
+    "MIT-0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "MPL-2.0",
+    "0BSD",
+    "OpenSSL",
+]
+# What ships: the macOS app and the CLI (Windows and Linux add theirs when they ship).
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
+# Build scripts, proc macros used only at build time and dev-dependencies do not ship.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# This project's own crates are not third-party.
+private = { ignore = true }
+
+# ureq has two LICENSE-APACHE files (its own and src/chunked's); cargo about takes whichever the
+# file system lists first, which differs between macOS and Linux. Name the crate's own.
+[ureq.clarify]
+license = "MIT OR Apache-2.0"
+[[ureq.clarify.files]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+[[ureq.clarify.files]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "7e5886959f67f8c75063a9d55cd3cb08c5a8cbea9a944fa1df2d4ae038f53721"

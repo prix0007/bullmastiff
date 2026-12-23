@@ -1,0 +1,171 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/nimbusdemo/jobs/7001",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null
+    }
+   ],
+   "internal_job_id": 107001,
+   "location": {
+    "name": "Bengaluru, India"
+   },
+   "metadata": null,
+   "id": 7001,
+   "updated_at": "2026-12-01T10:00:00-05:00",
+   "requisition_id": "R-7001",
+   "title": "Senior Frontend Engineer",
+   "company_name": "Nimbus Demo",
+   "first_published": "2026-11-20T10:00:00-05:00",
+   "content": "&lt;p&gt;Nimbus Demo is a fictional company used in tests. As a Senior Frontend Engineer you will build React and TypeScript interfaces, design systems and web performance tooling.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;5+ years of frontend experience&lt;/li&gt;&lt;li&gt;React, TypeScript, GraphQL&lt;/li&gt;&lt;/ul&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "Bengaluru, India",
+     "location": "Bengaluru, India",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/nimbusdemo/jobs/7002",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null
+    }
+   ],
+   "internal_job_id": 107002,
+   "location": {
+    "name": "Remote - India"
+   },
+   "metadata": null,
+   "id": 7002,
+   "updated_at": "2026-12-01T10:00:00-05:00",
+   "requisition_id": "R-7002",
+   "title": "Backend Engineer, Payments",
+   "company_name": "Nimbus Demo",
+   "first_published": "2026-11-20T10:00:00-05:00",
+   "content": "&lt;p&gt;Nimbus Demo is a fictional company used in tests. As a Backend Engineer, Payments you will build React and TypeScript interfaces, design systems and web performance tooling.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;5+ years of frontend experience&lt;/li&gt;&lt;li&gt;React, TypeScript, GraphQL&lt;/li&gt;&lt;/ul&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "Remote - India",
+     "location": "Remote - India",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/nimbusdemo/jobs/7003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null
+    }
+   ],
+   "internal_job_id": 107003,
+   "location": {
+    "name": "San Francisco, CA"
+   },
+   "metadata": null,
+   "id": 7003,
+   "updated_at": "2026-12-01T10:00:00-05:00",
+   "requisition_id": "R-7003",
+   "title": "Product Designer",
+   "company_name": "Nimbus Demo",
+   "first_published": "2026-11-20T10:00:00-05:00",
+   "content": "&lt;p&gt;Nimbus Demo is a fictional company used in tests. As a Product Designer you will build React and TypeScript interfaces, design systems and web performance tooling.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;5+ years of frontend experience&lt;/li&gt;&lt;li&gt;React, TypeScript, GraphQL&lt;/li&gt;&lt;/ul&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "San Francisco, CA",
+     "location": "San Francisco, CA",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/nimbusdemo/jobs/7004",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null
+    }
+   ],
+   "internal_job_id": 107004,
+   "location": {
+    "name": "Remote"
+   },
+   "metadata": null,
+   "id": 7004,
+   "updated_at": "2026-12-01T10:00:00-05:00",
+   "requisition_id": "R-7004",
+   "title": "Staff Frontend Engineer, Design Systems",
+   "company_name": "Nimbus Demo",
+   "first_published": "2026-11-20T10:00:00-05:00",
+   "content": "&lt;p&gt;Nimbus Demo is a fictional company used in tests. As a Staff Frontend Engineer, Design Systems you will build React and TypeScript interfaces, design systems and web performance tooling.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;5+ years of frontend experience&lt;/li&gt;&lt;li&gt;React, TypeScript, GraphQL&lt;/li&gt;&lt;/ul&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "Remote",
+     "location": "Remote",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "total": 4
+ }
+}

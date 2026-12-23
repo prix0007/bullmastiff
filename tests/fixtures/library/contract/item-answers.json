@@ -1,0 +1,28 @@
+{
+  "id": "doc-1796616000000-2",
+  "kind": "answers",
+  "kind_label": "Application answers",
+  "variant": null,
+  "title": "Application answers · Demo Frontend Engineer",
+  "mission_id": "app-1796536000000-1",
+  "job": "Demo Frontend Engineer",
+  "company": "Example Corp",
+  "counterpart": null,
+  "status": "draft",
+  "status_label": "Draft",
+  "needs_approval": true,
+  "updated_at": "2026-12-07T04:00:00.000Z",
+  "updated_ms": 1796616000000,
+  "excerpt": "Why Example Corp? I want to work on a product used daily by developers…",
+  "has_pdf": false,
+  "pdf_url": null,
+  "source_link": "#/resumes/generate/doc-1796616000000-2",
+  "approve_link": "#/resumes/generate/doc-1796616000000-2/approve",
+  "text": "Why Example Corp?\nI want to work on a product used daily by developers.\n\nDescribe a hard project.\nYour profile has nothing that answers this yet: add a project to your profile first.",
+  "subject": null,
+  "items": [
+    { "question": "Why Example Corp?", "answered": true, "note": null },
+    { "question": "Describe a hard project.", "answered": false, "note": "Add a project to your profile first." }
+  ],
+  "version": 1796616000000
+}

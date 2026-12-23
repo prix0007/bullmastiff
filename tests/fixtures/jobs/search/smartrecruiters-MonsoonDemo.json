@@ -1,0 +1,99 @@
+{
+ "offset": 0,
+ "limit": 2,
+ "totalFound": 3,
+ "content": [
+  {
+   "id": "744000000001",
+   "name": "Senior Frontend Developer",
+   "uuid": "00000000-0000-4000-8000-000000000001",
+   "jobAdId": "10000000-0000-4000-8000-000000000001",
+   "defaultJobAd": true,
+   "refNumber": "MD1",
+   "company": {
+    "identifier": "MonsoonDemo",
+    "name": "Monsoon Demo"
+   },
+   "releasedDate": "2026-12-01T10:00:00.000Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "",
+    "country": "in",
+    "remote": false,
+    "hybrid": true,
+    "fullLocation": "Bengaluru, India"
+   },
+   "industry": {
+    "id": "it",
+    "label": "IT"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/MonsoonDemo/postings/744000000001",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000000002",
+   "name": "SDE-2, Web Platform",
+   "uuid": "00000000-0000-4000-8000-000000000002",
+   "jobAdId": "10000000-0000-4000-8000-000000000002",
+   "defaultJobAd": true,
+   "refNumber": "MD2",
+   "company": {
+    "identifier": "MonsoonDemo",
+    "name": "Monsoon Demo"
+   },
+   "releasedDate": "2026-12-02T10:00:00.000Z",
+   "location": {
+    "city": "Hyderabad",
+    "region": "",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Hyderabad, India"
+   },
+   "industry": {
+    "id": "it",
+    "label": "IT"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/MonsoonDemo/postings/744000000002",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

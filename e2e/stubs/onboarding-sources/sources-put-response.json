@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "sources": {
+    "basics": {
+      "name": "Your Name",
+      "email": "you@example.com",
+      "phone": "+1 555 010 0199",
+      "location": "Springfield, Illinois"
+    },
+    "links": {
+      "linkedin": {
+        "label": "linkedin.com/in/demo-jordan-sample",
+        "url": "https://www.linkedin.com/in/demo-jordan-sample",
+        "valid": true
+      },
+      "github": null,
+      "x": null,
+      "portfolio": {
+        "label": "jordan.example.com",
+        "url": "https://jordan.example.com",
+        "valid": true
+      },
+      "other": [
+        {
+          "label": "Blog",
+          "url": "https://blog.example.com",
+          "valid": true
+        }
+      ]
+    },
+    "imports": [
+      {
+        "id": "imp-1765065600000-a1b2c3",
+        "file_name": "demo-resume.pdf",
+        "kind": "pdf",
+        "size": 24816,
+        "uploaded_ms": 1765065600000,
+        "chars": 905,
+        "pages": 1
+      }
+    ],
+    "profile_rev": "b81e44c9a07d3f12"
+  },
+  "backup": "profile.1765065660000.000001.toml",
+  "can_undo": true
+}

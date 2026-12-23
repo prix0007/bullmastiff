@@ -1,0 +1,26 @@
+Trending
+UI Developer
+About Northwind Labs
+At Northwind Labs, we pioneer developer tools for teams of every size, running on our own Kubernetes platform.
+We are looking for a UI Developer to design and build responsive, accessible interfaces for our web apps.
+Key Responsibilities
+· Build user interfaces with React and TypeScript
+· Implement responsive designs across browsers
+· Collaborate with designers and backend developers
+· Write unit tests with Jest
+Required Skills & Experience
+• 3+ years of experience with JavaScript, HTML and CSS
+• Experience with REST APIs and Git
+Preferred Qualifications
+- Redux or another state library
+- Storybook
+Benefits
+- Health insurance and a learning budget for GraphQL and Docker courses
+- Mentoring from senior staff
+Equal Opportunity
+Northwind Labs is an equal opportunity employer. We celebrate diversity and do not discriminate on the basis of race, religion, veteran status or disability.
+Please see https://northwind.example/privacy?utm_source=board for our Privacy Statement.
+Enterprise Services
+Pune, India
+Hybrid (Pune, Maharashtra, IN)
+Share on:

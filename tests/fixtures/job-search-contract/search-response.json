@@ -1,0 +1,317 @@
+{
+  "search_id": "s3-18d2f0a1b2c",
+  "results": [
+    {
+      "id": "4f1c2b9a7d3e5a10",
+      "title": "Senior Front-End Engineer (Design System)",
+      "company": "Lumen Demo Co",
+      "location": "Remote (Worldwide)",
+      "remote": true,
+      "url": "https://example.test/jobs/lumen-fe",
+      "source": "remotive",
+      "posted": "2026-12-05",
+      "tags": [
+        "react",
+        "typescript"
+      ],
+      "description": "Build our React and TypeScript design system. Hiring anywhere.",
+      "fit": 86.4,
+      "matched": [
+        "React",
+        "TypeScript"
+      ],
+      "signals": 9,
+      "notes": [],
+      "facets": {
+        "work_mode": "remote",
+        "employment_type": "full_time",
+        "visa": null,
+        "posted_days": 2
+      },
+      "also_on": [
+        {
+          "source": "remoteok",
+          "url": "https://example.test/remoteok/lumen-fe",
+          "id": "9a8b7c6d5e4f3a21"
+        }
+      ],
+      "explanation": {
+        "summary": "Strong skill coverage, title close to yours"
+      },
+      "rerank": {
+        "reason": "Design-system React and TypeScript work matches the profile.",
+        "from": 2,
+        "to": 1,
+        "fit": "strong"
+      }
+    },
+    {
+      "id": "0b1c2d3e4f5a6b7c",
+      "title": "UI Engineer",
+      "company": "Pixel Demo Ltd",
+      "location": "Remote - CA",
+      "remote": true,
+      "url": "https://example.test/jobs/pixel-ui",
+      "source": "himalayas",
+      "posted": "2026-12-04",
+      "tags": [],
+      "description": "React and TypeScript interfaces. Remote - CA.",
+      "fit": 84.0,
+      "matched": [
+        "React",
+        "TypeScript"
+      ],
+      "signals": 7,
+      "notes": [
+        "employment type not stated"
+      ],
+      "facets": {
+        "work_mode": "remote",
+        "employment_type": null,
+        "visa": null,
+        "posted_days": 3
+      },
+      "eligibility": {
+        "regions": [
+          "CA"
+        ],
+        "timezones": [],
+        "confidence": "medium",
+        "evidence": [
+          "Remote - CA"
+        ],
+        "verdict": "check"
+      }
+    }
+  ],
+  "errors": [],
+  "waiting": [],
+  "searched": [
+    "remotive",
+    "himalayas",
+    "remoteok"
+  ],
+  "watchlist_invalid": [],
+  "filtered": [
+    {
+      "listing": {
+        "id": "1a2b3c4d5e6f7a8b",
+        "title": "React Developer",
+        "company": "Statesider Demo Inc",
+        "location": "Remote (US only)",
+        "remote": true,
+        "url": "https://example.test/jobs/statesider-react",
+        "source": "remotive",
+        "posted": "2026-12-06",
+        "tags": [],
+        "description": "Remote (US only). Must be authorized to work in the United States.",
+        "fit": 0,
+        "matched": [],
+        "signals": 0,
+        "facets": {
+          "work_mode": "remote",
+          "employment_type": "full_time",
+          "visa": null,
+          "posted_days": 1
+        },
+        "eligibility": {
+          "regions": [
+            "US"
+          ],
+          "timezones": [],
+          "confidence": "high",
+          "evidence": [
+            "Remote (US only)",
+            "authorized to work in the United States"
+          ],
+          "verdict": "excluded"
+        }
+      },
+      "reasons": [
+        {
+          "filter": "eligibility",
+          "message": "Only US",
+          "origin": "preferences"
+        }
+      ]
+    },
+    {
+      "listing": {
+        "id": "2b3c4d5e6f7a8b9c",
+        "title": "Frontend Engineer",
+        "company": "Oldpost Demo",
+        "location": "Remote",
+        "remote": true,
+        "url": "https://example.test/jobs/oldpost-fe",
+        "source": "arbeitnow",
+        "posted": "2026-11-20",
+        "tags": [],
+        "description": "React, TypeScript.",
+        "fit": 0,
+        "matched": [],
+        "signals": 0,
+        "facets": {
+          "work_mode": "remote",
+          "employment_type": null,
+          "visa": null,
+          "posted_days": 17
+        }
+      },
+      "reasons": [
+        {
+          "filter": "posted",
+          "message": "posted 17 days ago; you chose the past 7 days",
+          "origin": "quick"
+        }
+      ]
+    }
+  ],
+  "filtered_counts": {
+    "eligibility": 1,
+    "posted": 1
+  },
+  "active_filters": [
+    {
+      "kind": "eligibility",
+      "origin": "preferences",
+      "hidden": 1
+    },
+    {
+      "kind": "posted",
+      "origin": "quick",
+      "hidden": 1
+    },
+    {
+      "kind": "salary",
+      "origin": "quick",
+      "hidden": 0
+    },
+    {
+      "kind": "work_mode",
+      "origin": "quick",
+      "hidden": 0
+    },
+    {
+      "kind": "employment_type",
+      "origin": "quick",
+      "hidden": 0
+    },
+    {
+      "kind": "seniority",
+      "origin": "quick",
+      "hidden": 0
+    },
+    {
+      "kind": "must_have",
+      "origin": "quick",
+      "hidden": 0
+    },
+    {
+      "kind": "excluded_keyword",
+      "origin": "quick",
+      "hidden": 0
+    }
+  ],
+  "query": {
+    "raw": "\"design system\" react OR vue sr frontend -angular",
+    "groups": [
+      {
+        "any": [
+          {
+            "text": "design system",
+            "phrase": true,
+            "expanded": []
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "text": "react",
+            "phrase": false,
+            "expanded": []
+          },
+          {
+            "text": "vue",
+            "phrase": false,
+            "expanded": []
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "text": "senior",
+            "phrase": false,
+            "expanded": []
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "text": "frontend",
+            "phrase": false,
+            "expanded": [
+              "front-end",
+              "front end",
+              "ui engineer",
+              "ui developer",
+              "react developer",
+              "javascript engineer"
+            ]
+          }
+        ]
+      }
+    ],
+    "excluded": [
+      "angular"
+    ],
+    "source_queries": [
+      "design system senior frontend",
+      "frontend"
+    ],
+    "notes": [
+      "sr read as senior"
+    ]
+  },
+  "grouped": 1,
+  "did_you_mean": [],
+  "has_more": true,
+  "exhausted": {
+    "himalayas": false,
+    "remoteok": true,
+    "remotive": true
+  },
+  "totals": {
+    "shown": 2,
+    "hidden": 2
+  },
+  "rank_step": {
+    "will_run": true,
+    "skipped": null,
+    "top_n": 20,
+    "cached": 0,
+    "to_send": 2,
+    "timeout_ms": 20000,
+    "usage": {
+      "used": 3,
+      "cap": 20
+    },
+    "applied": null
+  },
+  "rerank_offer": {
+    "show": false
+  },
+  "preferences_saved": true,
+  "rerank": {
+    "enabled": true,
+    "top_n": 20,
+    "connected": true
+  },
+  "ranking": "hand",
+  "dismissed": [],
+  "feedback": {},
+  "also": [],
+  "regions_in_use": { "codes": ["IN"], "basis": "profile_location", "place": "Bengaluru" }
+}

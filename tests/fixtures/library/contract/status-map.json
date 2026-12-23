@@ -1,0 +1,26 @@
+{
+  "statuses": {
+    "draft": { "label": "Draft", "badge": "warning" },
+    "in_review": { "label": "In review", "badge": "primary" },
+    "approved": { "label": "Approved", "badge": "success" },
+    "sent": { "label": "Sent", "badge": "neutral" },
+    "failed": { "label": "Not sent", "badge": "danger" }
+  },
+  "map": [
+    { "source": "generated_documents", "stored": "draft", "status": "draft", "needs_approval": true },
+    { "source": "generated_documents", "stored": "approved", "status": "approved", "needs_approval": false },
+    { "source": "letters", "stored": "draft", "status": "draft", "needs_approval": true },
+    { "source": "letters", "stored": "sent_for_review", "status": "in_review", "needs_approval": true },
+    { "source": "letters", "stored": "approved", "status": "approved", "needs_approval": false },
+    { "source": "emails", "stored": "draft", "status": "draft", "needs_approval": false },
+    { "source": "emails", "stored": "sent", "status": "sent", "needs_approval": false },
+    { "source": "emails", "stored": "failed", "status": "failed", "needs_approval": false }
+  ],
+  "kinds": {
+    "cover_letter": { "label": "Cover letter", "source": "generated_documents" },
+    "answers": { "label": "Application answers", "source": "generated_documents" },
+    "interview_prep": { "label": "Interview prep", "source": "generated_documents" },
+    "recommendation_letter": { "label": "Recommendation letter", "source": "letters" },
+    "outreach_email": { "label": "Email", "label_follow_up": "Follow-up email", "source": "emails" }
+  }
+}

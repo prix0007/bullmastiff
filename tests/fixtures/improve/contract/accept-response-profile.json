@@ -1,0 +1,9 @@
+{
+  "applied": ["p1", "p2"],
+  "items": { "exp/0/b/1": "Built the wallet SDK used by 3 teams", "exp/0/b/2": "Improved dashboard load time by 40%" },
+  "proposals": [
+    { "id": "p1", "item_ref": "exp/0/b/1", "label": "…", "range": null, "before": "…", "after": "…", "rationale": "…", "borrowed": [], "guard": { "status": "ok" }, "status": "applied" },
+    { "id": "p2", "item_ref": "exp/0/b/2", "label": "…", "range": null, "before": "…", "after": "…", "rationale": "…", "borrowed": [{ "value": "40%", "from": "exp/0/b/0" }], "guard": { "status": "ok" }, "status": "applied" }
+  ],
+  "can_undo": true
+}

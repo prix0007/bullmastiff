@@ -1,0 +1,50 @@
+# Test-only starter list (RESUME_COMPANY_SEED): fictional companies whose boards are fixture files
+# in tests/fixtures/jobs/search. Same shape as resources/companies.toml.
+
+[[company]]
+name = "Nimbus Demo"
+ats = "greenhouse"
+slug = "nimbusdemo"
+category = "india-product"
+region = "Bengaluru HQ"
+verified_on = 2026-12-09
+jobs_seen = 4
+india_jobs = 2
+remote_jobs = 2
+frontend_jobs = 2
+
+[[company]]
+name = "Orbit Demo"
+ats = "lever"
+slug = "orbitdemo"
+category = "devtools"
+region = "remote incl. India"
+verified_on = 2026-12-09
+jobs_seen = 3
+india_jobs = 2
+remote_jobs = 1
+frontend_jobs = 2
+
+[[company]]
+name = "Harbor Demo"
+ats = "workable"
+slug = "harbordemo"
+category = "remote-first"
+region = "Pune / remote"
+verified_on = 2026-12-09
+jobs_seen = 2
+india_jobs = 1
+remote_jobs = 1
+frontend_jobs = 1
+
+[[company]]
+name = "Gone Demo"
+ats = "lever"
+slug = "gonedemo"
+category = "devtools"
+region = "remote"
+verified_on = 2026-12-09
+jobs_seen = 1
+india_jobs = 0
+remote_jobs = 1
+frontend_jobs = 0

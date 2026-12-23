@@ -1,0 +1,18 @@
+{
+  "purpose": "Improve",
+  "env": { "RESUME_FAKE_ASSISTANT": "1", "RESUME_FAKE_ASSISTANT_DELAY_MS": "optional delay", "RESUME_IMPROVE_DAILY_CAP": "optional test cap" },
+  "honest": "first unlocked unit: before = its first sentence; after = that sentence with the final period replaced by \" (tightened).\" (guard ok)",
+  "triggers_in_custom_text": [
+    { "contains": "FAKE_METRIC", "adds": " by 47%", "guard": "blocked", "reason_starts": "adds numbers" },
+    { "contains": "FAKE_EMPLOYER", "adds": " at Globex Corporation", "guard": "blocked", "reason_starts": "adds names" },
+    { "contains": "FAKE_SKILL", "adds": " using Kubernetes", "guard": "blocked", "reason_starts": "adds skills" },
+    { "contains": "FAKE_TITLE", "adds": "As a senior architect, (prefix)", "guard": "blocked", "reason_starts": "adds a title" },
+    { "contains": "FAKE_LOCKED", "adds": "edit to the sign-off paragraph", "guard": "blocked", "reason_starts": "changes the salutation, sign-off or contact details" },
+    { "contains": "PLEASE_FAIL_ONCE", "adds": "provider error once", "http": 502, "code": "provider_failed" }
+  ],
+  "profile_review": [
+    { "kind": "weak_verb", "priority": 1, "item": "first experience bullet", "proposal": "honest" },
+    { "kind": "grammar", "priority": 3, "item": "first summary", "proposal": null },
+    { "kind": "duplicate", "priority": 2, "item": "second of two units with identical text", "proposal": null }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "documents_view": "#/resumes/documents",
+  "documents_item": "#/resumes/documents/{kind}/{id}",
+  "source": {
+    "cover_letter": "#/resumes/generate/{id}",
+    "answers": "#/resumes/generate/{id}",
+    "interview_prep": "#/resumes/generate/{id}",
+    "recommendation_letter": "#/letters/letter/{id}",
+    "outreach_email": "#/outreach/email/{id}"
+  },
+  "approve_suffix": "/approve",
+  "rules": [
+    "source_link is null for a generated document without mission_id",
+    "approve_link = source_link + approve_suffix when needs_approval and source_link is not null; null otherwise (always null for outreach_email)",
+    "after handling a link the stage replaces the hash with its plain route (#/resumes/documents, #letters, #outreach) via history.replaceState",
+    "an /approve link focuses the source's Approve control and never arms or confirms it"
+  ],
+  "cases": [
+    { "kind": "cover_letter", "id": "doc-1", "mission_id": "app-1", "needs_approval": true, "source_link": "#/resumes/generate/doc-1", "approve_link": "#/resumes/generate/doc-1/approve" },
+    { "kind": "interview_prep", "id": "doc-2", "mission_id": null, "needs_approval": true, "source_link": null, "approve_link": null },
+    { "kind": "recommendation_letter", "id": "lor-1", "mission_id": null, "needs_approval": false, "source_link": "#/letters/letter/lor-1", "approve_link": null },
+    { "kind": "recommendation_letter", "id": "lor-2", "mission_id": "app-1", "needs_approval": true, "source_link": "#/letters/letter/lor-2", "approve_link": "#/letters/letter/lor-2/approve" },
+    { "kind": "outreach_email", "id": "em-1", "mission_id": "app-1", "needs_approval": false, "source_link": "#/outreach/email/em-1", "approve_link": null }
+  ]
+}

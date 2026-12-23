@@ -1,0 +1,21 @@
+{
+  "regions": [
+    { "code": "IN", "label": "India", "kind": "country" },
+    { "code": "US", "label": "US", "kind": "country" },
+    { "code": "CA", "label": "Canada", "kind": "country" },
+    { "code": "EU", "label": "EU", "kind": "group", "members": ["AT", "BE", "DE", "FR", "IE", "NL"] },
+    { "code": "APAC", "label": "Asia-Pacific", "kind": "group", "members": ["AU", "IN", "JP", "SG"] },
+    { "code": "WORLDWIDE", "label": "Anywhere", "kind": "group" }
+  ],
+  "posted_within": ["any", "24h", "3d", "7d", "30d"],
+  "work_modes": ["remote", "hybrid", "onsite"],
+  "employment_types": ["full_time", "contract", "part_time", "internship"],
+  "sources": [
+    { "id": "remotive", "label": "Remotive" },
+    { "id": "arbeitnow", "label": "Arbeitnow" },
+    { "id": "hn-who-is-hiring", "label": "HN Who is hiring" },
+    { "id": "watchlist", "label": "Your company watchlist" }
+  ],
+  "currencies": ["INR", "USD", "EUR", "GBP"],
+  "levels": ["intern", "junior", "mid", "senior", "staff", "principal"]
+}

@@ -1,0 +1,14 @@
+# A minimal, fictional profile for the resume-import tests (add-onboarding-sources D19).
+headlines = ["Your headline"]
+experience = []
+skills = []
+
+[basics]
+name = "Your Name"
+first_name = "Your"
+phone = ""
+email = "you@example.com"
+links = []
+
+[[summaries]]
+text = "A short summary about you."

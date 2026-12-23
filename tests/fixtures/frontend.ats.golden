@@ -1,0 +1,12 @@
+=== ATS keyword report ===
+Keyword match vs JD:             53.6%  (26 of 48 terms on resume)
+Coverage of what you can claim: 100.0%  (JD terms found anywhere in your profile)
+PDF check: everything on the resume reads back from the PDF, in order.
+Headline: Data Analyst (Dashboards: React, TypeScript, D3.js)
+
+Matched (26): React (x5), TypeScript (x3), CSS (x2), Lead (x2), REST (x2), Frontend (x2), AI (x1), AI coding tools (x1), AWS (x1), CI/CD (x1), Claude (x1), Claude Code (x1), Copilot (x1), Docker (x1), GitHub (x1), GitHub Actions (x1), HTML (x1), JavaScript (x1), Mentor (x1), Node.js (x1), Playwright (x1), Vite (x1), WCAG (x1), accessibility (x1), customer-facing (x1), performance (x1)
+
+Gaps: JD asks for these and your profile never mentions them (22): Core Web Vitals (x2), GraphQL (x2), React Testing Library (x2), Tailwind CSS (x2), cross-functional (x2), design system (x2), server-side rendering (x2), Datadog (x1), Jest (x1), Next.js (x1), React Query (x1), Redux (x1), Sentry (x1), Storybook (x1), Vue (x1), Webpack (x1), architecture (x1), backend (x1), code reviews (x1), end-to-end tests (x1), observability (x1), state management (x1)
+  -> Add one to data/profile.toml only if you genuinely have that experience.
+
+Repeated JD terms not in the lexicon (review; add to data/lexicon.txt if they're skills): Engineer (x2), Senior (x2)

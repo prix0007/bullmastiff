@@ -1,0 +1,27 @@
+{
+  "lor": [
+    { "id": "more_specific", "label": "More specific" },
+    { "id": "tighten", "label": "Tighten" },
+    { "id": "stronger_opening", "label": "Stronger opening" },
+    { "id": "match_job", "label": "Match this job", "needs": "letter.app_id" },
+    { "id": "more_formal", "label": "More formal" },
+    { "id": "warmer", "label": "Warmer" },
+    { "id": "custom", "label": "Something else", "needs": "custom" }
+  ],
+  "profile_item": [
+    { "id": "stronger_verb", "label": "Stronger verb" },
+    { "id": "quantify", "label": "Quantify (only with numbers already in my profile)" },
+    { "id": "shorter", "label": "Shorter" },
+    { "id": "clearer", "label": "Clearer" },
+    { "id": "fix_grammar", "label": "Fix grammar" },
+    { "id": "tailor_tone", "label": "Tailor tone for a role", "needs": "role" },
+    { "id": "custom", "label": "Something else", "needs": "custom" }
+  ],
+  "profile_review": [
+    { "id": "review", "label": "Review my whole profile" },
+    { "id": "custom", "label": "Review with a focus", "needs": "custom" }
+  ],
+  "limits": { "custom_chars": 500, "role_chars": 80, "accept_ids": 20, "lor_proposals": 8, "profile_item_proposals": 8, "review_proposals": 20, "review_suggestions": 20, "review_units": 150, "review_chars": 40000, "jd_excerpt_chars": 6000, "rationale_chars": 300 },
+  "suggestion_kinds": ["weak_verb", "unquantified", "duplicate", "grammar", "clarity"],
+  "priorities": { "1": "High", "2": "Medium", "3": "Low" }
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Regional Data Analyst - Demo Robotics careers</title>
+<!-- FICTIONAL fixture page for the auto-apply tests (openspec add-auto-apply D29). No external resources. -->
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--muted:#5f6368;--line:#dadce0;--accent:#1a73e8;--err:#c5221f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+.brand{font-weight:700;color:var(--accent)}
+.row{margin:16px 0}.row label,.row legend{display:block;font-weight:600;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=password],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit}
+textarea{min-height:96px}fieldset{border:0;padding:0;margin:0}
+.select__control{position:relative}.select__menu{border:1px solid var(--line);border-radius:6px;margin-top:4px;background:#fff}
+.select__option{padding:6px 10px;cursor:pointer}.select__option:hover{background:#e8f0fe}
+.actions{display:flex;gap:12px;margin-top:24px}
+button{font:inherit;padding:10px 20px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "JobPosting",
+ "title": "Regional Data Analyst",
+ "identifier": {
+  "@type": "PropertyValue",
+  "name": "Demo Robotics",
+  "value": "DR-GN-0003"
+ },
+ "datePosted": "2026-12-01",
+ "employmentType": "FULL_TIME",
+ "hiringOrganization": {
+  "@type": "Organization",
+  "name": "Demo Robotics",
+  "sameAs": "https://demo-robotics.example.com"
+ },
+ "jobLocationType": "TELECOMMUTE",
+ "applicantLocationRequirements": {
+  "@type": "Country",
+  "name": "United States"
+ },
+ "description": "&lt;p&gt;As our Regional Data Analyst, you will own reporting for one part of the business.&lt;/p&gt;&lt;p&gt;Demo Robotics builds small warehouse robots for regional retailers, and our operations data now drives every planning decision we make.&lt;/p&gt;&lt;p&gt;You will join a friendly analytics team of five and turn raw order, inventory and robot telemetry tables into clear weekly reports that store managers and engineers actually read.&lt;/p&gt;&lt;p&gt;Responsibilities: write and review SQL against our PostgreSQL warehouse; clean and merge messy spreadsheets with Python and pandas; build and maintain Tableau dashboards for sales, inventory and fleet health; run simple A/B tests with the product team; and present a short written summary every Monday.&lt;/p&gt;&lt;p&gt;Requirements: three or more years of experience as a data analyst or in a similar role; strong SQL; working Python for data cleaning; experience with a dashboard tool such as Tableau or Looker; and the habit of checking numbers twice before they reach a stakeholder.&lt;/p&gt;&lt;p&gt;Nice to have: R, experience with retail or logistics data, and Git for versioning analysis code.&lt;/p&gt;&lt;p&gt;This is a fictional job posting used only by automated tests. Demo Robotics is not a real company and nothing here is a real vacancy.&lt;/p&gt;"
+}
+</script>
+</head>
+<body>
+<main>
+<p class="brand">Demo Robotics careers</p>
+<h1>Regional Data Analyst</h1>
+<div id="description"><p>As our Regional Data Analyst, you will own reporting for one part of the business.</p><p>Demo Robotics builds small warehouse robots for regional retailers, and our operations data now drives every planning decision we make.</p><p>You will join a friendly analytics team of five and turn raw order, inventory and robot telemetry tables into clear weekly reports that store managers and engineers actually read.</p><p>Responsibilities: write and review SQL against our PostgreSQL warehouse; clean and merge messy spreadsheets with Python and pandas; build and maintain Tableau dashboards for sales, inventory and fleet health; run simple A/B tests with the product team; and present a short written summary every Monday.</p><p>Requirements: three or more years of experience as a data analyst or in a similar role; strong SQL; working Python for data cleaning; experience with a dashboard tool such as Tableau or Looker; and the habit of checking numbers twice before they reach a stakeholder.</p><p>Nice to have: R, experience with retail or logistics data, and Git for versioning analysis code.</p><p>This is a fictional job posting used only by automated tests. Demo Robotics is not a real company and nothing here is a real vacancy.</p></div>
+
+<p id="stepper" class="hint">Step 1 of 3</p>
+<form id="apply-form" data-fixture-form method="post" action="/ats/generic/demo-robotics/apply/submit" enctype="multipart/form-data">
+<section id="step-1">
+<h2>Your details</h2>
+<div class="row"><label for="full_name">Full name *</label><input type="text" id="full_name" name="full_name" required></div>
+<div class="row"><label for="email">Email address *</label><input type="email" id="email" name="email" required></div>
+<div class="row"><label for="phone">Phone *</label><input type="tel" id="phone" name="phone" required></div>
+<div class="row"><label for="team">Which team are you applying to? *</label><select id="team" name="team" required><option value="">Select</option><option value="platform">Platform</option><option value="mobile">Mobile</option><option value="regional retailers">Regional retailers</option></select></div>
+<div id="company-row" hidden><div class="row"><label for="current_company">Current company</label><input type="text" id="current_company" name="current_company"></div>
+</div>
+<div class="actions"><button type="button" id="next-1" class="primary">Next</button></div>
+</section>
+<section id="step-2" hidden>
+<h2>Questions</h2>
+<div class="row"><label for="why">Why do you want to work at Demo Robotics? *</label><textarea id="why" name="why" required></textarea></div>
+<div class="row"><label for="one_word">In one word, what do you build most? *</label><input type="text" id="one_word" name="one_word" required aria-errormessage="one_word-error"><small class="error" id="one_word-error" role="alert" hidden>One word only.</small></div>
+<div class="actions"><button type="button" id="back-2">Back</button><button type="button" id="next-2" class="primary">Next</button></div>
+</section>
+<section id="step-3" hidden>
+<h2>Experience</h2>
+<fieldset class="row"><legend>Do you have 5+ years of experience with SQL? *</legend><label class="check"><input type="radio" name="sql_years" value="yes" required> Yes</label><label class="check"><input type="radio" name="sql_years" value="no" required> No</label></fieldset>
+
+<div class="actions"><button type="button" id="back-3">Back</button><button type="submit" class="primary">Submit application</button></div>
+</section>
+</form>
+
+</main>
+<script>
+/* The form's own three steps and its validation (a real careers page does the same). */
+(function () {
+  var steps = [1, 2, 3].map(function (n) { return document.getElementById('step-' + n); });
+  var label = document.getElementById('stepper');
+  function show(n) { steps.forEach(function (s, i) { s.hidden = i !== n - 1; }); label.textContent = 'Step ' + n + ' of 3'; var h = steps[n - 1].querySelector('h2'); if (h) { h.tabIndex = -1; h.focus(); } }
+  var team = document.getElementById('team'), company = document.getElementById('company-row');
+  team.addEventListener('change', function () { company.hidden = team.value !== 'regional retailers'; });
+  var word = document.getElementById('one_word'), err = document.getElementById('one_word-error');
+  function checkWord() { var bad = /\s/.test(word.value.trim()); err.hidden = !bad; word.setAttribute('aria-invalid', bad ? 'true' : 'false'); return !bad; }
+  word.addEventListener('change', checkWord);
+  word.addEventListener('blur', checkWord);
+  function valid(s) { var bad = Array.from(s.querySelectorAll('input, select, textarea')).find(function (el) { return !el.closest('[hidden]') && !el.checkValidity(); }); if (bad) { bad.reportValidity(); return false; } return true; }
+  document.getElementById('next-1').addEventListener('click', function () { if (valid(steps[0])) show(2); });
+  document.getElementById('next-2').addEventListener('click', function () { if (checkWord() && valid(steps[1])) show(3); });
+  document.getElementById('back-2').addEventListener('click', function () { show(1); });
+  document.getElementById('back-3').addEventListener('click', function () { show(2); });
+})();
+</script>
+<script>
+/* TEST ONLY: the E2E "user's hand" (e2e/fixture-server.py, POST /ats/_hand). Playwright cannot reach
+   the auto-apply Brave window, so a spec queues what a person would do there (complete the CAPTCHA,
+   sign in, change a value, submit by hand, follow a link) and this fixture page does it. It runs only
+   when the fixture server serves the page over http, never from disk. Real ATS pages have nothing like it. */
+(function () {
+  if (location.protocol !== 'http:') return;
+  function appForm() { return document.querySelector('form[data-fixture-form]') || document.querySelector('form'); }
+  function byName(n) { return document.getElementsByName(n)[0] || null; }
+  function setValue(el, v) {
+    var proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, v);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function act(a) {
+    var f = appForm();
+    if (a.action === 'clear_captcha') {
+      document.querySelectorAll('.g-recaptcha').forEach(function (el) { el.remove(); });
+      var t = document.createElement('input');
+      t.type = 'hidden'; t.name = 'g-recaptcha-response'; t.value = 'fixture-token';
+      (f || document.body).appendChild(t);
+    } else if (a.action === 'sign_in') {
+      var u = byName('username'), p = byName('password');
+      if (u) u.value = 'jordan.sample@example.com';
+      if (p) p.value = 'fixture-password';
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'set') {
+      var el = byName(a.name);
+      if (el) setValue(el, a.value);
+    } else if (a.action === 'submit') {
+      // A person pressing the site's own button, required fields or not: no constraint validation.
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'navigate') {
+      location.href = a.to;
+    }
+  }
+  function poll() {
+    fetch('/ats/_hand?path=' + encodeURIComponent(location.pathname), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (a) { if (a && a.action) act(a); setTimeout(poll, 400); })
+      .catch(function () { setTimeout(poll, 2000); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

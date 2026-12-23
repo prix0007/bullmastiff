@@ -1,0 +1,193 @@
+{
+  "found": true,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "control": "text",
+      "name": "first_name",
+      "id": "first_name",
+      "label": "First Name",
+      "required": true,
+      "autocomplete": null,
+      "max_length": 255,
+      "accept": null,
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#last_name",
+      "control": "text",
+      "name": "last_name",
+      "id": "last_name",
+      "label": "Last Name",
+      "required": true,
+      "autocomplete": null,
+      "max_length": 255,
+      "accept": null,
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#email",
+      "control": "email",
+      "name": "email",
+      "id": "email",
+      "label": "Email",
+      "required": true,
+      "autocomplete": null,
+      "max_length": 255,
+      "accept": null,
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#phone",
+      "control": "tel",
+      "name": "phone",
+      "id": "phone",
+      "label": "Phone",
+      "required": true,
+      "autocomplete": null,
+      "max_length": 255,
+      "accept": null,
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#job_application_location",
+      "control": "text",
+      "name": "job_application[location]",
+      "id": "job_application_location",
+      "label": "Location (City)",
+      "required": false,
+      "autocomplete": null,
+      "max_length": 255,
+      "accept": null,
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#resume",
+      "control": "file",
+      "name": "resume",
+      "id": "resume",
+      "label": "Resume/CV",
+      "required": true,
+      "autocomplete": null,
+      "max_length": null,
+      "accept": ".pdf,.doc,.docx,.txt,.rtf",
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#cover_letter",
+      "control": "file",
+      "name": "cover_letter",
+      "id": "cover_letter",
+      "label": "Cover Letter",
+      "required": false,
+      "autocomplete": null,
+      "max_length": null,
+      "accept": ".pdf,.doc,.docx,.txt,.rtf",
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#job_application_answers_attributes_0_text_value",
+      "control": "text",
+      "name": "job_application[answers_attributes][0][text_value]",
+      "id": "job_application_answers_attributes_0_text_value",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "autocomplete": null,
+      "max_length": 255,
+      "accept": null,
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#job_application_answers_attributes_2_text_value",
+      "control": "textarea",
+      "name": "job_application[answers_attributes][2][text_value]",
+      "id": "job_application_answers_attributes_2_text_value",
+      "label": "Why do you want to work at Demo Robotics?",
+      "required": true,
+      "autocomplete": null,
+      "max_length": 10000,
+      "accept": null,
+      "options": null,
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#job_application_answers_attributes_3_boolean_value",
+      "control": "select",
+      "name": "job_application[answers_attributes][3][boolean_value]",
+      "id": "job_application_answers_attributes_3_boolean_value",
+      "label": "Are you legally authorized to work in the country where this job is located?",
+      "required": true,
+      "autocomplete": null,
+      "max_length": null,
+      "accept": null,
+      "options": [
+        {
+          "value": "",
+          "label": "Please select"
+        },
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "0",
+          "label": "No"
+        }
+      ],
+      "value": "",
+      "visible": true
+    },
+    {
+      "selector": "#job_application_gender",
+      "control": "select",
+      "name": "job_application[gender]",
+      "id": "job_application_gender",
+      "label": "Gender",
+      "required": false,
+      "autocomplete": null,
+      "max_length": null,
+      "accept": null,
+      "options": [
+        {
+          "value": "",
+          "label": "Please select"
+        },
+        {
+          "value": "1",
+          "label": "Male"
+        },
+        {
+          "value": "2",
+          "label": "Female"
+        },
+        {
+          "value": "3",
+          "label": "Non-binary"
+        },
+        {
+          "value": "9",
+          "label": "Decline To Self Identify"
+        }
+      ],
+      "value": "",
+      "visible": true
+    }
+  ]
+}

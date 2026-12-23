@@ -1,0 +1,1144 @@
+# Job portals catalogue (Phase 3 T4), curated from tech-job-portals.txt.
+#
+# access:
+#   feed   - an official public API or RSS feed that allows automated reading (checked against the
+#            portal's own docs, see `docs`); fetched by a feed adapter with only the search words.
+#   search - a deep link with the query (and location) filled in, opened in the user's browser.
+#   link   - the portal's home page only.
+# no_automation = true marks portals whose terms forbid scraping or automated access: they are
+# only ever links. No portal without an official feed is fetched.
+# search templates: {q} the encoded query, {location} the encoded location, {q_slug} words-joined-by-dashes.
+# skills / places: the portal is on by default when the profile names one of these skills, or a
+# preferred location contains one of these places.
+
+[[portal]]
+id = "linkedin"
+name = "LinkedIn Jobs"
+url = "https://www.linkedin.com/jobs"
+region = "Global"
+categories = ["general"]
+access = "search"
+search = "https://www.linkedin.com/jobs/search/?keywords={q}&location={location}"
+default_on = true
+no_automation = true
+
+[[portal]]
+id = "indeed"
+name = "Indeed"
+url = "https://www.indeed.com"
+region = "Global"
+categories = ["general"]
+access = "search"
+search = "https://www.indeed.com/jobs?q={q}&l={location}"
+no_automation = true
+
+[[portal]]
+id = "indeed-in"
+name = "Indeed India"
+url = "https://in.indeed.com"
+region = "India"
+categories = ["general", "india"]
+access = "search"
+search = "https://in.indeed.com/jobs?q={q}&l={location}"
+no_automation = true
+
+[[portal]]
+id = "glassdoor"
+name = "Glassdoor"
+url = "https://www.glassdoor.com"
+region = "Global"
+categories = ["general"]
+access = "search"
+search = "https://www.glassdoor.com/Job/jobs.htm?sc.keyword={q}&locKeyword={location}"
+no_automation = true
+
+[[portal]]
+id = "naukri"
+name = "Naukri"
+url = "https://www.naukri.com"
+region = "India"
+categories = ["general", "india"]
+access = "search"
+search = "https://www.naukri.com/{q_slug}-jobs"
+no_automation = true
+
+[[portal]]
+id = "foundit"
+name = "foundit (Monster India)"
+url = "https://www.foundit.in"
+region = "India"
+categories = ["general", "india"]
+access = "search"
+search = "https://www.foundit.in/srp/results?query={q}&locations={location}"
+no_automation = true
+
+[[portal]]
+id = "shine"
+name = "Shine"
+url = "https://www.shine.com"
+region = "India"
+categories = ["general", "india"]
+access = "search"
+search = "https://www.shine.com/job-search/{q_slug}-jobs"
+no_automation = true
+
+[[portal]]
+id = "timesjobs"
+name = "TimesJobs"
+url = "https://www.timesjobs.com"
+region = "India"
+categories = ["general", "india"]
+access = "search"
+search = "https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords={q}&txtLocation={location}"
+no_automation = true
+
+[[portal]]
+id = "ziprecruiter"
+name = "ZipRecruiter"
+url = "https://www.ziprecruiter.com"
+region = "United States"
+categories = ["general"]
+access = "search"
+search = "https://www.ziprecruiter.com/jobs-search?search={q}&location={location}"
+no_automation = true
+
+[[portal]]
+id = "simplyhired"
+name = "SimplyHired"
+url = "https://www.simplyhired.com"
+region = "United States"
+categories = ["general"]
+access = "search"
+search = "https://www.simplyhired.com/search?q={q}&l={location}"
+no_automation = true
+
+[[portal]]
+id = "instahyre"
+name = "Instahyre"
+url = "https://www.instahyre.com"
+region = "India"
+categories = ["india", "startup"]
+access = "link"
+
+[[portal]]
+id = "cutshort"
+name = "Cutshort"
+url = "https://cutshort.io"
+region = "India"
+categories = ["india", "startup"]
+access = "link"
+
+[[portal]]
+id = "hirist"
+name = "hirist.tech"
+url = "https://www.hirist.tech"
+region = "India"
+categories = ["india"]
+access = "link"
+
+[[portal]]
+id = "techgig"
+name = "TechGig"
+url = "https://www.techgig.com"
+region = "India"
+categories = ["india"]
+access = "link"
+
+[[portal]]
+id = "uplers"
+name = "Uplers"
+url = "https://www.uplers.com"
+region = "India"
+categories = ["india", "remote"]
+access = "link"
+
+[[portal]]
+id = "internshala"
+name = "Internshala"
+url = "https://internshala.com"
+region = "India"
+categories = ["india"]
+access = "link"
+
+[[portal]]
+id = "unstop"
+name = "Unstop"
+url = "https://unstop.com"
+region = "India"
+categories = ["india"]
+access = "link"
+
+[[portal]]
+id = "freshersworld"
+name = "Freshersworld"
+url = "https://www.freshersworld.com"
+region = "India"
+categories = ["india"]
+access = "link"
+
+[[portal]]
+id = "herkey"
+name = "HerKey"
+url = "https://www.herkey.com"
+region = "India"
+categories = ["india"]
+access = "link"
+
+[[portal]]
+id = "wellfound"
+name = "Wellfound (AngelList Talent)"
+url = "https://wellfound.com"
+region = "Global"
+categories = ["startup"]
+access = "link"
+no_automation = true
+
+[[portal]]
+id = "workatastartup"
+name = "Work at a Startup (YC)"
+url = "https://www.workatastartup.com"
+region = "Global"
+categories = ["startup"]
+access = "link"
+
+[[portal]]
+id = "yc-jobs"
+name = "Y Combinator Jobs"
+url = "https://www.ycombinator.com/jobs"
+region = "Global"
+categories = ["startup"]
+access = "link"
+
+[[portal]]
+id = "hn-jobs"
+name = "Hacker News Jobs"
+url = "https://news.ycombinator.com/jobs"
+region = "Global"
+categories = ["startup"]
+access = "link"
+note = "The monthly \"Who is hiring?\" thread is searched by the Hacker News feed below."
+
+[[portal]]
+id = "hnhiring"
+name = "HN Hiring"
+url = "https://hnhiring.com"
+region = "Global"
+categories = ["startup", "aggregator"]
+access = "link"
+
+[[portal]]
+id = "startup-jobs"
+name = "startup.jobs"
+url = "https://startup.jobs"
+region = "Global"
+categories = ["startup"]
+access = "search"
+search = "https://startup.jobs/?q={q}"
+
+[[portal]]
+id = "topstartups"
+name = "Top Startups"
+url = "https://topstartups.io"
+region = "Global"
+categories = ["startup"]
+access = "link"
+
+[[portal]]
+id = "underdog"
+name = "Underdog.io"
+url = "https://underdog.io"
+region = "United States"
+categories = ["startup"]
+access = "link"
+
+[[portal]]
+id = "welcometothejungle"
+name = "Welcome to the Jungle"
+url = "https://www.welcometothejungle.com"
+region = "Europe, United States"
+categories = ["startup", "general"]
+access = "link"
+
+[[portal]]
+id = "dice"
+name = "Dice"
+url = "https://www.dice.com"
+region = "United States"
+categories = ["general"]
+access = "search"
+search = "https://www.dice.com/jobs?q={q}&location={location}"
+no_automation = true
+
+[[portal]]
+id = "builtin"
+name = "Built In"
+url = "https://builtin.com/jobs"
+region = "United States"
+categories = ["general", "startup"]
+access = "search"
+search = "https://builtin.com/jobs?search={q}"
+
+[[portal]]
+id = "techfetch"
+name = "TechFetch"
+url = "https://www.techfetch.com"
+region = "United States"
+categories = ["general"]
+access = "link"
+
+[[portal]]
+id = "crunchboard"
+name = "CrunchBoard"
+url = "https://www.crunchboard.com"
+region = "United States"
+categories = ["startup"]
+access = "link"
+
+[[portal]]
+id = "devjobsscanner"
+name = "devjobsscanner"
+url = "https://www.devjobsscanner.com"
+region = "Global"
+categories = ["aggregator"]
+access = "link"
+
+[[portal]]
+id = "devitjobs"
+name = "DevITjobs"
+url = "https://devitjobs.com"
+region = "Europe, United States"
+categories = ["general"]
+access = "link"
+
+[[portal]]
+id = "wearedevelopers"
+name = "WeAreDevelopers"
+url = "https://www.wearedevelopers.com"
+region = "Europe"
+categories = ["general"]
+access = "link"
+
+[[portal]]
+id = "levelsfyi"
+name = "Levels.fyi Jobs"
+url = "https://www.levels.fyi/jobs"
+region = "Global"
+categories = ["general"]
+access = "search"
+search = "https://www.levels.fyi/jobs?searchText={q}"
+
+[[portal]]
+id = "blind"
+name = "Blind Jobs"
+url = "https://www.teamblind.com/jobs"
+region = "Global"
+categories = ["general"]
+access = "link"
+
+[[portal]]
+id = "simplify"
+name = "Simplify Jobs"
+url = "https://simplify.jobs"
+region = "United States"
+categories = ["aggregator"]
+access = "link"
+
+[[portal]]
+id = "hiringcafe"
+name = "hiring.cafe"
+url = "https://hiring.cafe"
+region = "Global"
+categories = ["aggregator"]
+access = "link"
+
+[[portal]]
+id = "jobright"
+name = "Jobright"
+url = "https://jobright.ai"
+region = "United States"
+categories = ["aggregator"]
+access = "link"
+
+[[portal]]
+id = "weworkremotely"
+name = "We Work Remotely"
+url = "https://weworkremotely.com"
+region = "Remote"
+categories = ["remote"]
+access = "feed"
+search = "https://weworkremotely.com/remote-jobs/search?term={q}"
+feed = "weworkremotely"
+docs = "https://weworkremotely.com/remote-job-rss-feed"
+terms = "Public RSS feed; credit We Work Remotely and link back to each listing."
+
+[[portal]]
+id = "remoteok"
+name = "Remote OK"
+url = "https://remoteok.com"
+region = "Remote"
+categories = ["remote"]
+access = "feed"
+search = "https://remoteok.com/remote-{q_slug}-jobs"
+feed = "remoteok"
+docs = "https://remoteok.com/api"
+terms = "Public JSON API; link back to the listing on Remote OK and name Remote OK as the source."
+
+[[portal]]
+id = "remotive"
+name = "Remotive"
+url = "https://remotive.com"
+region = "Remote"
+categories = ["remote"]
+access = "feed"
+feed = "remotive"
+builtin = true
+docs = "https://github.com/remotive-io/remote-jobs-api"
+terms = "Public API; at most 2 requests a minute, link back and name Remotive as the source."
+
+[[portal]]
+id = "remote-co"
+name = "Remote.co"
+url = "https://remote.co"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+
+[[portal]]
+id = "flexjobs"
+name = "FlexJobs"
+url = "https://www.flexjobs.com"
+region = "Remote"
+categories = ["remote"]
+access = "search"
+search = "https://www.flexjobs.com/search?search={q}&location={location}"
+no_automation = true
+
+[[portal]]
+id = "workingnomads"
+name = "Working Nomads"
+url = "https://www.workingnomads.com"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+note = "No documented public API, so it is not fetched."
+
+[[portal]]
+id = "arc"
+name = "Arc.dev"
+url = "https://arc.dev"
+region = "Remote"
+categories = ["remote", "freelance"]
+access = "link"
+
+[[portal]]
+id = "nodesk"
+name = "NoDesk"
+url = "https://nodesk.co"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+
+[[portal]]
+id = "jobspresso"
+name = "Jobspresso"
+url = "https://jobspresso.co"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+
+[[portal]]
+id = "himalayas"
+name = "Himalayas"
+url = "https://himalayas.app"
+region = "Remote"
+categories = ["remote"]
+access = "feed"
+search = "https://himalayas.app/jobs?q={q}"
+feed = "himalayas"
+docs = "https://himalayas.app/api"
+terms = "Public JSON API (no key, lower limits without one); keep the apply link unchanged and show Himalayas as the source."
+
+[[portal]]
+id = "justremote"
+name = "JustRemote"
+url = "https://justremote.co"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+
+[[portal]]
+id = "jobgether"
+name = "Jobgether"
+url = "https://jobgether.com"
+region = "Remote"
+categories = ["remote", "aggregator"]
+access = "link"
+
+[[portal]]
+id = "remote-com"
+name = "Remote.com Jobs"
+url = "https://remote.com/jobs"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+
+[[portal]]
+id = "euremotejobs"
+name = "EU Remote Jobs"
+url = "https://euremotejobs.com"
+region = "Europe"
+categories = ["remote", "regional"]
+access = "link"
+
+[[portal]]
+id = "remoterocketship"
+name = "Remote Rocketship"
+url = "https://www.remoterocketship.com"
+region = "Remote"
+categories = ["remote", "aggregator"]
+access = "link"
+
+[[portal]]
+id = "remote100k"
+name = "Remote100K"
+url = "https://remote100k.com"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+
+[[portal]]
+id = "4dayweek"
+name = "4 Day Week"
+url = "https://4dayweek.io"
+region = "Remote"
+categories = ["remote"]
+access = "link"
+
+[[portal]]
+id = "turing"
+name = "Turing"
+url = "https://www.turing.com"
+region = "Remote"
+categories = ["freelance", "remote"]
+access = "link"
+
+[[portal]]
+id = "toptal"
+name = "Toptal"
+url = "https://www.toptal.com"
+region = "Remote"
+categories = ["freelance"]
+access = "link"
+
+[[portal]]
+id = "upwork"
+name = "Upwork"
+url = "https://www.upwork.com"
+region = "Global"
+categories = ["freelance"]
+access = "search"
+search = "https://www.upwork.com/nx/search/jobs/?q={q}"
+no_automation = true
+
+[[portal]]
+id = "crossover"
+name = "Crossover"
+url = "https://www.crossover.com"
+region = "Remote"
+categories = ["remote", "freelance"]
+access = "link"
+
+[[portal]]
+id = "lemon"
+name = "Lemon.io"
+url = "https://lemon.io"
+region = "Remote"
+categories = ["freelance"]
+access = "link"
+
+[[portal]]
+id = "gun-io"
+name = "Gun.io"
+url = "https://gun.io"
+region = "Remote"
+categories = ["freelance"]
+access = "link"
+
+[[portal]]
+id = "contra"
+name = "Contra"
+url = "https://contra.com"
+region = "Global"
+categories = ["freelance"]
+access = "link"
+
+[[portal]]
+id = "andela"
+name = "Andela"
+url = "https://www.andela.com"
+region = "Remote"
+categories = ["freelance", "remote"]
+access = "link"
+
+[[portal]]
+id = "braintrust"
+name = "Braintrust"
+url = "https://www.usebraintrust.com"
+region = "Remote"
+categories = ["freelance"]
+access = "link"
+
+[[portal]]
+id = "micro1"
+name = "micro1"
+url = "https://www.micro1.ai"
+region = "Remote"
+categories = ["freelance", "ai-data"]
+access = "link"
+
+[[portal]]
+id = "mercor"
+name = "Mercor"
+url = "https://mercor.com"
+region = "Remote"
+categories = ["freelance", "ai-data"]
+access = "link"
+
+[[portal]]
+id = "aijobs-net"
+name = "aijobs.net"
+url = "https://aijobs.net"
+region = "Global"
+categories = ["ai-data"]
+access = "link"
+
+[[portal]]
+id = "aijobs-ai"
+name = "AI Jobs (aijobs.ai)"
+url = "https://aijobs.ai"
+region = "Global"
+categories = ["ai-data"]
+access = "link"
+
+[[portal]]
+id = "datasciencejobs"
+name = "DataScienceJobs"
+url = "https://www.datasciencejobs.com"
+region = "United States"
+categories = ["ai-data"]
+access = "link"
+
+[[portal]]
+id = "kdnuggets"
+name = "KDnuggets Jobs"
+url = "https://www.kdnuggets.com/jobs"
+region = "Global"
+categories = ["ai-data"]
+access = "link"
+
+[[portal]]
+id = "machinehack"
+name = "MachineHack"
+url = "https://machinehack.com"
+region = "India"
+categories = ["ai-data", "india"]
+access = "link"
+
+[[portal]]
+id = "datajobs"
+name = "DataJobs"
+url = "https://datajobs.com"
+region = "United States"
+categories = ["ai-data"]
+access = "link"
+
+[[portal]]
+id = "outerjoin"
+name = "OuterJoin"
+url = "https://outerjoin.us"
+region = "Remote"
+categories = ["ai-data", "remote"]
+access = "link"
+
+[[portal]]
+id = "80000hours"
+name = "80,000 Hours Job Board"
+url = "https://jobs.80000hours.org"
+region = "Global"
+categories = ["ai-data"]
+access = "link"
+
+[[portal]]
+id = "web3-career"
+name = "web3.career"
+url = "https://web3.career"
+region = "Global"
+categories = ["web3"]
+access = "search"
+search = "https://web3.career/{q_slug}-jobs"
+note = "Its API needs a sign-up key, so it is a search link here."
+
+[[portal]]
+id = "cryptojobslist"
+name = "Crypto Jobs List"
+url = "https://cryptojobslist.com"
+region = "Global"
+categories = ["web3"]
+access = "link"
+
+[[portal]]
+id = "crypto-jobs"
+name = "crypto.jobs"
+url = "https://crypto.jobs"
+region = "Global"
+categories = ["web3"]
+access = "link"
+
+[[portal]]
+id = "cryptocurrencyjobs"
+name = "Cryptocurrency Jobs"
+url = "https://cryptocurrencyjobs.co"
+region = "Global"
+categories = ["web3"]
+access = "link"
+
+[[portal]]
+id = "cryptojobs-com"
+name = "CryptoJobs"
+url = "https://www.cryptojobs.com"
+region = "Global"
+categories = ["web3"]
+access = "link"
+
+[[portal]]
+id = "remote3"
+name = "Remote3"
+url = "https://remote3.co"
+region = "Remote"
+categories = ["web3", "remote"]
+access = "link"
+
+[[portal]]
+id = "cybersecurityjobs"
+name = "CyberSecurityJobs"
+url = "https://www.cybersecurityjobs.com"
+region = "United States"
+categories = ["security"]
+access = "link"
+
+[[portal]]
+id = "cybersecjobs"
+name = "CyberSecJobs"
+url = "https://cybersecjobs.com"
+region = "Global"
+categories = ["security"]
+access = "link"
+
+[[portal]]
+id = "cybersecurityjobsite"
+name = "Cyber Security Job Site"
+url = "https://www.cybersecurityjobsite.com"
+region = "United Kingdom"
+categories = ["security"]
+access = "link"
+
+[[portal]]
+id = "isecjobs"
+name = "isecjobs"
+url = "https://isecjobs.com"
+region = "Global"
+categories = ["security"]
+access = "link"
+
+[[portal]]
+id = "cybersn"
+name = "CyberSN"
+url = "https://www.cybersn.com"
+region = "United States"
+categories = ["security"]
+access = "link"
+
+[[portal]]
+id = "ninjajobs"
+name = "NinjaJobs"
+url = "https://ninjajobs.org"
+region = "Global"
+categories = ["security"]
+access = "link"
+
+[[portal]]
+id = "clearancejobs"
+name = "ClearanceJobs"
+url = "https://www.clearancejobs.com"
+region = "United States"
+categories = ["security"]
+access = "link"
+
+[[portal]]
+id = "golang-cafe"
+name = "Golang Cafe"
+url = "https://golang.cafe"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["golang"]
+
+[[portal]]
+id = "golangprojects"
+name = "Golang Projects"
+url = "https://www.golangprojects.com"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["golang"]
+
+[[portal]]
+id = "python-jobs"
+name = "Python.org Job Board"
+url = "https://www.python.org/jobs"
+region = "Global"
+categories = ["language"]
+access = "feed"
+feed = "python-jobs"
+docs = "https://www.python.org/jobs/feed/rss/"
+terms = "Official RSS feed linked from the job board (\"Subscribe via RSS\")."
+skills = ["python", "django"]
+
+[[portal]]
+id = "rustjobs"
+name = "Rust Jobs"
+url = "https://rustjobs.dev"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["rust"]
+
+[[portal]]
+id = "larajobs"
+name = "LaraJobs"
+url = "https://larajobs.com"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["laravel", "php"]
+
+[[portal]]
+id = "vuejobs"
+name = "VueJobs"
+url = "https://vuejobs.com"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["vue", "vue.js", "nuxt"]
+
+[[portal]]
+id = "rails-jobs"
+name = "Ruby on Rails Jobs"
+url = "https://jobs.rubyonrails.org"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["ruby", "rails"]
+
+[[portal]]
+id = "rubyonremote"
+name = "Ruby on Remote"
+url = "https://rubyonremote.com"
+region = "Remote"
+categories = ["language", "remote"]
+access = "link"
+skills = ["ruby", "rails"]
+
+[[portal]]
+id = "wordpress-jobs"
+name = "WordPress Jobs"
+url = "https://jobs.wordpress.net"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["wordpress"]
+
+[[portal]]
+id = "drupal-jobs"
+name = "Drupal Jobs"
+url = "https://jobs.drupal.org"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["drupal"]
+
+[[portal]]
+id = "functional-works"
+name = "Functional Works"
+url = "https://functional.works-hub.com"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["haskell", "scala", "clojure", "elixir", "erlang", "ocaml", "f#"]
+
+[[portal]]
+id = "elixirjobs"
+name = "Elixir Jobs"
+url = "https://elixirjobs.net"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["elixir", "phoenix"]
+
+[[portal]]
+id = "kube-careers"
+name = "Kube Careers"
+url = "https://kube.careers"
+region = "Global"
+categories = ["language"]
+access = "link"
+skills = ["kubernetes"]
+
+[[portal]]
+id = "dribbble"
+name = "Dribbble Jobs"
+url = "https://dribbble.com/jobs"
+region = "Global"
+categories = ["design"]
+access = "link"
+
+[[portal]]
+id = "behance"
+name = "Behance Jobs"
+url = "https://www.behance.net/joblist"
+region = "Global"
+categories = ["design"]
+access = "link"
+
+[[portal]]
+id = "hitmarker"
+name = "Hitmarker"
+url = "https://hitmarker.net"
+region = "Global"
+categories = ["design"]
+access = "link"
+note = "Games and esports jobs."
+
+[[portal]]
+id = "workwithindies"
+name = "Work With Indies"
+url = "https://workwithindies.com"
+region = "Global"
+categories = ["design"]
+access = "link"
+note = "Indie games jobs."
+
+[[portal]]
+id = "climatebase"
+name = "Climatebase"
+url = "https://climatebase.org"
+region = "Global"
+categories = ["general"]
+access = "link"
+note = "Climate jobs."
+
+[[portal]]
+id = "techjobsforgood"
+name = "Tech Jobs for Good"
+url = "https://techjobsforgood.com"
+region = "United States"
+categories = ["general"]
+access = "link"
+note = "Impact jobs."
+
+[[portal]]
+id = "powertofly"
+name = "PowerToFly"
+url = "https://powertofly.com"
+region = "Global"
+categories = ["general", "remote"]
+access = "link"
+
+[[portal]]
+id = "relocateme"
+name = "Relocate.me"
+url = "https://relocate.me"
+region = "Europe"
+categories = ["regional"]
+access = "link"
+note = "Jobs with relocation."
+
+[[portal]]
+id = "berlinstartupjobs"
+name = "Berlin Startup Jobs"
+url = "https://berlinstartupjobs.com"
+region = "Germany"
+categories = ["regional", "startup"]
+access = "link"
+places = ["berlin", "germany"]
+
+[[portal]]
+id = "swissdevjobs"
+name = "SwissDevJobs"
+url = "https://swissdevjobs.ch"
+region = "Switzerland"
+categories = ["regional"]
+access = "link"
+places = ["switzerland", "zurich", "zürich", "geneva", "basel", "bern", "lausanne"]
+
+[[portal]]
+id = "landing-jobs"
+name = "Landing.jobs"
+url = "https://landing.jobs"
+region = "Portugal, Europe"
+categories = ["regional"]
+access = "link"
+places = ["portugal", "lisbon", "porto"]
+
+[[portal]]
+id = "nofluffjobs"
+name = "No Fluff Jobs"
+url = "https://nofluffjobs.com"
+region = "Poland, Central Europe"
+categories = ["regional"]
+access = "link"
+places = ["poland", "warsaw", "krakow", "kraków", "wroclaw", "wrocław"]
+
+[[portal]]
+id = "justjoinit"
+name = "Just Join IT"
+url = "https://justjoin.it"
+region = "Poland"
+categories = ["regional"]
+access = "link"
+places = ["poland", "warsaw", "krakow", "kraków", "wroclaw", "wrocław"]
+
+[[portal]]
+id = "bulldogjob"
+name = "Bulldogjob"
+url = "https://bulldogjob.com"
+region = "Poland"
+categories = ["regional"]
+access = "link"
+places = ["poland", "warsaw", "krakow", "kraków"]
+
+[[portal]]
+id = "cwjobs"
+name = "CWJobs"
+url = "https://www.cwjobs.co.uk"
+region = "United Kingdom"
+categories = ["regional"]
+access = "link"
+places = ["uk", "united kingdom", "london", "manchester", "edinburgh"]
+
+[[portal]]
+id = "technojobs"
+name = "Technojobs"
+url = "https://www.technojobs.co.uk"
+region = "United Kingdom"
+categories = ["regional"]
+access = "link"
+places = ["uk", "united kingdom", "london", "manchester", "edinburgh"]
+
+[[portal]]
+id = "tokyodev"
+name = "TokyoDev"
+url = "https://www.tokyodev.com"
+region = "Japan"
+categories = ["regional"]
+access = "link"
+places = ["japan", "tokyo", "osaka"]
+
+[[portal]]
+id = "japan-dev"
+name = "Japan Dev"
+url = "https://japan-dev.com"
+region = "Japan"
+categories = ["regional"]
+access = "link"
+places = ["japan", "tokyo", "osaka"]
+
+[[portal]]
+id = "nodeflair"
+name = "NodeFlair"
+url = "https://nodeflair.com"
+region = "Singapore, Asia"
+categories = ["regional"]
+access = "link"
+places = ["singapore", "malaysia", "kuala lumpur"]
+
+[[portal]]
+id = "techinasia"
+name = "Tech in Asia Jobs"
+url = "https://www.techinasia.com/jobs"
+region = "Asia"
+categories = ["regional", "startup"]
+access = "link"
+places = ["singapore", "indonesia", "jakarta", "vietnam", "philippines", "malaysia"]
+
+[[portal]]
+id = "glints"
+name = "Glints"
+url = "https://glints.com"
+region = "Southeast Asia"
+categories = ["regional"]
+access = "link"
+places = ["singapore", "indonesia", "jakarta", "vietnam", "malaysia", "taiwan"]
+
+[[portal]]
+id = "naukrigulf"
+name = "Naukrigulf"
+url = "https://www.naukrigulf.com"
+region = "Gulf"
+categories = ["regional"]
+access = "search"
+search = "https://www.naukrigulf.com/{q_slug}-jobs"
+no_automation = true
+places = ["dubai", "uae", "abu dhabi", "qatar", "doha", "saudi", "riyadh", "oman", "kuwait", "bahrain"]
+
+[[portal]]
+id = "bayt"
+name = "Bayt"
+url = "https://www.bayt.com"
+region = "Middle East"
+categories = ["regional"]
+access = "link"
+no_automation = true
+places = ["dubai", "uae", "abu dhabi", "qatar", "doha", "saudi", "riyadh", "egypt", "cairo", "jordan"]
+
+[[portal]]
+id = "jobboardsearch"
+name = "Job Board Search"
+url = "https://jobboardsearch.com"
+region = "Global"
+categories = ["aggregator"]
+access = "link"
+note = "A directory of job boards."
+
+[[portal]]
+id = "awesome-job-boards"
+name = "Awesome Job Boards"
+url = "https://github.com/tramcar/awesome-job-boards"
+region = "Global"
+categories = ["aggregator"]
+access = "link"
+note = "A curated list of job boards on GitHub."
+
+[[portal]]
+id = "arbeitnow"
+name = "Arbeitnow"
+url = "https://www.arbeitnow.com"
+region = "Europe, Remote"
+categories = ["general", "remote"]
+access = "feed"
+feed = "arbeitnow"
+builtin = true
+docs = "https://www.arbeitnow.com/api"
+terms = "Free public job board API."
+
+[[portal]]
+id = "hn-who-is-hiring"
+name = "Hacker News \"Who is hiring?\""
+url = "https://news.ycombinator.com/submitted?id=whoishiring"
+region = "Global"
+categories = ["startup"]
+access = "feed"
+feed = "hn-who-is-hiring"
+builtin = true
+docs = "https://hn.algolia.com/api"
+terms = "Public HN Search API by Algolia; the monthly thread's top-level posts."

@@ -1,0 +1,9 @@
+{
+  "undone": ["p1"],
+  "letter": { "id": "lor-3", "status": "draft", "updated_ms": 1765100009000, "approved_ms": null, "polished": true, "pdf": null, "body": "…" },
+  "base": { "letter_id": "lor-3", "version": 1765100009000 },
+  "proposals": [
+    { "id": "p1", "item_ref": "para:1", "label": "Paragraph 2", "range": { "start": 32, "end": 112 }, "before": "…", "after": "…", "rationale": "…", "borrowed": [], "guard": { "status": "ok" }, "status": "open" }
+  ],
+  "can_undo": false
+}

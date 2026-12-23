@@ -1,0 +1,27 @@
+Return-Path: <jane@acme.example>
+From: "Jane Doe" <jane@acme.example>
+To: Jordan Sample <jordan.sample@example.com>
+Subject: Re: Senior Frontend Engineer at Acme
+Date: Fri, 04 Dec 2026 18:30:00 +0000
+Message-ID: <CAJane123@mail.gmail.com>
+In-Reply-To: <jordan-1@resume-hud.local>
+References: <jordan-1@resume-hud.local>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Jordan,
+
+Thanks for reaching out! Are you available for a 30 minute call next Tues=
+day?
+
+> On Thu, Jordan wrote:
+> I am reaching out about the role
+--b1
+Content-Type: text/html; charset="UTF-8"
+
+<p>Hi Jordan,</p><p>Thanks for reaching out! Are you available?</p>
+--b1--

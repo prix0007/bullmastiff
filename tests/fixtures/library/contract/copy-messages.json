@@ -1,0 +1,19 @@
+{
+  "success": {
+    "": "Copied: {title}",
+    "approval": "Copied draft (not approved yet): {title}",
+    "send": "Copied draft (not sent yet): {title}"
+  },
+  "unsaved_suffix": " (unsaved changes included)",
+  "failure": "Couldn't copy. Select the text and press ⌘C (Ctrl+C on Windows or Linux).",
+  "empty_tooltip": "Nothing to copy yet",
+  "busy_label": "Copying…",
+  "done_label": "Copied",
+  "done_ms": 1500,
+  "toast_key": "copy",
+  "draft_by_item": [
+    { "needs_approval": true, "draft": "approval" },
+    { "kind": "outreach_email", "status": "draft", "draft": "send" },
+    { "otherwise": true, "draft": "" }
+  ]
+}

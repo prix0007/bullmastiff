@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "recommenders": [
+    {
+      "id": "rec-1796438315903-1",
+      "name": "Alex Moreau",
+      "title": "Staff Engineer",
+      "org": "Example Corp",
+      "email": "alex.moreau@example.com",
+      "relationship": "Tech lead on the dashboard team",
+      "known_since": "2021",
+      "notes": "Worked together on the explorer rewrite.",
+      "evidence": [
+        "exp/0/b/0"
+      ]
+    },
+    {
+      "id": "rec-1796438315909-2",
+      "name": "Priya Shah",
+      "title": "Product Manager",
+      "org": "Example Corp",
+      "email": "priya.shah@example.com",
+      "relationship": "PM for the analytics product",
+      "known_since": "2022",
+      "notes": "",
+      "evidence": []
+    }
+  ],
+  "letters": [
+    {
+      "id": "lor-1796438315914-3",
+      "recommender_id": "rec-1796438315903-1",
+      "app_id": "nova-labs-frontend-engineer",
+      "addressee": "Hiring Committee, Nova Labs",
+      "body": "To the hiring committee,\n\nI recommend the candidate.",
+      "status": "approved",
+      "created_ms": 1796438315914,
+      "updated_ms": 1796438315914,
+      "sent_for_review_ms": 1764200000000,
+      "approved_ms": 1764300000000,
+      "polished": false,
+      "pdf": null
+    },
+    {
+      "id": "lor-1796438315927-4",
+      "recommender_id": "rec-1796438315909-2",
+      "app_id": null,
+      "addressee": "To whom it may concern",
+      "body": "A general letter draft.",
+      "status": "draft",
+      "created_ms": 1796438315927,
+      "updated_ms": 1796438315927,
+      "sent_for_review_ms": null,
+      "approved_ms": null,
+      "polished": false,
+      "pdf": null
+    }
+  ]
+}

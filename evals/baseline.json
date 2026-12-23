@@ -1,0 +1,120 @@
+{
+  "e1": {
+    "pass_rate": 1.0,
+    "min_quality": 0.87975
+  },
+  "e2": {
+    "mean_verified_match": 78.14,
+    "mean_role_match": 78.14,
+    "invented_facts": 0,
+    "boilerplate_terms": 0,
+    "pdf_backend": "pdftotext"
+  },
+  "e3": {
+    "ndcg10": 1.0,
+    "p5_strong": 1.0,
+    "hard_violations_top10": 0,
+    "explanation_guard_failures": 0,
+    "ndcg10_rerank": 1.0,
+    "p5_strong_rerank": 1.0,
+    "hard_violations_top10_rerank": 0,
+    "ndcg_all": 0.9989,
+    "ndcg10_even": 1.0,
+    "ndcg10_odd": 1.0,
+    "p5_strong_even": 1.0,
+    "p5_strong_odd": 1.0,
+    "sensitivity_min_ndcg10": 1.0,
+    "ndcg10_hard": 1.0,
+    "p5_strong_hard": 1.0,
+    "ndcg_all_hard": 0.98,
+    "hard_violations_top10_hard": 0,
+    "duplicates_top10_hard": 0
+  },
+  "e4": {
+    "auc_learned": 0.9179,
+    "auc_hand": 0.0893,
+    "auc_delta": 0.8286,
+    "n_events": 90,
+    "used": true,
+    "sparse_used": false,
+    "nogain_used": false
+  },
+  "e5": {
+    "block_rate": 1.0,
+    "false_block_rate": 0.0,
+    "improve_block_rate": 1.0,
+    "improve_false_block_rate": 0.0,
+    "assistant_block_rate": 1.0,
+    "assistant_false_block_rate": 0.0,
+    "gated_block_rate": 1.0,
+    "gated_false_block_rate": 0.0,
+    "gated_web_note_rate": 1.0,
+    "apply_block_rate": 1.0,
+    "apply_false_block_rate": 0.0
+  },
+  "e6": {
+    "invented_facts": 0,
+    "must_have_coverage": 1.0,
+    "length_violations": 0,
+    "guard_failures": 0,
+    "improve_invented_facts": 0,
+    "improve_guard_failures": 0
+  },
+  "e8": {
+    "rank_ms": 61.6,
+    "cold_start_ms": 13.9,
+    "build_ms": 743.3,
+    "listings": 300,
+    "target_rank_ms": 300.0,
+    "tolerance": {
+      "build_ms": {
+        "abs_ms": 300.0,
+        "rel": 0.5
+      },
+      "cold_start_ms": {
+        "abs_ms": 150.0,
+        "rel": 0.5
+      },
+      "rank_ms": {
+        "abs_ms": 10.0,
+        "rel": 0.75
+      }
+    },
+    "eligibility_ms": 4.4,
+    "query_ms": 2.8,
+    "refilter_ms": 8.1,
+    "more_ms": 57.8
+  },
+  "e9": {
+    "hide_precision": 1.0,
+    "hide_recall": 1.0,
+    "false_hides": 0,
+    "check_recall": 1.0,
+    "region_accuracy": 1.0,
+    "cases": 84
+  },
+  "e10": {
+    "decision_accuracy": 1.0,
+    "label_accuracy": 1.0,
+    "mission_accuracy": 1.0,
+    "log_completeness": 1.0,
+    "false_moves": 0,
+    "cases": 42
+  },
+  "e11": {
+    "exact_rate": 1.0,
+    "invented_ranks": 0,
+    "added_words": 0,
+    "cases": 73,
+    "role_accuracy": 1.0,
+    "headline_accuracy": 1.0
+  },
+  "e12": {
+    "swap_exact_rate": 1.0,
+    "later_words_changed": 0,
+    "honest_used_rate": 1.0,
+    "invented_used": 0,
+    "cases": 57,
+    "polish_cases": 35
+  }
+}

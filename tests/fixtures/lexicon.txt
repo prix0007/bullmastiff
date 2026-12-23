@@ -1,0 +1,262 @@
+# ATS keyword lexicon. One concept per line; aliases separated by "|".
+# The first alias is the canonical name. Prefix an alias with "=" to match it case-sensitively
+# (for words that are also plain English, e.g. "=Go").
+# Every skill in profile.toml is added automatically, so list extra terms (including ones
+# you DON'T have) here so the tool can report real gaps.
+
+# --- Languages
+TypeScript|TS
+JavaScript|JS|ES6|ES2015|ECMAScript
+HTML|HTML5
+CSS|CSS3
+Sass|SCSS
+Tailwind CSS|Tailwind|TailwindCSS
+Go|Golang|=Go
+Rust
+Python
+Java
+Kotlin
+Swift
+C#|.NET|dotnet
+C++|cpp
+=C
+Elixir
+Ruby
+Ruby on Rails|Rails
+PHP
+Scala
+Dart
+SQL
+Solidity
+Cairo
+
+# --- Frontend
+React|React.js|ReactJS
+React 19
+React Native
+Next.js|NextJS|=Next
+Remix
+React Router
+React Server Components|RSC|server components
+Vue|Vue.js|VueJS
+Nuxt
+Angular
+Svelte|SvelteKit
+Redux|Redux Toolkit
+Zustand
+Jotai
+MobX
+React Query|TanStack Query
+SWR
+Apollo
+GraphQL
+Vite
+Webpack
+Rollup
+esbuild
+Babel
+Storybook
+Radix UI|Radix
+Material UI|MUI
+Chakra UI
+shadcn/ui|shadcn
+styled-components
+CSS Modules
+Framer Motion
+D3|D3.js
+Recharts
+ECharts
+Chart.js
+Three.js|WebGL
+Canvas
+Web Components
+Micro-frontends|microfrontends|micro frontends|module federation
+Progressive Web App|PWA
+Service Workers
+WebSockets|WebSocket
+Server-Sent Events|SSE
+server-side rendering|SSR
+static site generation|SSG
+client-side rendering|CSR
+hydration
+code splitting|lazy loading
+single-page application|SPA
+responsive design|responsive|mobile-first
+cross-browser
+accessibility|a11y
+WCAG
+ARIA
+internationalization|i18n|localization|l10n
+design system|design systems|component library
+Figma
+UI/UX|UX|user experience
+web performance|frontend performance|performance optimization|performance|page load|bundle size
+Core Web Vitals|LCP|CLS|INP|Lighthouse
+SEO|search engine optimization
+browser APIs|DOM
+state management
+Electron
+Flutter
+
+# --- Testing
+Jest
+Vitest
+React Testing Library|Testing Library|RTL
+Playwright
+Cypress
+Selenium
+Puppeteer
+unit testing|unit tests
+integration testing|integration tests
+end-to-end testing|E2E|end-to-end tests
+visual regression|visual testing
+test-driven development|TDD
+test automation
+
+# --- Backend & APIs
+Node.js|NodeJS|=Node
+Express|Express.js
+NestJS
+Deno
+Bun
+Gin
+Axum
+Django
+Flask
+FastAPI
+Spring Boot|Spring
+REST|REST APIs|RESTful
+GraphQL
+gRPC
+JSON-RPC
+OpenAPI|Swagger
+tRPC
+microservices
+serverless
+PostgreSQL|Postgres
+MySQL
+MongoDB
+Redis
+Elasticsearch
+DynamoDB
+Kafka
+RabbitMQ
+SurrealDB
+Prisma
+ORM
+caching|cache
+CDN
+
+# --- Cloud / DevOps
+AWS|Amazon Web Services
+AWS Lambda|Lambda
+GCP|Google Cloud
+Azure
+Vercel
+Netlify
+Cloudflare|Cloudflare Workers
+Fly.io
+Docker|containers|containerization
+Kubernetes|K8s
+Terraform
+ArgoCD|Argo CD
+Helm
+CI/CD|continuous integration|continuous delivery|continuous deployment
+GitHub Actions
+GitLab CI
+Jenkins
+Git
+GitHub
+monorepo|pnpm|Turborepo|Nx
+Linux
+observability|monitoring
+Sentry|Bugsnag
+Datadog
+Grafana
+OpenTelemetry
+
+# --- Security
+web security|application security|security
+OAuth|OAuth2|OAuth 2.0
+JWT|JSON Web Token
+authentication|auth
+authorization
+OWASP
+XSS|cross-site scripting
+CSRF
+Content Security Policy|CSP
+
+# --- Data & analytics (the fictional data-analyst fixture; terms it lacks report as gaps)
+Snowflake
+Apache Spark|Spark
+Tableau
+Power BI|PowerBI
+data warehouse|data warehousing
+ETL|ELT
+data pipelines|data pipeline
+
+# --- AI
+LLM|LLMs|large language models
+AI|artificial intelligence
+machine learning|ML
+generative AI|GenAI
+prompt engineering
+RAG|retrieval-augmented generation
+AI agents|agentic|agents
+Anthropic|Claude
+Claude Code
+OpenAI|GPT|ChatGPT
+GitHub Copilot|Copilot
+AI-assisted development|AI-assisted coding|AI coding tools
+LangChain
+vector database|embeddings
+
+# --- Blockchain
+blockchain
+Web3
+Ethereum|EVM
+Starknet
+smart contracts|smart contract
+DeFi
+wallet|wallets|wallet integration
+ethers.js|ethers
+viem|wagmi
+zero-knowledge|ZK
+
+# --- Practices & soft skills
+Agile|Scrum|Kanban
+code review|code reviews
+mentoring|mentorship|mentor
+leadership|lead|led
+ownership|end to end|end-to-end ownership
+collaboration|cross-functional|collaborate
+communication
+problem solving|problem-solving
+product mindset|product-minded|product sense
+startup
+open source|open-source
+data visualization|dashboards|dashboard
+analytics
+A/B testing|experimentation
+feature flags
+mobile
+system design|architecture
+scalability|scalable
+reliability
+documentation
+
+# --- Roles & domains (added for broader JDs)
+frontend|front-end|front end
+backend|back-end|back end
+full stack|full-stack|fullstack
+user-facing|user facing|customer-facing
+crypto|cryptocurrency|digital assets
+block explorer|blockchain explorer
+high-throughput|high throughput
+low latency|low-latency
+data-intensive|data intensive|data-heavy
+financial|finance|fintech
+cloud|cloud infrastructure
+Infrastructure as Code|IaC|IAC
+autonomy|autonomously|autonomous|self-directed
+judgment|judgement|decision-making

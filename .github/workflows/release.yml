@@ -1,0 +1,189 @@
+# Release (desktop-shell-macos D10, docs/desktop/RELEASING.md): on a `v*` tag, build the universal
+# macOS app, sign it (Developer ID, hardened runtime), notarize and staple it, make the signed
+# updater artifacts and latest.json, the CLI archive, SHA256SUMS and build provenance, and attach
+# them all to a DRAFT GitHub release. A person edits the notes from CHANGELOG.md and publishes it;
+# this workflow never publishes.
+#
+# Secrets live only in the `release` environment, limited to main and v* tags; add yourself as a
+# required reviewer there too (Settings -> Environments -> release). They are never echoed.
+#   APPLE_CERTIFICATE (base64 .p12), APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY,
+#   APPLE_API_KEY (key id), APPLE_API_ISSUER, APPLE_API_KEY_P8 (base64 .p8),
+#   TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+#
+# The build itself is scripts/build-desktop.sh, the same script as a local build, so CI and a
+# developer's Mac take one path. Third-party code: only first-party GitHub actions, pinned by SHA.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RESUME_FAKE_MAIL: "1"
+  RESUME_FAKE_ASSISTANT: "1"
+  RESUME_FAKE_KEYCHAIN: "1"
+  RESUME_NO_APPLY_BROWSER: "1"
+  RESUME_SCHEDULER: "off"
+
+jobs:
+  macos:
+    name: Universal macOS release (draft)
+    # Off until automatic updates are set up (RELEASING.md): v0.x releases carry dmg.yml's DMG.
+    if: vars.AUTO_UPDATE == 'true'
+    runs-on: macos-26
+    timeout-minutes: 120
+    environment: release
+    permissions:
+      contents: write # the draft release
+      id-token: write # build provenance
+      attestations: write
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The tag matches the app version
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          conf=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' desktop/tauri.conf.json | head -n 1)
+          if [ "$tag" != "$conf" ]; then
+            echo "::error::tag v$tag does not match desktop/tauri.conf.json version $conf"
+            exit 1
+          fi
+          echo "version=$conf" >> "$GITHUB_OUTPUT"
+
+      - name: The updater key is configured
+        run: |
+          if grep -q REPLACE_WITH_THE_TAURI_UPDATER_PUBLIC_KEY desktop/tauri.conf.json || grep -q 'github.com/OWNER/REPO' desktop/tauri.conf.json; then
+            echo "::error::set plugins.updater.pubkey and the endpoint's org/repo in desktop/tauri.conf.json first (RELEASING.md)"
+            exit 1
+          fi
+
+      - name: Rust toolchain (stable, both macOS targets)
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Tools the tests run (tectonic, pdftotext)
+        run: brew install tectonic poppler
+
+      - name: Sidecars (checksum-pinned tectonic, both architectures)
+        run: scripts/fetch-sidecars.sh
+
+      - name: Frontend (dist must equal the committed build)
+        run: scripts/check-frontend-dist.sh
+
+      - name: Tests
+        run: |
+          cargo test --locked
+          cargo test --locked -p bullmastiff-desktop
+
+      - name: tauri-cli (exact version; this job holds the signing secrets)
+        run: cargo install tauri-cli --version "=2.13.0" --locked
+
+      - name: Temporary keychain with the certificate and the notary key
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          set -eu
+          kc="$RUNNER_TEMP/release.keychain-db"
+          kc_pw=$(openssl rand -hex 24)
+          echo "::add-mask::$kc_pw"
+          security create-keychain -p "$kc_pw" "$kc"
+          security set-keychain-settings -lut 3600 "$kc"
+          security unlock-keychain -p "$kc_pw" "$kc"
+          printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          rm -f "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$kc_pw" "$kc" >/dev/null
+          # shellcheck disable=SC2046
+          security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
+          printf '%s' "$APPLE_API_KEY_P8" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          xcrun notarytool store-credentials release-notary --key "$RUNNER_TEMP/notary.p8" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" --keychain "$kc" >/dev/null
+          rm -f "$RUNNER_TEMP/notary.p8"
+          echo "RELEASE_KEYCHAIN=$kc" >> "$GITHUB_ENV"
+
+      - name: Build, sign, notarize and verify (universal)
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_NOTARY_PROFILE: release-notary
+          APPLE_NOTARY_KEYCHAIN: ${{ env.RELEASE_KEYCHAIN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: scripts/build-desktop.sh --arch universal --skip-frontend --release-config
+
+      - name: Updater manifest (latest.json)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -eu
+          dist=target/desktop-dist
+          tarball="Bullmastiff_${VERSION}_universal.app.tar.gz"
+          mv "$dist/Bullmastiff.app.tar.gz" "$dist/$tarball"
+          mv "$dist/Bullmastiff.app.tar.gz.sig" "$dist/$tarball.sig"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${tarball}"
+          sig=$(cat "$dist/$tarball.sig")
+          jq -n --arg v "$VERSION" --arg url "$url" --arg sig "$sig" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{version: $v, notes: "See the release notes.", pub_date: $date,
+              platforms: {"darwin-aarch64": {signature: $sig, url: $url}, "darwin-x86_64": {signature: $sig, url: $url}}}' \
+            > "$dist/latest.json"
+
+      - name: CLI archive (universal, signed)
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -eu
+          cargo build --locked --release --target aarch64-apple-darwin --features shipped --bin resume
+          cargo build --locked --release --target x86_64-apple-darwin --features shipped --bin resume
+          out="$RUNNER_TEMP/cli"
+          mkdir -p "$out"
+          lipo -create -output "$out/resume" target/aarch64-apple-darwin/release/resume target/x86_64-apple-darwin/release/resume
+          codesign --force --options runtime --timestamp --sign "$APPLE_SIGNING_IDENTITY" "$out/resume"
+          (cd "$out" && /usr/bin/ditto -c -k resume resume.zip)
+          xcrun notarytool submit "$out/resume.zip" --keychain-profile release-notary --keychain "$RELEASE_KEYCHAIN" --wait
+          tar -czf "target/desktop-dist/resume-${VERSION}-universal-apple-darwin.tar.gz" -C "$out" resume
+
+      - name: SHA256SUMS over every artifact
+        run: scripts/desktop-sums.sh target/desktop-dist
+
+      - name: Build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: target/desktop-dist/*
+
+      - name: Draft release (a person publishes it)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" target/desktop-dist/* \
+            --draft --verify-tag \
+            --title "Bullmastiff $VERSION" \
+            --notes "DRAFT: replace with the notes for $VERSION from CHANGELOG.md, check the artifacts (RELEASING.md), then publish."
+
+      - name: Remove the temporary keychain
+        if: always()
+        run: |
+          if [ -n "${RELEASE_KEYCHAIN:-}" ]; then security delete-keychain "$RELEASE_KEYCHAIN" || true; fi

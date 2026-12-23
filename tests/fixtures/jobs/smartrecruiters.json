@@ -1,0 +1,29 @@
+{
+ "id": "744000100000001",
+ "name": "Backend Engineer, Payments ",
+ "company": {
+  "identifier": "MonsoonDemo",
+  "name": "Monsoon Demo"
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/MonsoonDemo/744000100000001-backend-engineer-payments",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p>Monsoon Demo runs a fictional payments network.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p>You will build payment services.</p><ul><li>Write Node.js and TypeScript services backed by PostgreSQL</li><li>Run them on AWS with Docker</li><li>Design GraphQL APIs used by our React app</li></ul>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": "<ul><li>4+ years of experience with Node.js</li><li>Experience with PostgreSQL at scale</li><li>Clear written communication skills</li></ul>"
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": "<p>Hybrid in Pune, India.</p>"
+   }
+  }
+ }
+}

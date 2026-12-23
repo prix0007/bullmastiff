@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo Robotics - Business Intelligence Analyst</title>
+<!-- FICTIONAL fixture page for the auto-apply tests (openspec add-auto-apply D29). No external resources. -->
+<style>
+:root{color-scheme:light;--ink:#515357;--head:#17181a;--line:#e2e2e2;--accent:#579eee;--err:#d0021b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+.main-header{border-bottom:1px solid var(--line);padding:16px}.main-header-logo{font-weight:700;color:var(--head)}
+.content{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.posting-headline h2{color:var(--head);font-size:30px;margin:0}
+.posting-categories{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 24px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.section{margin-bottom:24px}
+.postings-btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:3px;padding:12px 24px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.application-form h4{color:var(--head);font-size:16px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:8px}
+ul.fields{list-style:none;padding:0;margin:0}
+.application-question{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0}
+.application-label{flex:0 0 220px;font-weight:500;color:var(--head)}
+.application-field{flex:1 1 280px}
+.required::after{content:" \2731";color:var(--err);font-size:10px;vertical-align:top}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:3px;font:inherit}
+textarea{min-height:110px}
+fieldset{border:0;margin:14px 0;padding:0}legend{font-weight:500;color:var(--head);padding:0}
+.choice{display:flex;align-items:center;gap:8px;margin:4px 0}
+[contenteditable]{min-height:96px;border:1px solid var(--line);border-radius:3px;padding:8px}
+.eeo-section{background:#f9f9f9;padding:16px;border-radius:4px}
+.template-thank-you{max-width:640px;margin:48px auto;text-align:center}
+.application-error,.error-message{color:var(--err)}
+</style>
+</head>
+<body>
+<div class="main-header"><span class="main-header-logo">Demo Robotics</span></div>
+<div class="content application-page">
+<div class="posting-headline"><h2>Business Intelligence Analyst</h2>
+<div class="posting-categories"><span class="sort-by-location">Remote (United States)</span><span class="sort-by-team">Analytics</span><span class="sort-by-commitment">Full-time</span></div></div>
+<form id="application-form" data-fixture-form method="post" action="apply" enctype="multipart/form-data">
+<input type="hidden" name="accountId" value="fixture-account">
+<input type="hidden" name="origin" value="fixture">
+<div class="section application-form"><h4>Submit your application</h4><ul class="fields">
+<li class="application-question"><label class="application-label required" for="resume-upload-input">Resume/CV</label><div class="application-field"><input type="file" id="resume-upload-input" name="resume" required aria-required="true" accept=".pdf,.doc,.docx,.txt,.rtf"></div></li>
+<li class="application-question"><label class="application-label required" for="name">Full name</label><div class="application-field"><input type="text" id="name" name="name" required aria-required="true"></div></li>
+<li class="application-question"><label class="application-label required" for="email">Email</label><div class="application-field"><input type="email" id="email" name="email" required aria-required="true"></div></li>
+<li class="application-question"><label class="application-label" for="phone">Phone</label><div class="application-field"><input type="tel" id="phone" name="phone"></div></li>
+<li class="application-question"><label class="application-label" for="location-input">Current location</label><div class="application-field"><input type="text" id="location-input" name="location"></div></li>
+<li class="application-question"><label class="application-label" for="org">Current company</label><div class="application-field"><input type="text" id="org" name="org"></div></li>
+</ul></div>
+<div class="section application-form"><h4>Links</h4><ul class="fields">
+<li class="application-question"><label class="application-label" for="urls-LinkedIn">LinkedIn URL</label><div class="application-field"><input type="text" id="urls-LinkedIn" name="urls[LinkedIn]"></div></li>
+<li class="application-question"><label class="application-label" for="urls-Twitter">Twitter URL</label><div class="application-field"><input type="text" id="urls-Twitter" name="urls[Twitter]"></div></li>
+<li class="application-question"><label class="application-label" for="urls-GitHub">GitHub URL</label><div class="application-field"><input type="text" id="urls-GitHub" name="urls[GitHub]"></div></li>
+<li class="application-question"><label class="application-label" for="urls-Portfolio">Portfolio URL</label><div class="application-field"><input type="text" id="urls-Portfolio" name="urls[Portfolio]"></div></li>
+<li class="application-question"><label class="application-label" for="urls-Other">Other website</label><div class="application-field"><input type="text" id="urls-Other" name="urls[Other]"></div></li>
+</ul></div>
+<div class="section application-form custom-card"><h4>Demo Robotics questions</h4><ul class="fields">
+<input type="hidden" name="cards[demo-card-1][baseTemplate]" value="{&quot;id&quot;: &quot;demo-card-1&quot;, &quot;text&quot;: &quot;Demo Robotics questions&quot;}">
+<li class="application-question"><label class="application-label required" for="cards-demo-card-1-field0">What interests you about this role?</label><div class="application-field"><textarea id="cards-demo-card-1-field0" name="cards[demo-card-1][field0]" required aria-required="true"></textarea></div></li>
+<li class="application-question"><fieldset aria-required="true"><legend class="required">Do you have 5+ years of experience with Kubernetes?</legend><label class="choice"><input type="radio" name="cards[demo-card-1][field1]" value="Yes" required> Yes</label><label class="choice"><input type="radio" name="cards[demo-card-1][field1]" value="No" required> No</label></fieldset></li>
+</ul></div>
+<div class="section application-form"><h4>Additional information</h4><ul class="fields">
+<li class="application-question"><label class="application-label" for="comments">Additional information</label><div class="application-field"><textarea id="comments" name="comments" placeholder="Add a cover letter or anything else you want to share."></textarea></div></li>
+</ul></div>
+<div class="section application-form eeo-section"><h4>U.S. Equal Employment Opportunity information</h4>
+<p>Completion is voluntary and will not subject you to adverse treatment.</p><ul class="fields">
+<li class="application-question"><label class="application-label" for="eeo-gender">Gender</label><div class="application-field"><select id="eeo-gender" name="eeo[gender]"><option value="">Select ...</option><option value="Male">Male</option><option value="Female">Female</option><option value="Decline to self-identify">Decline to self-identify</option></select></div></li>
+<li class="application-question"><label class="application-label" for="eeo-race">Race</label><div class="application-field"><select id="eeo-race" name="eeo[race]"><option value="">Select ...</option><option value="American Indian or Alaska Native">American Indian or Alaska Native</option><option value="Asian">Asian</option><option value="Black or African American">Black or African American</option><option value="Hispanic or Latino">Hispanic or Latino</option><option value="White">White</option><option value="Native Hawaiian or Other Pacific Islander">Native Hawaiian or Other Pacific Islander</option><option value="Two or More Races">Two or More Races</option><option value="Decline to self-identify">Decline to self-identify</option></select></div></li>
+<li class="application-question"><label class="application-label" for="eeo-veteran">Veteran status</label><div class="application-field"><select id="eeo-veteran" name="eeo[veteran]"><option value="">Select ...</option><option value="I am a veteran">I am a veteran</option><option value="I am not a veteran">I am not a veteran</option><option value="Decline to self-identify">Decline to self-identify</option></select></div></li>
+<li class="application-question"><label class="application-label" for="eeo-disability">Disability status</label><div class="application-field"><select id="eeo-disability" name="eeo[disability]"><option value="">Select ...</option><option value="Yes, I have a disability, or have a history/record of having a disability">Yes, I have a disability, or have a history/record of having a disability</option><option value="No, I don&#x27;t have a disability, or a history/record of having a disability">No, I don&#x27;t have a disability, or a history/record of having a disability</option><option value="I don&#x27;t wish to answer">I don&#x27;t wish to answer</option></select></div></li>
+</ul></div>
+<div class="section application-form"><ul class="fields">
+<li class="application-question consent"><label class="choice"><input type="checkbox" name="consent[store]" value="true" required aria-required="true"> I agree to Demo Robotics storing and processing my data for this and future applications, as described in the privacy notice.</label></li>
+</ul></div>
+<button type="submit" id="btn-submit" class="postings-btn template-btn-submit">Submit application</button>
+</form>
+</div>
+<script>
+/* TEST ONLY: the E2E "user's hand" (e2e/fixture-server.py, POST /ats/_hand). Playwright cannot reach
+   the auto-apply Brave window, so a spec queues what a person would do there (complete the CAPTCHA,
+   sign in, change a value, submit by hand, follow a link) and this fixture page does it. It runs only
+   when the fixture server serves the page over http, never from disk. Real ATS pages have nothing like it. */
+(function () {
+  if (location.protocol !== 'http:') return;
+  function appForm() { return document.querySelector('form[data-fixture-form]') || document.querySelector('form'); }
+  function byName(n) { return document.getElementsByName(n)[0] || null; }
+  function setValue(el, v) {
+    var proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, v);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function act(a) {
+    var f = appForm();
+    if (a.action === 'clear_captcha') {
+      document.querySelectorAll('.g-recaptcha').forEach(function (el) { el.remove(); });
+      var t = document.createElement('input');
+      t.type = 'hidden'; t.name = 'g-recaptcha-response'; t.value = 'fixture-token';
+      (f || document.body).appendChild(t);
+    } else if (a.action === 'sign_in') {
+      var u = byName('username'), p = byName('password');
+      if (u) u.value = 'jordan.sample@example.com';
+      if (p) p.value = 'fixture-password';
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'set') {
+      var el = byName(a.name);
+      if (el) setValue(el, a.value);
+    } else if (a.action === 'submit') {
+      // A person pressing the site's own button, required fields or not: no constraint validation.
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'navigate') {
+      location.href = a.to;
+    }
+  }
+  function poll() {
+    fetch('/ats/_hand?path=' + encodeURIComponent(location.pathname), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (a) { if (a && a.action) act(a); setTimeout(poll, 400); })
+      .catch(function () { setTimeout(poll, 2000); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

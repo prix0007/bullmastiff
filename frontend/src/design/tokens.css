@@ -1,0 +1,141 @@
+/*
+ * Design tokens: the only place raw values live (docs/ux-audits/2026-12-05-round-3.md, R11 + §4).
+ * Every component reads these custom properties; the token lint (scripts/token-lint.ts) fails on
+ * off-scale spacing and on raw colours anywhere else. Custom properties inherit through shadow
+ * roots, so Lit components and Shoelace (via shoelace-theme.css) share them.
+ */
+@layer tokens {
+  :root {
+    /* Spacing: a 4px scale. 2/3 -> 4, 5-7 -> 8, 10/14 -> 12, 22 -> 24 (audit R11). */
+    --sp-0: 0;
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px; /* inset for nested lists only; prefer the 4/8/12/16/24 steps */
+    --sp-6: 24px;
+    --sp-8: 32px;
+    --sp-12: 48px;
+
+    /* Type: 7 steps, all rendered sizes are tokens (audit category 4). */
+    --font: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --fs-xs: 11px;
+    --fs-sm: 12px;
+    --fs-md: 13px;
+    --fs-lg: 15px;
+    --fs-xl: 18px;
+    --fs-2xl: 22px;
+    --fs-3xl: 28px;
+    --lh-tight: 1.25;
+    --lh: 1.55;
+    --fw-regular: 400;
+    --fw-strong: 600;
+    --track-tight: 0.02em;
+    --track-caps: 0.06em;
+    --track-head: 0.1em;
+
+    /* Colour roles (dark only: a light theme is a non-goal). -rgb variants for alpha mixes. */
+    --bg: #15171a;
+    --bg-rgb: 21 23 26;
+    --panel: #1b1e22;
+    --panel-2: #121417;
+    --panel-3: #22262b;
+    --line: #2e3338;
+    --line-2: #6a7179; /* control borders: >= 3:1 on --bg and --panel (WCAG 1.4.11) */
+    --text: #e6e1d6;
+    --text-rgb: 230 225 214;
+    --muted: #9a9ea2;
+    --accent: #d4a24c;
+    --accent-rgb: 212 162 76;
+    --accent-ink: #1a1408;
+    --ok: #8fb573;
+    --ok-rgb: 143 181 115;
+    /* Intents (button-intents): each action's kind has its own hue, never the only cue (the icon and
+       the label carry the meaning too). --accent is the primary (amber); --warn is an orange of its
+       own (it was the same amber, so a warning read as a primary); --bad is a clearer red, apart from
+       that orange; --info a calm blue; --ai a violet for "this calls Claude". Each is >= 4.5:1 as text
+       on --bg, --panel and --panel-3, and --intent-ink is >= 4.5:1 on each as a fill. */
+    --warn: #f5883a;
+    --warn-rgb: 245 136 58;
+    --bad: #ef6a6a;
+    --bad-rgb: 239 106 106;
+    --bad-ink: #1a0a07;
+    --info: #5aa2f0;
+    --info-rgb: 90 162 240;
+    --ai: #c38bf2;
+    --ai-rgb: 195 139 242;
+    --intent-ink: #121417;
+    --shadow-rgb: 0 0 0;
+
+    /* Controls, radii, focus. */
+    --ctl-sm: 28px;
+    --ctl-md: 32px;
+    --ctl-lg: 40px;
+    --target-min: 24px;
+    --target-touch: 44px; /* an icon-only close on a phone (polish p7-15) */
+    --radius-sm: 2px;
+    --radius: 4px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+    --border: 1px solid var(--line);
+    --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); /* legacy box-shadow ring; prefer --focus-outline */
+    --radius-panel: var(--radius-lg); /* every panel, card, dialog and popover (polish D14) */
+
+    /* Focus (polish D5): ONE outline-based treatment (E2E reads the outline), and an inset variant for
+       tabs and rows clipped by overflow. Shoelace's --sl-focus-ring* points here (shoelace-theme.css). */
+    --focus-color: var(--accent);
+    --focus-width: 2px;
+    --focus-outline: var(--focus-width) solid var(--focus-color);
+    --focus-outline-offset: 2px;
+    --focus-ring-inset: inset 0 0 0 var(--focus-width) var(--focus-color);
+
+    /* Icons (polish D13): small inline, the default in buttons and menus, and empty-state art. */
+    --icon-sm: 14px;
+    --icon-md: 16px;
+    --icon-lg: 28px;
+
+    /* Menus and dropdowns (polish D1): one row height and inline padding for sl-menu-item. */
+    --menu-item-h: var(--ctl-md);
+    --menu-item-px: var(--sp-3);
+    --menu-w-min: 180px;
+
+    /* Text areas (polish D14): min-heights by role. */
+    --textarea-sm: 64px; /* a note, a one-line reason */
+    --textarea-md: 120px; /* a message, a description */
+    --textarea-lg: 240px; /* a pasted job description or document */
+
+    /* Dialogs and overlays (polish D8): one width, one scrim for palette, drawer, dialogs and the tour. */
+    --dialog-w: min(520px, 92vw);
+    --dialog-w-lg: min(760px, 92vw);
+    --scrim: rgb(var(--shadow-rgb) / 0.6);
+
+    /* Elevation: panels sit flat; popovers and toasts float. */
+    --elev-0: none;
+    --elev-1: 0 1px 2px rgb(var(--shadow-rgb) / 0.35);
+    --elev-2: 0 4px 12px rgb(var(--shadow-rgb) / 0.45);
+    --elev-3: 0 12px 32px rgb(var(--shadow-rgb) / 0.55);
+    --z-dock: 10;
+    --z-popover: 40; /* menus, selects, tooltips: above the dock, below toasts */
+    --z-toast: 50;
+    --z-skip: 100;
+
+    /* Motion: honoured only without prefers-reduced-motion (see base.css). */
+    --dur-fast: 120ms;
+    --dur: 200ms;
+    --dur-slow: 320ms;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Layout: one stable content column (audit R2). */
+    --wrap-max: 1720px;
+    --nav-w: 184px;
+    --banner-h: 48px;
+    --dock-h: 280px;
+
+    /* Breakpoints (polish D15): documentation constants only, since custom properties do not work in
+       @media. Use max-width: 599/959/1279px or min-width: 600/960/1280px (the +-1 edges are allowed);
+       src/design/breakpoints.ts has the same numbers for matchMedia, and the token lint flags others. */
+    --bp-sm: 600px;
+    --bp-md: 960px;
+    --bp-lg: 1280px;
+  }
+}

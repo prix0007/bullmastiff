@@ -1,0 +1,35 @@
+Analytics Engineer - Nova Labs (Hybrid, Springfield)
+
+About Nova Labs
+Nova Labs is a fictional company used in this project's tests. We build tools that help city transit agencies plan routes and measure service quality.
+
+The role
+As an Analytics Engineer you will build the data models and pipelines behind every metric Nova Labs and its customers use. You will sit between data engineering and analytics: you turn raw data into clean, tested, documented models that analysts and dashboards can trust.
+
+What you will do
+- Build and maintain dbt models on PostgreSQL and BigQuery, with tests and documentation.
+- Own a shared metrics layer so every report uses the same definitions.
+- Orchestrate data pipelines with Airflow and keep them reliable.
+- Improve query performance and cut the cost and runtime of heavy models.
+- Set up CI/CD for the analytics codebase with GitHub Actions and Git.
+- Work with analysts and product teams to design data models for new features.
+
+Requirements
+- 3+ years of experience in analytics engineering, data engineering or analytics.
+- Strong SQL and data modeling skills.
+- Hands-on experience with dbt.
+- Experience with Python for data work.
+- Experience with Git and CI/CD.
+- Experience deploying data tooling with Kubernetes and Terraform.
+- Clear communication and good documentation habits.
+
+Nice to have
+- Experience with Spark or streaming data.
+- Experience with Looker or another BI tool.
+
+What we offer
+- Hybrid work: two days a week in our Springfield office.
+- Equity and a yearly bonus.
+- Parental leave and a home office budget.
+
+Nova Labs is an equal opportunity employer and welcomes applicants of every background, including veterans and people with disabilities. See our privacy policy for how we handle your data.

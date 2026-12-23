@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apply for Operations Analyst - Demo Robotics</title>
+<!-- FICTIONAL fixture page for the auto-apply tests (openspec add-auto-apply D29). No external resources. -->
+<style>
+:root{color-scheme:light;--ink:#1d2939;--muted:#667085;--line:#d0d5dd;--accent:#00756a;--err:#b42318}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#f9fafb}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+[data-ui="job-title"]{font-size:28px;margin:4px 0}
+[data-ui="job-description"],[data-ui="application-form"],[data-ui="application-success"]{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:16px}
+.section-title{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 8px}
+.field{margin:14px 0}.field label{display:block;font-weight:600;margin-bottom:4px}
+.req{color:var(--err)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;font:inherit}
+textarea{min-height:110px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">Demo Robotics</p>
+<h1 data-ui="job-title">Operations Analyst</h1>
+<p data-ui="job-location">Remote (United States) &middot; Full time</p>
+
+<form data-ui="application-form" data-fixture-form method="post" action="" enctype="multipart/form-data">
+<h2 class="section-title">Personal information</h2>
+<div class="field" data-ui="field"><label for="firstname">First name <span class="req" aria-hidden="true">*</span></label><input type="text" id="firstname" name="firstname" required></div>
+<div class="field" data-ui="field"><label for="lastname">Last name <span class="req" aria-hidden="true">*</span></label><input type="text" id="lastname" name="lastname" required></div>
+<div class="field" data-ui="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="email" name="email" required></div>
+<div class="field" data-ui="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone"></div>
+<div class="field" data-ui="field"><label for="address">Address</label><input type="text" id="address" name="address"></div>
+<h2 class="section-title">Profile</h2>
+<div class="field" data-ui="field"><label for="resume">Resume <span class="req" aria-hidden="true">*</span></label><input type="file" id="resume" name="resume" required accept=".pdf,.doc,.docx,.odt,.rtf"></div>
+<div class="field" data-ui="field"><label for="cover_letter">Cover letter</label><textarea id="cover_letter" name="cover_letter"></textarea></div>
+<h2 class="section-title">Details</h2>
+<div class="field" data-ui="field"><label for="QA_9001">Tell us about a project you are proud of <span class="req" aria-hidden="true">*</span></label><textarea id="QA_9001" name="QA_9001" required></textarea></div>
+<div class="field" data-ui="field"><label for="QA_9002">Do you require visa sponsorship? <span class="req" aria-hidden="true">*</span></label><select id="QA_9002" name="QA_9002" required><option value="">Select an option</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+<div class="field" data-ui="field"><label for="QA_9003">Expected salary</label><input type="text" id="QA_9003" name="QA_9003"></div>
+<div class="field" data-ui="field"><label for="QA_9004">How many years of professional experience do you have?</label><input type="number" id="QA_9004" name="QA_9004" min="0" max="60" step="1"></div>
+<button type="submit" class="btn" data-ui="apply-button">Submit application</button>
+</form>
+</main>
+<script>
+/* TEST ONLY: the E2E "user's hand" (e2e/fixture-server.py, POST /ats/_hand). Playwright cannot reach
+   the auto-apply Brave window, so a spec queues what a person would do there (complete the CAPTCHA,
+   sign in, change a value, submit by hand, follow a link) and this fixture page does it. It runs only
+   when the fixture server serves the page over http, never from disk. Real ATS pages have nothing like it. */
+(function () {
+  if (location.protocol !== 'http:') return;
+  function appForm() { return document.querySelector('form[data-fixture-form]') || document.querySelector('form'); }
+  function byName(n) { return document.getElementsByName(n)[0] || null; }
+  function setValue(el, v) {
+    var proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, v);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function act(a) {
+    var f = appForm();
+    if (a.action === 'clear_captcha') {
+      document.querySelectorAll('.g-recaptcha').forEach(function (el) { el.remove(); });
+      var t = document.createElement('input');
+      t.type = 'hidden'; t.name = 'g-recaptcha-response'; t.value = 'fixture-token';
+      (f || document.body).appendChild(t);
+    } else if (a.action === 'sign_in') {
+      var u = byName('username'), p = byName('password');
+      if (u) u.value = 'jordan.sample@example.com';
+      if (p) p.value = 'fixture-password';
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'set') {
+      var el = byName(a.name);
+      if (el) setValue(el, a.value);
+    } else if (a.action === 'submit') {
+      // A person pressing the site's own button, required fields or not: no constraint validation.
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'navigate') {
+      location.href = a.to;
+    }
+  }
+  function poll() {
+    fetch('/ats/_hand?path=' + encodeURIComponent(location.pathname), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (a) { if (a && a.action) act(a); setTimeout(poll, 400); })
+      .catch(function () { setTimeout(poll, 2000); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

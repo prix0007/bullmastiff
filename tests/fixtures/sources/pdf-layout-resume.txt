@@ -1,0 +1,71 @@
+Riley Fernsby
+Frontend Engineer (React, TypeScript)
++1 555 0142 | riley.fernsby@example.com | linkedin.com/in/riley-fernsby-demo | github.com/riley-fernsby-demo
+
+Summary
+Frontend Engineer with 6 years of experience building fast, accessible web apps for
+data-heavy products. Owns Lumen, a sample analytics dashboard, with deep expertise in
+server-side rendering (SSR), design systems, and accessibility. Uses AI-assisted tools
+daily and has shipped an LLM-powered feature end to end.
+
+Technical Skills
+Languages: TypeScript, JavaScript (ES6+), HTML5, CSS3, Go, SQL
+Frontend: React, Next.js, Vite, Webpack, accessibility
+(a11y, WCAG), server-side rendering (SSR), code splitting
+Testing: Jest, Playwright, Storybook
+AI & LLMs: Claude Code, prompt engineering, AI-assisted development,
+prompt caching, LLM cost optimization
+Tools & Platforms: Git, GitHub Actions (CI/CD), Docker
+
+Experience
+Frontend Engineer
+
+March 2024 – Present
+
+Northwind Labs
+Lisbon, Portugal
+• Lead frontend development of Lumen, a sample analytics dashboard serving steady
+traffic; also delivered as a white-label build for two partner teams
+• Reduced JavaScript bundle size from 1.2 MB to 850 KB (29% reduction) via code splitting,
+virtualization, and query caching, improving page load time and Core Web Vitals
+• Built an accessible design system of 40 components used across 3 products
+Software Engineer
+
+June 2021 – February 2024
+
+Contoso Systems
+Porto, Portugal
+• Shipped a server-side rendered marketing site with Next.js that cut time to first byte
+
+by 40% across the main landing pages
+• Wrote end-to-end tests in Playwright for the checkout flow
+
+Junior Developer
+
+January 2020 – May 2021
+
+Fabrikam Software
+Braga, Portugal
+• Built internal admin pages in React and TypeScript for the support team
+• Fixed accessibility issues found in a WCAG audit across 12 pages, raising the audit
+score from 61 to 94
+
+Open Source Program
+
+August 2019 – December 2019
+
+Kestrel Commons
+Remote
+• Maintained the docs site and triaged 120 issues for a sample open source library
+
+Education
+B.Sc. in Computer Science
+
+2015 – 2019
+
+Westbrook University
+Lisbon, Portugal
+
+Projects
+Pocket Planner | React, IndexedDB
+• A sample offline-first budgeting app

@@ -1,0 +1,45 @@
+{
+ "id": 900001,
+ "shortcode": "AB12CD34EF",
+ "title": "Senior Frontend Engineer",
+ "remote": true,
+ "location": {
+  "city": "Lisbon",
+  "country": "Portugal",
+  "countryCode": "PT",
+  "region": "Lisbon"
+ },
+ "locations": [
+  {
+   "city": "Lisbon",
+   "country": "Portugal",
+   "countryCode": "PT",
+   "hidden": false,
+   "region": "Lisbon"
+  },
+  {
+   "city": "",
+   "country": "Spain",
+   "countryCode": "ES",
+   "hidden": false,
+   "region": null
+  },
+  {
+   "city": "Hidden",
+   "country": "Nowhere",
+   "countryCode": "XX",
+   "hidden": true,
+   "region": null
+  }
+ ],
+ "state": "published",
+ "type": "full",
+ "language": "en",
+ "department": [
+  "Engineering"
+ ],
+ "workplace": "remote",
+ "description": "<p>Tideway Labs builds tide-forecasting tools for harbour pilots. As our Senior Frontend Engineer you will own the web app our pilots use every day.</p><p><strong>What you will do</strong></p><ul><li>Build user-facing features in React, TypeScript and Next.js</li><li>Design GraphQL APIs with the backend team and keep them fast</li><li>Write end-to-end tests with Playwright and unit tests with Jest</li><li>Ship to AWS with Docker and CI/CD every day</li></ul>",
+ "requirements": "<p>About you</p><ul><li>5+ years of experience with React and TypeScript</li><li>Experience with Node.js and PostgreSQL</li><li>Strong written communication &amp; ownership</li></ul>",
+ "benefits": "<ul><li>Fully remote, with a yearly team week</li><li>Learning budget</li></ul>"
+}

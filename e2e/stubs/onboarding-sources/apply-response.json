@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "applied": {
+    "basics": 2,
+    "links": 4,
+    "roles": 1,
+    "bullets": 2,
+    "education": 1,
+    "skills": 2,
+    "headlines": 1,
+    "summaries": 1,
+    "projects": 0,
+    "certifications": 0
+  },
+  "skipped": [],
+  "backup": "profile.1765065720000.000002.toml",
+  "can_undo": true,
+  "profile_rev": "c0ffee1234abcd56"
+}

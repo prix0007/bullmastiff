@@ -1,0 +1,4 @@
+{
+  "request": { "answer": "on" },
+  "response": { "ok": true, "preferences": { "rerank": { "enabled": true, "top_n": 20, "daily_cap": 20 } } }
+}

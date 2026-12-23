@@ -1,0 +1,40 @@
+{
+  "session": "imp_0a1b2c3d4e5f6789",
+  "target": "profile_review",
+  "base": { "items": { "exp/0/b/1": "Worked on the wallet SDK used by 3 teams", "summary/0": "Frontend engineer who build dashboards." } },
+  "proposals": [
+    {
+      "id": "p1",
+      "item_ref": "exp/0/b/1",
+      "label": "Frontend Engineer · Demo Robotics, bullet 2",
+      "range": null,
+      "before": "Worked on the wallet SDK used by 3 teams",
+      "after": "Built the wallet SDK used by 3 teams",
+      "rationale": "\"Built\" says what you did.",
+      "borrowed": [],
+      "guard": { "status": "ok" },
+      "status": "open"
+    },
+    {
+      "id": "p2",
+      "item_ref": "exp/0/b/2",
+      "label": "Frontend Engineer · Demo Robotics, bullet 3",
+      "range": null,
+      "before": "Improved dashboard load time",
+      "after": "Improved dashboard load time by 40%",
+      "rationale": "Uses the 40% already in your first bullet for this role.",
+      "borrowed": [{ "value": "40%", "from": "exp/0/b/0" }],
+      "guard": { "status": "ok" },
+      "status": "open"
+    }
+  ],
+  "suggestions": [
+    { "id": "s1", "item_ref": "exp/0/b/1", "label": "Frontend Engineer · Demo Robotics, bullet 2", "kind": "weak_verb", "priority": 1, "message": "Starts with \"Worked on\".", "proposal_id": "p1" },
+    { "id": "s2", "item_ref": "exp/0/b/2", "label": "Frontend Engineer · Demo Robotics, bullet 3", "kind": "unquantified", "priority": 2, "message": "No result; this role already has a number you could use.", "proposal_id": "p2" },
+    { "id": "s3", "item_ref": "summary/0", "label": "Summary 1", "kind": "grammar", "priority": 3, "message": "\"who build\" should be \"who builds\".", "proposal_id": null }
+  ],
+  "dropped": 1,
+  "note": "1 suggestion from Claude didn't match your text and was left out.",
+  "usage": { "used": 14, "cap": 60, "day": "2026-12-07" },
+  "provider": "api"
+}

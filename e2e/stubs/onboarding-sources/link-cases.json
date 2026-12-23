@@ -1,0 +1,137 @@
+{
+  "note": "Shared by src/core/sources.rs unit tests and frontend/test/sources-models.test.ts (design D6). A scheme-less value is not_https on the server; the client adds https:// on blur before validating.",
+  "cases": [
+    {
+      "kind": "linkedin",
+      "input": "https://www.linkedin.com/in/demo-jordan-sample",
+      "ok": true,
+      "code": null
+    },
+    {
+      "kind": "linkedin",
+      "input": "https://uk.linkedin.com/in/demo-jordan-sample/",
+      "ok": true,
+      "code": null
+    },
+    {
+      "kind": "linkedin",
+      "input": "http://www.linkedin.com/in/demo-jordan-sample",
+      "ok": false,
+      "code": "not_https"
+    },
+    {
+      "kind": "linkedin",
+      "input": "https://www.linkedin.com/company/example",
+      "ok": false,
+      "code": "wrong_path"
+    },
+    {
+      "kind": "linkedin",
+      "input": "https://linkedin.example.com/in/demo-jordan-sample",
+      "ok": false,
+      "code": "wrong_host"
+    },
+    {
+      "kind": "linkedin",
+      "input": "linkedin.com/in/demo-jordan-sample",
+      "ok": false,
+      "code": "not_https"
+    },
+    {
+      "kind": "github",
+      "input": "https://github.com/demo-jordan-sample",
+      "ok": true,
+      "code": null
+    },
+    {
+      "kind": "github",
+      "input": "https://github.com/demo-jordan-sample/recipes",
+      "ok": true,
+      "code": null
+    },
+    {
+      "kind": "github",
+      "input": "https://gist.github.com/demo-jordan-sample",
+      "ok": false,
+      "code": "wrong_host"
+    },
+    {
+      "kind": "github",
+      "input": "https://github.com/",
+      "ok": false,
+      "code": "wrong_path"
+    },
+    {
+      "kind": "x",
+      "input": "https://x.com/demo_jsample",
+      "ok": true,
+      "code": null
+    },
+    {
+      "kind": "x",
+      "input": "https://twitter.com/demo_jsample",
+      "ok": true,
+      "code": null
+    },
+    {
+      "kind": "x",
+      "input": "https://x.com/demo-jordan-sample",
+      "ok": false,
+      "code": "wrong_path"
+    },
+    {
+      "kind": "x",
+      "input": "https://example.com/demo_jsample",
+      "ok": false,
+      "code": "wrong_host"
+    },
+    {
+      "kind": "portfolio",
+      "input": "https://jordan.example.com",
+      "ok": true,
+      "code": null
+    },
+    {
+      "kind": "portfolio",
+      "input": "https://jordan.example.com:8443/",
+      "ok": false,
+      "code": "bad_url"
+    },
+    {
+      "kind": "portfolio",
+      "input": "https://user@jordan.example.com",
+      "ok": false,
+      "code": "bad_url"
+    },
+    {
+      "kind": "portfolio",
+      "input": "https://127.0.0.1/",
+      "ok": false,
+      "code": "bad_url"
+    },
+    {
+      "kind": "portfolio",
+      "input": "https://localhost/",
+      "ok": false,
+      "code": "bad_url"
+    },
+    {
+      "kind": "portfolio",
+      "input": "ftp://jordan.example.com",
+      "ok": false,
+      "code": "not_https"
+    },
+    {
+      "kind": "portfolio",
+      "input": "https://jordan.example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ok": false,
+      "code": "too_long"
+    },
+    {
+      "kind": "portfolio",
+      "input": "not a url",
+      "ok": false,
+      "code": "bad_url"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+{"id":"aaaa1111-0000-4000-8000-000000000001","text":"Senior Frontend Engineer (Svelte)","categories":{"team":"Web","location":"Remote","commitment":"Full-time"},
+"descriptionPlain":"Orbitworks builds mission planning software for small satellites.\nAbout the role\nYou will lead our Svelte and TypeScript web app and the shared React component library.\n",
+"lists":[{"text":"Requirements","content":"<li>5+ years building web apps with TypeScript and JavaScript</li><li>Svelte or React in production</li><li>End-to-end tests with Playwright</li><li>Performance work on Core Web Vitals</li>"}],
+"workplaceType":"remote","hostedUrl":"https://jobs.lever.co/orbitworks/aaaa1111-0000-4000-8000-000000000001"},
+{"id":"aaaa1111-0000-4000-8000-000000000002","text":"Frontend Engineer, Design Systems (Svelte)","categories":{"team":"Web","location":"Remote","commitment":"Full-time"},
+"descriptionPlain":"Orbitworks builds mission planning software for small satellites.\nAbout the role\nYou will build our design system in Svelte and Storybook, used by every product team.\n",
+"lists":[{"text":"Requirements","content":"<li>3+ years with TypeScript and CSS</li><li>Svelte, Storybook and accessibility</li><li>Unit tests with Vitest</li>"}],
+"workplaceType":"remote","hostedUrl":"https://jobs.lever.co/orbitworks/aaaa1111-0000-4000-8000-000000000002"}
+]

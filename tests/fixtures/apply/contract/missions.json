@@ -1,0 +1,93 @@
+{
+  "browser": {
+    "available": true,
+    "reason": null,
+    "name": "Brave"
+  },
+  "active_session_id": null,
+  "missions": [
+    {
+      "app_id": "demo-robotics-frontend-engineer",
+      "job": "Demo Robotics Frontend Engineer",
+      "company": "Demo Robotics",
+      "supported": true,
+      "reason": null,
+      "ats": "greenhouse",
+      "ats_label": "Greenhouse",
+      "listing_url": "https://job-boards.greenhouse.io/demo-robotics/jobs/4001",
+      "target_host": "job-boards.greenhouse.io",
+      "employer": "demo-robotics",
+      "last_attempt": null,
+      "maybe_applied": null
+    },
+    {
+      "app_id": "sample-co-ui-engineer",
+      "job": "Sample Co UI Engineer",
+      "company": "Sample Co",
+      "supported": false,
+      "reason": "unsupported_site",
+      "ats": null,
+      "ats_label": null,
+      "listing_url": "https://careers.sample.example.com/jobs/ui-engineer",
+      "target_host": null,
+      "employer": null,
+      "last_attempt": null,
+      "maybe_applied": null
+    },
+    {
+      "app_id": "pasted-jd-designer",
+      "job": "Pasted JD Designer",
+      "company": "Pasted JD Designer",
+      "supported": false,
+      "reason": "no_listing_url",
+      "ats": null,
+      "ats_label": null,
+      "listing_url": null,
+      "target_host": null,
+      "employer": null,
+      "last_attempt": null,
+      "maybe_applied": null
+    },
+    {
+      "app_id": "demo-robotics-platform-engineer",
+      "job": "Demo Robotics Platform Engineer",
+      "company": "Demo Robotics",
+      "supported": true,
+      "reason": null,
+      "ats": "lever",
+      "ats_label": "Lever",
+      "listing_url": "https://jobs.lever.co/demo-robotics/0001",
+      "target_host": "jobs.lever.co",
+      "employer": "demo-robotics",
+      "last_attempt": {
+        "attempt_id": "ap-1765000000000-0a1b2c",
+        "state": "submitted",
+        "started_ms": 1765000000000,
+        "submitted_ms": 1765000095000
+      },
+      "maybe_applied": null
+    },
+    {
+      "app_id": "demo-robotics-data-analyst",
+      "job": "Demo Robotics Data Analyst",
+      "company": "Demo Robotics",
+      "supported": true,
+      "reason": null,
+      "ats": "greenhouse",
+      "ats_label": "Greenhouse",
+      "listing_url": "https://job-boards.greenhouse.io/demo-robotics/jobs/4005",
+      "target_host": "job-boards.greenhouse.io",
+      "employer": "demo-robotics",
+      "last_attempt": {
+        "attempt_id": "ap-1765000300000-3c4d5e",
+        "state": "failed",
+        "started_ms": 1765000300000,
+        "submitted_ms": null
+      },
+      "maybe_applied": {
+        "at_ms": 1765000360000,
+        "by": "app"
+      }
+    }
+  ]
+}

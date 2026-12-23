@@ -1,0 +1,20 @@
+{
+  "basics": {
+    "phone": "+1 555 010 0199",
+    "location": "Springfield, Illinois",
+    "headline": "Data Analyst"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/demo-jordan-sample",
+    "github": null,
+    "x": "",
+    "portfolio": "https://jordan.example.com",
+    "other": [
+      {
+        "label": "Blog",
+        "url": "https://blog.example.com"
+      }
+    ]
+  },
+  "profile_rev": "3f9a1c0d5e7b2a64"
+}

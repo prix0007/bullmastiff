@@ -1,0 +1,19 @@
+{
+  "review_rev": 2,
+  "overrides": [
+    {
+      "field_id": "f13",
+      "action": "set",
+      "value": "4 weeks",
+      "save_to_defaults": true
+    },
+    {
+      "field_id": "f10",
+      "action": "accept_draft"
+    },
+    {
+      "field_id": "f15",
+      "action": "decline"
+    }
+  ]
+}

@@ -1,0 +1,1195 @@
+/*
+ * The shell (p4 T2a): banner (topbar), Stages nav, one stable content column, the Activity dock,
+ * the bell, onboarding and the tour. Light DOM, so `document.activeElement` is the focused control
+ * and focus is drawn with an outline (the E2E "focus is always visible" check reads it). Stages keep
+ * their own shadow roots; nothing here reaches into them.
+ */
+@layer shell {
+  hud-app {
+    display: block;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* ------------------------------------------------------------ controls (light DOM) */
+  hud-app .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    min-height: var(--ctl-md);
+    min-width: var(--target-min);
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font: var(--fw-strong) var(--fs-sm) / var(--lh-tight) var(--font);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  hud-app .btn:hover {
+    border-color: var(--accent);
+  }
+  /* The shared pressed and expanded looks (controlStyles, polish D9): the light-DOM shell cannot adopt
+     controlStyles (unlayered, it would beat every layered rule here), so it mirrors them. */
+  hud-app .btn[aria-pressed='true'] {
+    background: rgb(var(--accent-rgb) / 0.16);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  hud-app .btn[aria-expanded='true'] {
+    background: var(--panel-3);
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  hud-app .btn .chev {
+    font-size: var(--icon-sm);
+    margin-inline-end: calc(var(--sp-1) * -1);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  hud-app .btn[aria-expanded='true'] .chev {
+    transform: rotate(180deg);
+  }
+  hud-app .btn.sm {
+    min-height: var(--ctl-sm);
+    padding: 0 var(--sp-2);
+  }
+  hud-app .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  hud-app .btn.ghost {
+    border-color: transparent;
+  }
+  hud-app .btn.ghost:hover {
+    border-color: var(--line-2);
+  }
+  hud-app .btn.icon-only {
+    padding: 0;
+    width: var(--ctl-md);
+  }
+  hud-app .btn.icon-only.sm {
+    width: var(--ctl-sm);
+  }
+  hud-app .btn:disabled,
+  hud-app .btn[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  /* A disabled primary renders as a default button (audit round 4, S6). */
+  hud-app .btn.primary:disabled {
+    background: transparent;
+    border-color: var(--line-2);
+    color: var(--text);
+  }
+  hud-app .btn[aria-busy='true'] {
+    cursor: progress;
+    opacity: 1;
+  }
+  /* Icons (polish D13): --icon-md in buttons, menus and the nav; 1em inline. */
+  hud-app sl-icon {
+    font-size: 1em;
+    flex: none;
+  }
+  hud-app .btn sl-icon {
+    font-size: var(--icon-md);
+  }
+  /* One focus treatment (polish D5). */
+  hud-app :focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-outline-offset);
+  }
+  /* The one loader (polish D11), the light-DOM twin of controlStyles' .spin, for the bell and Activity. */
+  hud-app .spin {
+    display: inline-block;
+    flex: none;
+    width: var(--sp-3);
+    height: var(--sp-3);
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-pill);
+    vertical-align: -0.1em;
+    animation: hud-spin 0.8s linear infinite;
+  }
+  @keyframes hud-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    hud-app .spin {
+      animation: none;
+    }
+    hud-app .btn,
+    hud-app .btn .chev {
+      transition: none;
+    }
+  }
+  hud-app input,
+  hud-app select {
+    min-height: var(--ctl-md);
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--panel-2);
+    color: var(--text);
+  }
+  hud-app input[aria-invalid='true'] {
+    border-color: var(--bad);
+  }
+  hud-app [hidden] {
+    display: none !important;
+  }
+  .sr-only,
+  hud-app .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Round 13: the page's live region (#sr-status, after hud-app in index.html) sits at the top,
+     so its 1px box never grows the document past 100dvh and lets the page scroll. */
+  body > .sr-only {
+    top: 0;
+    left: 0;
+  }
+
+  /* ------------------------------------------------------------ grid */
+  hud-app .app {
+    display: grid;
+    grid-template-columns: var(--nav-w) minmax(0, 1fr);
+    grid-template-rows: var(--banner-h) minmax(0, 1fr) auto;
+    grid-template-areas: 'banner banner' 'nav main' 'nav dock';
+    height: 100%;
+  }
+  hud-app .app.dock-open {
+    --dock-offset: var(--dock-h);
+  }
+  /* add-assistant D1: at 1024 px and wider the assistant is a third column beside the stage (not a
+     modal drawer over it), so the resume preview stays in view while Claude edits a line. */
+  hud-app .app.assistant-side {
+    grid-template-columns: var(--nav-w) minmax(var(--stage-min, 0px), 1fr) var(--assistant-w, 420px);
+    grid-template-areas: 'banner banner banner' 'nav main assistant' 'nav dock assistant';
+  }
+  /* From 1024 (the side panel's narrowest, SIDE_MIN_WIDTH in hud-assistant.ts) to 1279 the panel is
+     narrower and the stage keeps 480px: its own container queries stack the Resumes list above the
+     preview there. Below 1024 the class is never set (the drawer). */
+  @media (max-width: 1279px) {
+    hud-app .app.assistant-side {
+      --assistant-w: 340px;
+      --stage-min: 480px;
+    }
+  }
+  hud-app hud-assistant {
+    grid-area: assistant;
+    min-height: 0;
+  }
+  hud-app hud-assistant:not([open]),
+  hud-app hud-assistant[layout='drawer'] {
+    display: contents;
+  }
+  hud-app .skip {
+    position: fixed;
+    top: var(--sp-2);
+    left: var(--sp-2);
+    z-index: var(--z-skip);
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: var(--radius);
+    font-weight: var(--fw-strong);
+    transform: translateY(-200%);
+  }
+  hud-app .skip:focus {
+    transform: none;
+  }
+
+  /* ------------------------------------------------------------ topbar */
+  hud-app .topbar {
+    grid-area: banner;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: 0 var(--sp-4);
+    border-bottom: var(--border);
+    background: var(--panel);
+    min-width: 0;
+  }
+  hud-app .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  hud-app .brand img {
+    width: var(--sp-8);
+    height: var(--sp-8);
+  }
+  hud-app .bar-end {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  /* add-assistant integration: the Assistant button squeezed the topbar stats ("Avg ATS" cut at
+     1024, round 14 c9-2). remove-ask-claude-entry-points: it is now the one way to ask Claude, so
+     its label shows wherever it costs no topbar stat: from a 1488px inner bar (a 1520px window; at
+     1440 its 80px would hide Applied and Downloads, round 14 c9-2);
+     below, it is the stars icon, named by its aria-label and its "Assistant (⌘J)" tooltip. */
+  hud-app .topbar {
+    container: topbar / inline-size;
+  }
+  @container topbar (max-width: 1487px) {
+    hud-app .assistant-toggle .assistant-label {
+      display: none;
+    }
+  }
+  /* no-hidden-text (kit-4): from 600 to ~760 the bar's controls ran past the page (737px), so every
+     stage scrolled sideways. Under an 800px bar they drop what the phone bar drops: the Tour button
+     (the Help menu's "Welcome tour" starts it) and the Help label and chevron (the life-preserver
+     stays, named "Help"); the ⌘K hint goes too. */
+  @container topbar (max-width: 799px) {
+    hud-palette .trigger kbd,
+    hud-app [data-testid='tour-start'],
+    hud-app .help-trigger .help-label,
+    hud-app .help-trigger .chev {
+      display: none;
+    }
+  }
+  hud-app .dot {
+    width: var(--sp-2);
+    height: var(--sp-2);
+    border-radius: var(--radius-pill);
+    background: var(--muted);
+    flex: none;
+  }
+  hud-app .dot.busy {
+    background: var(--accent);
+  }
+  hud-app .dot.ok {
+    background: var(--ok);
+  }
+  hud-app .dot.off {
+    background: var(--bad);
+  }
+  /* A fixed width (polish p0-6): "idle", "offline" and "NN building" never shift the bar. */
+  hud-app .status {
+    display: inline-block;
+    min-width: 14ch;
+    color: var(--muted);
+    text-align: start;
+    text-transform: none;
+    letter-spacing: var(--track-tight);
+    font-variant-numeric: tabular-nums;
+  }
+  hud-app .status.busy {
+    color: var(--accent);
+  }
+
+  /* stats */
+  /* The stats take the bar's free space and drop their lesser cells by the room they get (not the
+     viewport): whatever the header buttons need, a visible stat is never cut (round 14 c9-2). */
+  hud-stats {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    container: stats / inline-size;
+  }
+  hud-stats dl {
+    display: flex;
+    gap: var(--sp-4);
+    margin: 0;
+  }
+  hud-stats .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    line-height: var(--lh-tight);
+  }
+  hud-stats dt {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  hud-stats dd {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  hud-stats dd[data-tone='warn'] {
+    color: var(--accent);
+  }
+  hud-stats dd[data-tone='ok'] {
+    color: var(--ok);
+  }
+  hud-stats dd[data-zero='true'] {
+    color: var(--muted);
+  }
+  /* Applied and Downloads give way first: all six need about 430px with the widest values. */
+  @container stats (max-width: 439px) {
+    hud-stats .stat.minor {
+      display: none;
+    }
+  }
+  /* Round 14 (c9-2): at 1024 Avg ATS was cut to "100."; Interviews and Offers (also on the
+     Pipeline) give way next, so Missions and Avg ATS always show whole. */
+  @container stats (max-width: 289px) {
+    hud-stats .stat.mid {
+      display: none;
+    }
+  }
+  /* no-hidden-text (kit-4 review): Missions and Avg ATS need about 136px with the widest values. With
+     less (600-760 and 800-880 wide windows) they went off screen rather than read "16 MIS": still
+     read by a screen reader in the "Mission statistics" region, and the Pipeline shows them too. */
+  @container stats (max-width: 139px) {
+    hud-stats dl {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* ------------------------------------------------------------ nav */
+  hud-app .sidebar {
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-3) var(--sp-2);
+    border-right: var(--border);
+    background: var(--panel-2);
+    overflow-y: auto;
+  }
+  hud-app .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: var(--ctl-lg);
+    padding: 0 var(--sp-3);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    min-width: 0;
+  }
+  hud-app .nav-item sl-icon {
+    font-size: var(--icon-md);
+  }
+  /* Hover is a faint tint; the current stage is the panel fill, an accent icon and a straight bar
+     (polish p0-9), so a hovered stage never looks current. */
+  hud-app .nav-item:hover {
+    color: var(--text);
+    background: rgb(var(--text-rgb) / 0.04);
+  }
+  /* The sidebar scrolls (overflow clips an outer outline): the outline sits inside the item. */
+  hud-app .nav-item:focus-visible {
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+  hud-app .nav-item[aria-current='page'] {
+    color: var(--text);
+    background: var(--panel-3);
+  }
+  hud-app .nav-item[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--sp-2);
+    left: 0;
+    width: 2px;
+    border-radius: 0;
+    background: var(--accent);
+  }
+  hud-app .nav-item[aria-current='page'] sl-icon {
+    color: var(--accent);
+  }
+  hud-app .nav-item.foot {
+    margin-top: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: var(--sp-1);
+  }
+  /* Under the label: icon width + the item gap (polish p0-8). */
+  hud-app .nav-item .who {
+    flex-basis: 100%;
+    padding-left: calc(var(--icon-md) + var(--sp-3));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    letter-spacing: var(--track-tight);
+    text-transform: none;
+  }
+  hud-app .nav-item .who:empty {
+    display: none;
+  }
+  /* The counts are sl-badge (polish D7); the nav's caps tracking is not inherited (audit round 8). */
+  hud-app .nbadge {
+    margin-left: auto;
+    letter-spacing: var(--track-tight);
+  }
+  hud-app .nav-hint {
+    margin-top: var(--sp-4);
+    padding: 0 var(--sp-3);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    line-height: var(--lh);
+  }
+
+  /* ------------------------------------------------------------ main column (audit R2) */
+  hud-app main {
+    grid-area: main;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    min-width: 0;
+    /* Round 13 (b2-2): focus and scrollIntoView keep content clear of the sticky sandbox banner;
+       hud-app publishes its height as --tut-sticky-top (0 when there is no banner). */
+    scroll-padding-top: var(--tut-sticky-top, 0px);
+    /* Round 13: the containing block of the stages' absolutely positioned content (sr-only lines).
+       Without it they hang off the initial containing block, grow the document past 100dvh, and a
+       scrollIntoView scrolls the whole page, topbar included (the flaky round12-g7:141 banner).
+       G4 and G9 both found this; one rule kept. */
+    position: relative;
+  }
+  hud-app main:focus {
+    outline: none;
+  }
+  hud-app .wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: var(--wrap-max);
+    margin-inline: auto;
+    padding: var(--sp-6);
+  }
+
+  /* ------------------------------------------------------------ Activity dock (R3, R4) */
+  hud-activity {
+    grid-area: dock;
+    height: var(--dock-h);
+    display: flex;
+    flex-direction: column;
+    border-top: var(--border);
+    background: var(--panel);
+    min-width: 0;
+  }
+  hud-activity[hidden] {
+    display: none;
+  }
+  hud-activity .dock-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-2) var(--sp-4);
+    border-bottom: var(--border);
+  }
+  hud-activity h2 {
+    margin: 0;
+    font-size: var(--fs-sm);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+  hud-activity .counts {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  hud-activity .counts .bad {
+    color: var(--bad);
+  }
+  hud-activity .selected {
+    display: inline-flex;
+    gap: var(--sp-2);
+    align-items: center;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  hud-activity .selected .val {
+    padding: 0 var(--sp-2);
+    border-radius: var(--radius-sm);
+    background: var(--panel-2);
+    color: var(--text);
+  }
+  hud-activity .selected .val.failed {
+    color: var(--bad);
+  }
+  hud-activity .dock-head .close {
+    margin-left: auto;
+  }
+  /* The icon is decoration: hits land on the button itself (a tutorial step points at it). */
+  hud-activity .dock-head .close sl-icon {
+    pointer-events: none;
+  }
+  hud-activity .dock-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--sp-4);
+    min-height: 0;
+    padding: var(--sp-3) var(--sp-4);
+  }
+  /* No builds: the empty state alone, no log pane (polish p0-4). */
+  hud-activity .dock-body.empty {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The left column (polish p0-3): the queue scrolls, the hint stays put under it. */
+  hud-activity .side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    min-height: 0;
+  }
+  hud-activity .queue {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The Auto-apply row (add-auto-apply D23): above the builds; the row opens the card, Cancel beside it. */
+  hud-activity .apply-item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  hud-activity .apply-item .qitem {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-color: var(--accent);
+  }
+  hud-activity .apply-item > .btn {
+    flex: none;
+  }
+  hud-activity [data-testid='activity-empty-cta'] {
+    align-self: flex-start;
+  }
+  hud-activity .qitem {
+    width: 100%;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-2);
+    padding: var(--sp-2);
+    border: var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  hud-activity .qitem:hover {
+    border-color: var(--line-2);
+    background: rgb(var(--text-rgb) / 0.04);
+  }
+  hud-activity .qitem.following {
+    border-color: var(--accent);
+  }
+  hud-activity .qitem:focus-visible {
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+  /* Status as sl-badge (polish p0-5) with the spinner inside while running or queued. */
+  hud-activity .qbadge::part(base) {
+    gap: var(--sp-1);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+  hud-activity .qjob {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  hud-activity .qtime {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  hud-activity .qstep {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
+  }
+  hud-activity .qitem[data-status='failed'] .qstep {
+    color: var(--bad);
+  }
+  /* desktop-first-run D7: a build waiting for the PDF engine's first download. */
+  hud-activity .pdf-engine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-2);
+    padding: 0 var(--sp-2) var(--sp-2);
+  }
+  hud-activity .pdf-engine .qstep {
+    flex: 1 1 100%;
+  }
+  hud-activity .pdf-engine progress {
+    flex: 1 1 120px;
+    max-width: 100%;
+    accent-color: var(--accent);
+  }
+  hud-activity .log-pane {
+    display: flex;
+    min-height: 0;
+  }
+  hud-activity .log {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    margin: 0;
+    padding: var(--sp-2) var(--sp-3);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--panel-2);
+    font-size: var(--fs-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  hud-activity .log:focus-visible {
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+  hud-activity .hint,
+  hud-activity .empty {
+    flex: none;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  /* Below 600px: Queue and Log are tabs (polish p0-4). */
+  hud-activity .dock-tabs {
+    display: flex;
+    gap: var(--sp-1);
+    padding: 0 var(--sp-3);
+    border-bottom: var(--border);
+  }
+  hud-activity .dock-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: var(--ctl-lg);
+    padding: 0 var(--sp-3);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font: var(--fw-strong) var(--fs-sm) / var(--lh-tight) var(--font);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  hud-activity .dock-tab:hover {
+    color: var(--text);
+  }
+  hud-activity .dock-tab[aria-selected='true'] {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+  }
+  hud-activity .dock-tab:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-inset);
+  }
+
+  /* ------------------------------------------------------------ bell */
+  hud-bell {
+    position: relative;
+    display: inline-flex;
+  }
+  hud-bell .bell {
+    position: relative;
+  }
+  hud-bell .count {
+    position: absolute;
+    top: calc(var(--sp-1) * -1);
+    right: calc(var(--sp-1) * -1);
+    letter-spacing: var(--track-tight);
+  }
+  /* The panel is a hud-drawer (p4 T4a); its slotted content is light DOM, styled here. */
+  hud-bell .panel-head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-3);
+  }
+  hud-bell .unread-sum {
+    margin-right: auto;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  hud-bell .ngroup + .ngroup {
+    margin-top: var(--sp-4);
+  }
+  hud-bell .ngroup h3 {
+    margin: 0 0 var(--sp-2);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+  hud-bell ul {
+    display: grid;
+    gap: var(--sp-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Every row has the action column, read or not, so all rows share one right edge (polish p0-12). */
+  hud-bell .nrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--ctl-sm);
+    align-items: start;
+    gap: var(--sp-1);
+  }
+  hud-bell .nrow .btn {
+    margin-top: var(--sp-2);
+  }
+  hud-bell .item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-2);
+    min-width: 0;
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  hud-bell .item:hover {
+    border-color: var(--line-2);
+  }
+  hud-bell .item.unread {
+    background: var(--panel-3);
+    color: var(--text);
+  }
+  /* no-hidden-text (D3): an unbroken query, company or sender domain wraps inside the card. */
+  hud-bell .item .title,
+  hud-bell .item .sub {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  hud-bell .item .title {
+    font-weight: var(--fw-strong);
+  }
+  hud-bell .item .ndot {
+    margin-top: var(--sp-1);
+    width: var(--sp-2);
+    height: var(--sp-2);
+    border-radius: var(--radius-pill);
+  }
+  hud-bell .item.unread .ndot {
+    background: var(--accent);
+  }
+  hud-bell .item .sub,
+  hud-bell .item .go {
+    grid-column: 2;
+    font-size: var(--fs-sm);
+  }
+  hud-bell .item .sub {
+    color: var(--muted);
+  }
+  hud-bell .item .go {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    color: var(--accent);
+  }
+  /* track-applications-from-gmail: a From Gmail item is not a link; its actions sit inside. */
+  hud-bell .item.gmail-body {
+    cursor: default;
+  }
+  hud-bell .ai-chip {
+    padding: 0 var(--sp-1);
+    border: 1px solid rgb(var(--accent-rgb) / 0.5);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+  }
+  hud-bell .item .gacts {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+  hud-bell .item .gacts .btn {
+    margin-top: 0;
+  }
+  hud-bell .empty {
+    color: var(--muted);
+  }
+  hud-bell .empty b {
+    color: var(--text);
+  }
+  hud-bell .empty .btn {
+    margin-top: var(--sp-2);
+  }
+  hud-bell hud-error {
+    margin-block: var(--sp-3) var(--sp-4);
+  }
+
+  /* ------------------------------------------------------------ onboarding */
+  /* The first-run wizard's styles are in sources/sources.css (add-onboarding-sources D22). */
+  hud-onboarding[hidden] {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------ tour */
+  hud-tour .tour {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-skip);
+    display: grid;
+    place-items: center;
+  }
+  hud-tour .backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+  }
+  hud-tour .tour.spotlit .backdrop {
+    background: transparent;
+  }
+  hud-tour .spot {
+    position: fixed;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 0 9999px var(--scrim);
+    pointer-events: none;
+  }
+  /* Lined up with the coach card (polish p8-5): 16px edge, the same title size, "Step n of m" and a bar. */
+  hud-tour .card {
+    position: relative;
+    width: min(380px, calc(100vw - var(--sp-8)));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+    padding: var(--sp-4);
+    border: var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    box-shadow: var(--elev-3);
+    /* Never taller than the viewport (EDGE = --sp-4 on each side): a long step scrolls inside (b1-1). */
+    max-height: calc(100dvh - 2 * var(--sp-4));
+    overflow-y: auto;
+  }
+  hud-tour .card.placed {
+    position: fixed;
+  }
+  hud-tour .card:focus {
+    outline: none;
+  }
+  hud-tour .card:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-outline-offset);
+  }
+  hud-tour .top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+  hud-tour h2 {
+    margin: 0;
+    font-size: var(--fs-lg);
+    line-height: var(--lh-tight);
+  }
+  hud-tour p {
+    margin: 0;
+    color: var(--muted);
+  }
+  hud-tour .bar {
+    height: var(--sp-1);
+    border-radius: var(--radius);
+    background: var(--line-2);
+    overflow: hidden;
+  }
+  hud-tour .bar > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+  /* Skip (quiet, left) | space | Back | Next (primary, last on the right): one row, Next never wraps. */
+  hud-tour .actions {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: 'skip . back next';
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+  }
+  hud-tour .actions .t-skip {
+    grid-area: skip;
+    color: var(--muted);
+  }
+  hud-tour .actions .t-back {
+    grid-area: back;
+  }
+  hud-tour .actions .t-next,
+  hud-tour .actions .t-finish {
+    grid-area: next;
+    min-width: max-content;
+  }
+  /* The last step (polish p8-1): the long primary takes its own full-width row under Skip and Back. */
+  hud-tour .actions.final {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'skip . back' 'next next next';
+  }
+  hud-tour .actions.final .t-finish {
+    justify-self: stretch;
+  }
+  hud-tour .actions [hidden] {
+    display: none;
+  }
+  /* "Show me" is a link in the body, not a fourth footer button. */
+  hud-tour .link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    min-height: var(--target-min);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: var(--fs-sm) / var(--lh-tight) var(--font);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  hud-tour .link:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-outline-offset);
+  }
+  /* Why a step's control is not on screen yet (round 12 G8): an info note, not body text. */
+  hud-tour p.missing {
+    padding: var(--sp-2);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--panel-2);
+    font-size: var(--fs-sm);
+  }
+  hud-tour .keys {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  /* ------------------------------------------------------------ shortcuts dialog */
+  hud-app dl.keys {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--sp-2) var(--sp-4);
+    margin: 0;
+  }
+  hud-app dl.keys dt {
+    white-space: nowrap;
+  }
+  hud-app dl.keys dd {
+    margin: 0;
+  }
+
+  /* The Help menu is an sl-dropdown (polish D1), themed by sl-parts; the kbd in its suffix is the shared one. */
+  hud-app #help-menu-list kbd {
+    text-transform: none;
+  }
+  /* A menu row's keyboard focus is the inset ring on its part (sl-parts), not a second outline on the host. */
+  hud-app sl-menu-item:focus-visible {
+    outline: none;
+  }
+  /* Round 12 (a1-1): sticks to the top of the content column, so Exit tutorial never scrolls away.
+     Round 13 (b2-2): a full-width bar on the scroller, solid with a bottom rule and a shadow, so
+     content scrolling under it never shows through or runs into it. */
+  hud-app .tut-banner {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-dock);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+    padding: var(--sp-2) var(--sp-6);
+    border-bottom: 1px solid var(--warn);
+    background: var(--panel);
+    box-shadow: var(--elev-1);
+    font-size: var(--fs-sm);
+  }
+  hud-app .tut-banner sl-icon {
+    color: var(--warn);
+  }
+  hud-app .tut-banner .tb-text {
+    flex: 1;
+    min-width: 200px;
+  }
+  hud-app .tut-banner .tb-exit {
+    margin-inline-start: auto;
+  }
+
+  /* ------------------------------------------------------------ phone layout (round 12, a9-1)
+     Below 600px: one column. The Stages nav is a drawer behind the menu button (a focus trap and
+     Esc in hud-app.ts), the topbar keeps only what fits (Tour and Shortcuts stay in the Help menu,
+     the stats are on the stages), and nothing is wider than the screen. 600px and up is unchanged. */
+  hud-app .nav-toggle,
+  hud-app .nav-scrim {
+    display: none;
+  }
+  hud-app .burger,
+  hud-app .burger::before,
+  hud-app .burger::after {
+    display: block;
+    width: var(--sp-4);
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+  }
+  hud-app .burger {
+    position: relative;
+  }
+  hud-app .burger::before,
+  hud-app .burger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  hud-app .burger::before {
+    top: calc(var(--sp-1) * -1.5);
+  }
+  hud-app .burger::after {
+    top: calc(var(--sp-1) * 1.5);
+  }
+  @media (max-width: 599px) {
+    hud-app .app {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'banner' 'main' 'dock';
+    }
+    hud-app .topbar {
+      gap: var(--sp-2);
+      padding: 0 var(--sp-2);
+    }
+    hud-app .nav-toggle {
+      display: inline-flex;
+      flex: none;
+    }
+    /* Round 13 (b9-2): a 40px tap target on phones. */
+    hud-app .btn.icon-only.sm.nav-toggle {
+      width: var(--ctl-lg);
+      min-height: var(--ctl-lg);
+    }
+    /* Round 13 (b9-2): the brand takes the bar's free space and shows the "Bullmastiff" word only
+       when the whole word fits there (logo 32 + gap 8 + word), never cut or under the controls. */
+    hud-app .brand {
+      flex: 1 1 0;
+      min-width: 0;
+      container-type: inline-size;
+    }
+    hud-app .brand-word {
+      display: none;
+      font-size: var(--fs-sm);
+    }
+    @container (min-width: 132px) {
+      hud-app .brand-word {
+        display: inline;
+      }
+    }
+    /* The ⌘K hint is for keyboards; the search button stays. */
+    hud-palette .trigger kbd,
+    hud-stats,
+    hud-app [data-testid='tour-start'],
+    hud-app #activity-toggle .status,
+    hud-app .help-trigger .help-label,
+    hud-app .help-trigger .chev,
+    hud-app .assistant-toggle .assistant-label {
+      display: none;
+    }
+    /* One control height on the phone bar (polish p0-15): the 40px tap target everywhere. */
+    hud-app .bar-end .btn {
+      min-height: var(--ctl-lg);
+    }
+    hud-app .bar-end .btn.icon-only,
+    hud-app .bar-end .help-trigger,
+    hud-app .bar-end .assistant-toggle,
+    hud-palette .trigger {
+      width: var(--ctl-lg);
+      padding: 0;
+    }
+    hud-app .bar-end {
+      gap: var(--sp-1);
+      min-width: 0;
+    }
+    hud-app .sidebar {
+      display: none;
+    }
+    hud-app .app.nav-open .sidebar {
+      display: flex;
+      position: fixed;
+      top: var(--banner-h);
+      bottom: 0;
+      left: 0;
+      z-index: var(--z-toast);
+      width: min(calc(var(--nav-w) + var(--sp-12)), calc(100vw - var(--sp-12)));
+      box-shadow: var(--elev-3);
+    }
+    hud-app .app.nav-open .nav-scrim {
+      display: block;
+      position: fixed;
+      inset: var(--banner-h) 0 0 0;
+      z-index: var(--z-toast);
+      background: var(--scrim);
+    }
+    hud-app .wrap {
+      padding: var(--sp-3);
+    }
+    /* p8-14: one line on a phone: the first sentence, then the icon-only Exit at the row end. */
+    hud-app .tut-banner {
+      flex-wrap: nowrap;
+      padding-block: var(--sp-1);
+      padding-inline: var(--sp-3) var(--sp-2);
+    }
+    hud-app .tut-banner .tb-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    hud-app .tut-banner .tb-more {
+      display: none;
+    }
+    hud-activity .dock-body {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--sp-2) var(--sp-3);
+    }
+  }
+}

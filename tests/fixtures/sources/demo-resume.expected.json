@@ -1,0 +1,205 @@
+[
+  {
+    "id": "p1",
+    "section": "basics",
+    "field": "name",
+    "value": "Jordan Sample",
+    "fields": null,
+    "parent": null,
+    "default_checked": false
+  },
+  {
+    "id": "p2",
+    "section": "basics",
+    "field": "email",
+    "value": "jordan.sample@example.com",
+    "fields": null,
+    "parent": null,
+    "default_checked": false
+  },
+  {
+    "id": "p3",
+    "section": "basics",
+    "field": "phone",
+    "value": "+1 555 010 0199",
+    "fields": null,
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p4",
+    "section": "basics",
+    "field": "location",
+    "value": "Springfield, Illinois",
+    "fields": null,
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p5",
+    "section": "links",
+    "field": "linkedin",
+    "value": "linkedin.com/in/demo-jordan-sample",
+    "fields": {
+      "url": "https://linkedin.com/in/demo-jordan-sample",
+      "label": "linkedin.com/in/demo-jordan-sample"
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p6",
+    "section": "links",
+    "field": "github",
+    "value": "github.com/demo-jordan-sample",
+    "fields": {
+      "url": "https://github.com/demo-jordan-sample",
+      "label": "github.com/demo-jordan-sample"
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p7",
+    "section": "links",
+    "field": "portfolio",
+    "value": "https://jordan.example.com",
+    "fields": {
+      "url": "https://jordan.example.com",
+      "label": "jordan.example.com"
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p8",
+    "section": "links",
+    "field": "x",
+    "value": "x.com/demo_jsample",
+    "fields": {
+      "url": "https://x.com/demo_jsample",
+      "label": "x.com/demo_jsample"
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p9",
+    "section": "roles",
+    "field": "role",
+    "value": "Data Analyst, Example Analytics | Jan 2021 – Present",
+    "fields": {
+      "title": "Data Analyst",
+      "company": "Example Analytics",
+      "dates": "Jan 2021 – Present",
+      "location": ""
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p10",
+    "section": "roles",
+    "field": "bullet",
+    "value": "Built a weekly sales dashboard in SQL and Python used by 4 regional teams",
+    "fields": null,
+    "parent": "p9",
+    "default_checked": true
+  },
+  {
+    "id": "p11",
+    "section": "roles",
+    "field": "bullet",
+    "value": "Cleaned and merged 3 legacy customer lists into one reviewed table",
+    "fields": null,
+    "parent": "p9",
+    "default_checked": true
+  },
+  {
+    "id": "p12",
+    "section": "roles",
+    "field": "role",
+    "value": "Junior Analyst, Sample Retail Co | Jun 2018 – Dec 2020",
+    "fields": {
+      "title": "Junior Analyst",
+      "company": "Sample Retail Co",
+      "dates": "Jun 2018 – Dec 2020",
+      "location": ""
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p13",
+    "section": "roles",
+    "field": "bullet",
+    "value": "Prepared monthly inventory reports in Excel",
+    "fields": null,
+    "parent": "p12",
+    "default_checked": true
+  },
+  {
+    "id": "p14",
+    "section": "roles",
+    "field": "bullet",
+    "value": "Answered ad-hoc data questions from store managers",
+    "fields": null,
+    "parent": "p12",
+    "default_checked": true
+  },
+  {
+    "id": "p15",
+    "section": "education",
+    "field": "entry",
+    "value": "Sample State University | B.S. in Statistics | 2014 – 2018",
+    "fields": {
+      "school": "Sample State University",
+      "degree": "B.S. in Statistics",
+      "dates": "2014 – 2018",
+      "location": ""
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p16",
+    "section": "skills",
+    "field": "group",
+    "value": "Languages: Python, SQL, R",
+    "fields": {
+      "category": "Languages",
+      "items": [
+        "Python",
+        "SQL",
+        "R"
+      ]
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p17",
+    "section": "skills",
+    "field": "group",
+    "value": "Tools: Excel, Tableau, Git",
+    "fields": {
+      "category": "Tools",
+      "items": [
+        "Excel",
+        "Tableau",
+        "Git"
+      ]
+    },
+    "parent": null,
+    "default_checked": true
+  },
+  {
+    "id": "p18",
+    "section": "summary",
+    "field": "summary",
+    "value": "Data analyst who turns messy spreadsheets into clear weekly reports.",
+    "fields": null,
+    "parent": null,
+    "default_checked": true
+  }
+]

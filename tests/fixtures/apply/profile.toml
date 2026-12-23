@@ -1,0 +1,109 @@
+# A FICTIONAL full profile for the auto-apply E2E and Rust tests (add-auto-apply, Track C).
+#
+# Jordan Sample is not a real person. Every value here is made up and uses reserved example
+# domains, so a fixture ATS form filled from this profile never holds anyone's real data. It
+# matches tests/fixtures/sources/demo-resume.md (the import tests' demo person).
+#
+# Never fill an auto-apply test from tests/fixtures/profile.toml: `e2e/apply.helpers.js`
+# (fixtureLeaks) fails when a name, email, phone or employer from that file shows up here or in
+# tests/fixtures/ats/.
+#
+# The links use made-up handles on real sites; nothing ever fetches them (auto-apply only types
+# them into the loopback fixture forms), and the handles are prefixed `demo-` to read as fake.
+
+headlines = [
+  "Data Analyst (SQL, Python, Tableau)",
+  "Analytics Engineer (SQL, Python, dashboards)",
+]
+
+[basics]
+name = "Jordan Sample"
+first_name = "Jordan"
+phone = "+1 555 010 0199"
+email = "jordan.sample@example.com"
+location = "Springfield, Illinois"
+links = [
+  { label = "linkedin.com/in/demo-jordan-sample", url = "https://www.linkedin.com/in/demo-jordan-sample/" },
+  { label = "github.com/demo-jordan-sample", url = "https://github.com/demo-jordan-sample" },
+  { label = "jordan.example.com", url = "https://jordan.example.com" },
+  { label = "x.com/demo_jsample", url = "https://x.com/demo_jsample" },
+]
+
+[layout]
+max_pages = 1
+max_projects = 2
+
+[[summaries]]
+text = "Data Analyst with 6 years of experience turning messy spreadsheets into clear weekly reports. Builds dashboards in SQL, Python and Tableau that regional teams use every week, and cleans and merges customer data into reviewed tables."
+
+[[summaries]]
+text = "Analyst who owns reporting end to end: SQL queries, Python cleaning scripts, Tableau dashboards and the written weekly summary, for sales and inventory teams."
+
+[[skills]]
+category = "Languages"
+items = ["Python", "SQL", "R"]
+
+[[skills]]
+category = "Tools"
+items = ["Excel", "Tableau", "Git", "pandas", "PostgreSQL"]
+
+[[skills]]
+category = "Practices"
+items = ["data cleaning", "dashboards", "reporting", "A/B testing", "data visualization"]
+
+[[experience]]
+title = "Data Analyst"
+company = "Example Analytics"
+location = "Springfield, Illinois"
+dates = "January 2021 -- Present"
+max_bullets = 5
+tech = ["SQL", "Python", "Tableau", "PostgreSQL", "pandas"]
+
+  [[experience.bullets]]
+  pin = true
+  text = "Built a weekly sales dashboard in **SQL** and **Python** used by 4 regional teams"
+  tags = ["dashboards", "reporting", "sales"]
+
+  [[experience.bullets]]
+  text = "Cleaned and merged 3 legacy customer lists into one reviewed table in **PostgreSQL**"
+  tags = ["data cleaning", "data quality"]
+
+  [[experience.bullets]]
+  text = "Wrote **pandas** scripts that replaced a manual Monday export and saved the team 3 hours a week"
+  tags = ["automation", "Python"]
+
+  [[experience.bullets]]
+  text = "Designed and read out 2 **A/B tests** on the weekly newsletter with the marketing team"
+  tags = ["experimentation", "A/B testing"]
+
+[[experience]]
+title = "Junior Analyst"
+company = "Sample Retail Co"
+location = "Springfield, Illinois"
+dates = "June 2018 -- December 2020"
+max_bullets = 3
+tech = ["Excel", "SQL"]
+
+  [[experience.bullets]]
+  text = "Prepared monthly inventory reports in **Excel** for 12 stores"
+  tags = ["reporting", "inventory"]
+
+  [[experience.bullets]]
+  text = "Answered ad-hoc data questions from store managers with **SQL**"
+  tags = ["stakeholders", "SQL"]
+
+[[projects]]
+name = "Recipe Finder"
+stack = "Python, SQLite"
+dates = "March 2022 -- May 2022"
+tags = ["hobby", "Python"]
+bullets = [
+  "A hobby search tool over 2,000 public-domain recipes, with a small **SQLite** index",
+]
+
+[[education]]
+school = "Sample State University"
+location = "Springfield, Illinois"
+degree = "B.S. in Statistics"
+dates = "2014 -- 2018"
+bullets = []

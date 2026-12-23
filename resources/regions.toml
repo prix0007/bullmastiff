@@ -1,0 +1,792 @@
+# The location gazetteer for eligibility (openspec improve-job-search D1). Embedded with include_str!.
+# An alias is matched as whole words, case-insensitive; an alias starting with '=' is matched only as
+# written (upper case: "US" but not "us", "IN" but not "in"). A country's `utc` is its offset range in
+# minutes from UTC (standard and summer time). A city or state maps to its country. A group's `members`
+# are country codes (WORLDWIDE: every country). `tz` entries are working-hours windows.
+# Ambiguous places: `ambiguous` codes are medium confidence at best when written bare ("Remote - CA": California or
+# Canada; "IN": Indiana or India); `alt` is the other reading used when the same text names that other country
+# ("Atlanta, Georgia" is the US state).
+
+[[country]]
+code = "US"
+label = "US"
+name = "United States"
+aliases = ["=US", "=U.S.", "=U.S.A.", "usa", "united states", "united states of america", "america"]
+utc = [-600, -240]
+cities = ["new york", "nyc", "san francisco", "sf bay area", "bay area", "seattle", "austin", "boston", "chicago", "los angeles", "denver", "atlanta", "miami", "portland", "san diego", "washington dc", "dc", "philadelphia", "dallas", "houston", "raleigh", "salt lake city", "pittsburgh", "minneapolis", "detroit", "phoenix", "nashville", "indianapolis", "san jose", "palo alto", "mountain view", "brooklyn", "california", "texas", "new jersey", "new mexico", "indiana", "florida", "massachusetts", "illinois", "colorado", "oregon", "arizona", "utah", "virginia", "north carolina", "ohio", "michigan", "pennsylvania", "minnesota", "wisconsin", "tennessee", "missouri", "maryland", "washington state", "new york state"]
+
+[[country]]
+code = "CA"
+label = "Canada"
+name = "Canada"
+aliases = ["canada", "=CA"]
+utc = [-480, -210]
+cities = ["toronto", "vancouver", "montreal", "ottawa", "calgary", "waterloo", "edmonton", "ontario", "british columbia", "quebec", "alberta"]
+ambiguous = true
+
+[[country]]
+code = "MX"
+label = "Mexico"
+name = "Mexico"
+aliases = ["mexico"]
+utc = [-480, -300]
+cities = ["mexico city", "guadalajara", "monterrey"]
+
+[[country]]
+code = "BR"
+label = "Brazil"
+name = "Brazil"
+aliases = ["brazil", "brasil"]
+utc = [-300, -120]
+cities = ["sao paulo", "rio de janeiro", "florianopolis", "belo horizonte"]
+
+[[country]]
+code = "AR"
+label = "Argentina"
+name = "Argentina"
+aliases = ["argentina"]
+utc = [-180, -180]
+cities = ["buenos aires", "cordoba"]
+
+[[country]]
+code = "CL"
+label = "Chile"
+name = "Chile"
+aliases = ["chile"]
+utc = [-240, -180]
+cities = ["santiago"]
+
+[[country]]
+code = "CO"
+label = "Colombia"
+name = "Colombia"
+aliases = ["colombia"]
+utc = [-300, -300]
+cities = ["bogota", "medellin"]
+
+[[country]]
+code = "PE"
+label = "Peru"
+name = "Peru"
+aliases = ["peru"]
+utc = [-300, -300]
+cities = ["lima"]
+
+[[country]]
+code = "UY"
+label = "Uruguay"
+name = "Uruguay"
+aliases = ["uruguay"]
+utc = [-180, -180]
+cities = ["montevideo"]
+
+[[country]]
+code = "CR"
+label = "Costa Rica"
+name = "Costa Rica"
+aliases = ["costa rica"]
+utc = [-360, -360]
+cities = ["san jose costa rica"]
+
+[[country]]
+code = "PA"
+label = "Panama"
+name = "Panama"
+aliases = ["panama"]
+utc = [-300, -300]
+cities = []
+
+[[country]]
+code = "GT"
+label = "Guatemala"
+name = "Guatemala"
+aliases = ["guatemala"]
+utc = [-360, -360]
+cities = ["guatemala city"]
+
+[[country]]
+code = "HN"
+label = "Honduras"
+name = "Honduras"
+aliases = ["honduras"]
+utc = [-360, -360]
+cities = ["tegucigalpa"]
+
+[[country]]
+code = "SV"
+label = "El Salvador"
+name = "El Salvador"
+aliases = ["el salvador"]
+utc = [-360, -360]
+cities = ["san salvador"]
+
+[[country]]
+code = "NI"
+label = "Nicaragua"
+name = "Nicaragua"
+aliases = ["nicaragua"]
+utc = [-360, -360]
+cities = ["managua"]
+
+[[country]]
+code = "BZ"
+label = "Belize"
+name = "Belize"
+aliases = ["belize"]
+utc = [-360, -360]
+cities = ["belize city"]
+
+[[country]]
+code = "GB"
+label = "UK"
+name = "United Kingdom"
+aliases = ["uk", "=U.K.", "united kingdom", "great britain", "britain", "england", "scotland", "wales", "northern ireland"]
+utc = [0, 60]
+cities = ["london", "manchester", "edinburgh", "bristol", "cambridge", "oxford", "glasgow", "leeds", "birmingham"]
+
+[[country]]
+code = "IE"
+label = "Ireland"
+name = "Ireland"
+aliases = ["ireland", "republic of ireland"]
+utc = [0, 60]
+cities = ["dublin", "cork", "galway"]
+
+[[country]]
+code = "DE"
+label = "Germany"
+name = "Germany"
+aliases = ["germany", "deutschland"]
+utc = [60, 120]
+cities = ["berlin", "munich", "hamburg", "frankfurt", "cologne", "stuttgart", "dusseldorf", "leipzig"]
+
+[[country]]
+code = "FR"
+label = "France"
+name = "France"
+aliases = ["france"]
+utc = [60, 120]
+cities = ["paris", "lyon", "toulouse", "nantes", "bordeaux", "marseille"]
+
+[[country]]
+code = "NL"
+label = "Netherlands"
+name = "Netherlands"
+aliases = ["netherlands", "the netherlands", "holland"]
+utc = [60, 120]
+cities = ["amsterdam", "rotterdam", "utrecht", "the hague", "eindhoven"]
+
+[[country]]
+code = "BE"
+label = "Belgium"
+name = "Belgium"
+aliases = ["belgium"]
+utc = [60, 120]
+cities = ["brussels", "antwerp", "ghent"]
+
+[[country]]
+code = "LU"
+label = "Luxembourg"
+name = "Luxembourg"
+aliases = ["luxembourg"]
+utc = [60, 120]
+cities = []
+
+[[country]]
+code = "ES"
+label = "Spain"
+name = "Spain"
+aliases = ["spain", "espana"]
+utc = [60, 120]
+cities = ["madrid", "barcelona", "valencia", "seville", "malaga"]
+
+[[country]]
+code = "PT"
+label = "Portugal"
+name = "Portugal"
+aliases = ["portugal"]
+utc = [0, 60]
+cities = ["lisbon", "porto"]
+
+[[country]]
+code = "IT"
+label = "Italy"
+name = "Italy"
+aliases = ["italy"]
+utc = [60, 120]
+cities = ["milan", "rome", "turin", "bologna"]
+
+[[country]]
+code = "AT"
+label = "Austria"
+name = "Austria"
+aliases = ["austria"]
+utc = [60, 120]
+cities = ["vienna", "graz"]
+
+[[country]]
+code = "CH"
+label = "Switzerland"
+name = "Switzerland"
+aliases = ["switzerland"]
+utc = [60, 120]
+cities = ["zurich", "geneva", "basel", "lausanne", "bern"]
+
+[[country]]
+code = "SE"
+label = "Sweden"
+name = "Sweden"
+aliases = ["sweden"]
+utc = [60, 120]
+cities = ["stockholm", "gothenburg", "malmo"]
+
+[[country]]
+code = "NO"
+label = "Norway"
+name = "Norway"
+aliases = ["norway"]
+utc = [60, 120]
+cities = ["oslo", "bergen"]
+
+[[country]]
+code = "DK"
+label = "Denmark"
+name = "Denmark"
+aliases = ["denmark"]
+utc = [60, 120]
+cities = ["copenhagen", "aarhus"]
+
+[[country]]
+code = "FI"
+label = "Finland"
+name = "Finland"
+aliases = ["finland"]
+utc = [120, 180]
+cities = ["helsinki", "espoo", "tampere"]
+
+[[country]]
+code = "IS"
+label = "Iceland"
+name = "Iceland"
+aliases = ["iceland"]
+utc = [0, 0]
+cities = ["reykjavik"]
+
+[[country]]
+code = "PL"
+label = "Poland"
+name = "Poland"
+aliases = ["poland"]
+utc = [60, 120]
+cities = ["warsaw", "krakow", "wroclaw", "gdansk", "poznan"]
+
+[[country]]
+code = "CZ"
+label = "Czechia"
+name = "Czechia"
+aliases = ["czechia", "czech republic"]
+utc = [60, 120]
+cities = ["prague", "brno"]
+
+[[country]]
+code = "SK"
+label = "Slovakia"
+name = "Slovakia"
+aliases = ["slovakia"]
+utc = [60, 120]
+cities = ["bratislava"]
+
+[[country]]
+code = "HU"
+label = "Hungary"
+name = "Hungary"
+aliases = ["hungary"]
+utc = [60, 120]
+cities = ["budapest"]
+
+[[country]]
+code = "RO"
+label = "Romania"
+name = "Romania"
+aliases = ["romania"]
+utc = [120, 180]
+cities = ["bucharest", "cluj napoca", "cluj"]
+
+[[country]]
+code = "BG"
+label = "Bulgaria"
+name = "Bulgaria"
+aliases = ["bulgaria"]
+utc = [120, 180]
+cities = ["sofia"]
+
+[[country]]
+code = "GR"
+label = "Greece"
+name = "Greece"
+aliases = ["greece"]
+utc = [120, 180]
+cities = ["athens", "thessaloniki"]
+
+[[country]]
+code = "HR"
+label = "Croatia"
+name = "Croatia"
+aliases = ["croatia"]
+utc = [60, 120]
+cities = ["zagreb"]
+
+[[country]]
+code = "SI"
+label = "Slovenia"
+name = "Slovenia"
+aliases = ["slovenia"]
+utc = [60, 120]
+cities = ["ljubljana"]
+
+[[country]]
+code = "EE"
+label = "Estonia"
+name = "Estonia"
+aliases = ["estonia"]
+utc = [120, 180]
+cities = ["tallinn"]
+
+[[country]]
+code = "LV"
+label = "Latvia"
+name = "Latvia"
+aliases = ["latvia"]
+utc = [120, 180]
+cities = ["riga"]
+
+[[country]]
+code = "LT"
+label = "Lithuania"
+name = "Lithuania"
+aliases = ["lithuania"]
+utc = [120, 180]
+cities = ["vilnius"]
+
+[[country]]
+code = "CY"
+label = "Cyprus"
+name = "Cyprus"
+aliases = ["cyprus"]
+utc = [120, 180]
+cities = ["limassol", "nicosia"]
+
+[[country]]
+code = "MT"
+label = "Malta"
+name = "Malta"
+aliases = ["malta"]
+utc = [60, 120]
+cities = ["valletta"]
+
+[[country]]
+code = "UA"
+label = "Ukraine"
+name = "Ukraine"
+aliases = ["ukraine"]
+utc = [120, 180]
+cities = ["kyiv", "kiev", "lviv", "kharkiv"]
+
+[[country]]
+code = "RS"
+label = "Serbia"
+name = "Serbia"
+aliases = ["serbia"]
+utc = [60, 120]
+cities = ["belgrade", "novi sad"]
+
+[[country]]
+code = "TR"
+label = "Turkey"
+name = "Turkey"
+aliases = ["turkey", "turkiye"]
+utc = [180, 180]
+cities = ["istanbul", "ankara"]
+
+[[country]]
+code = "IL"
+label = "Israel"
+name = "Israel"
+aliases = ["israel"]
+utc = [120, 180]
+cities = ["tel aviv", "jerusalem", "haifa"]
+
+[[country]]
+code = "AE"
+label = "UAE"
+name = "United Arab Emirates"
+aliases = ["uae", "united arab emirates"]
+utc = [240, 240]
+cities = ["dubai", "abu dhabi"]
+
+[[country]]
+code = "SA"
+label = "Saudi Arabia"
+name = "Saudi Arabia"
+aliases = ["saudi arabia", "ksa"]
+utc = [180, 180]
+cities = ["riyadh", "jeddah"]
+
+[[country]]
+code = "EG"
+label = "Egypt"
+name = "Egypt"
+aliases = ["egypt"]
+utc = [120, 180]
+cities = ["cairo", "alexandria"]
+
+[[country]]
+code = "ZA"
+label = "South Africa"
+name = "South Africa"
+aliases = ["south africa"]
+utc = [120, 120]
+cities = ["cape town", "johannesburg", "durban"]
+
+[[country]]
+code = "NG"
+label = "Nigeria"
+name = "Nigeria"
+aliases = ["nigeria"]
+utc = [60, 60]
+cities = ["lagos", "abuja"]
+
+[[country]]
+code = "KE"
+label = "Kenya"
+name = "Kenya"
+aliases = ["kenya"]
+utc = [180, 180]
+cities = ["nairobi"]
+
+[[country]]
+code = "MA"
+label = "Morocco"
+name = "Morocco"
+aliases = ["morocco"]
+utc = [0, 60]
+cities = ["casablanca", "rabat"]
+
+[[country]]
+code = "IN"
+label = "India"
+name = "India"
+aliases = ["india", "=IN"]
+utc = [330, 330]
+cities = ["bengaluru", "bangalore", "mumbai", "bombay", "delhi", "new delhi", "ncr", "gurugram", "gurgaon", "noida", "pune", "hyderabad", "chennai", "madras", "kolkata", "calcutta", "ahmedabad", "jaipur", "kochi", "chandigarh", "indore", "coimbatore", "thiruvananthapuram", "indiranagar"]
+ambiguous = true
+
+[[country]]
+code = "PK"
+label = "Pakistan"
+name = "Pakistan"
+aliases = ["pakistan"]
+utc = [300, 300]
+cities = ["karachi", "lahore", "islamabad"]
+
+[[country]]
+code = "BD"
+label = "Bangladesh"
+name = "Bangladesh"
+aliases = ["bangladesh"]
+utc = [360, 360]
+cities = ["dhaka"]
+
+[[country]]
+code = "LK"
+label = "Sri Lanka"
+name = "Sri Lanka"
+aliases = ["sri lanka"]
+utc = [330, 330]
+cities = ["colombo"]
+
+[[country]]
+code = "NP"
+label = "Nepal"
+name = "Nepal"
+aliases = ["nepal"]
+utc = [345, 345]
+cities = ["kathmandu"]
+
+[[country]]
+code = "SG"
+label = "Singapore"
+name = "Singapore"
+aliases = ["singapore"]
+utc = [480, 480]
+cities = []
+
+[[country]]
+code = "MY"
+label = "Malaysia"
+name = "Malaysia"
+aliases = ["malaysia"]
+utc = [480, 480]
+cities = ["kuala lumpur", "penang"]
+
+[[country]]
+code = "ID"
+label = "Indonesia"
+name = "Indonesia"
+aliases = ["indonesia"]
+utc = [420, 540]
+cities = ["jakarta", "bali"]
+
+[[country]]
+code = "TH"
+label = "Thailand"
+name = "Thailand"
+aliases = ["thailand"]
+utc = [420, 420]
+cities = ["bangkok", "chiang mai"]
+
+[[country]]
+code = "VN"
+label = "Vietnam"
+name = "Vietnam"
+aliases = ["vietnam", "viet nam"]
+utc = [420, 420]
+cities = ["ho chi minh city", "hanoi"]
+
+[[country]]
+code = "PH"
+label = "Philippines"
+name = "Philippines"
+aliases = ["philippines"]
+utc = [480, 480]
+cities = ["manila", "cebu"]
+
+[[country]]
+code = "JP"
+label = "Japan"
+name = "Japan"
+aliases = ["japan"]
+utc = [540, 540]
+cities = ["tokyo", "osaka", "kyoto", "fukuoka"]
+
+[[country]]
+code = "KR"
+label = "South Korea"
+name = "South Korea"
+aliases = ["south korea", "korea"]
+utc = [540, 540]
+cities = ["seoul", "busan"]
+
+[[country]]
+code = "CN"
+label = "China"
+name = "China"
+aliases = ["china"]
+utc = [480, 480]
+cities = ["beijing", "shanghai", "shenzhen", "hangzhou"]
+
+[[country]]
+code = "HK"
+label = "Hong Kong"
+name = "Hong Kong"
+aliases = ["hong kong"]
+utc = [480, 480]
+cities = []
+
+[[country]]
+code = "TW"
+label = "Taiwan"
+name = "Taiwan"
+aliases = ["taiwan"]
+utc = [480, 480]
+cities = ["taipei"]
+
+[[country]]
+code = "AU"
+label = "Australia"
+name = "Australia"
+aliases = ["australia"]
+utc = [480, 660]
+cities = ["sydney", "melbourne", "brisbane", "perth", "adelaide", "canberra"]
+
+[[country]]
+code = "NZ"
+label = "New Zealand"
+name = "New Zealand"
+aliases = ["new zealand"]
+utc = [720, 780]
+cities = ["auckland", "wellington", "christchurch"]
+
+[[country]]
+code = "GE"
+label = "Georgia"
+name = "Georgia"
+aliases = ["georgia"]
+utc = [240, 240]
+cities = ["tbilisi"]
+ambiguous = true
+alt = "US"
+
+[[group]]
+code = "EU"
+label = "EU"
+name = "European Union"
+aliases = ["=EU", "european union"]
+members = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]
+
+[[group]]
+code = "EEA"
+label = "EEA"
+name = "European Economic Area"
+aliases = ["eea", "european economic area"]
+members = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "NO"]
+
+[[group]]
+code = "EUROPE"
+label = "Europe"
+name = "Europe"
+aliases = ["europe", "european"]
+members = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "NO", "GB", "CH", "UA", "RS"]
+
+[[group]]
+code = "EMEA"
+label = "EMEA"
+name = "Europe, Middle East and Africa"
+aliases = ["emea"]
+members = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "NO", "GB", "CH", "UA", "RS", "TR", "IL", "AE", "SA", "EG", "ZA", "NG", "KE", "MA", "GE"]
+
+[[group]]
+code = "APAC"
+label = "Asia-Pacific"
+name = "Asia-Pacific"
+aliases = ["apac", "asia pacific"]
+members = ["IN", "PK", "BD", "LK", "NP", "SG", "MY", "ID", "TH", "VN", "PH", "JP", "KR", "CN", "HK", "TW", "AU", "NZ"]
+
+[[group]]
+code = "ASIA"
+label = "Asia"
+name = "Asia"
+aliases = ["asia"]
+members = ["IN", "PK", "BD", "LK", "NP", "SG", "MY", "ID", "TH", "VN", "PH", "JP", "KR", "CN", "HK", "TW", "IL", "AE", "SA", "TR", "GE"]
+
+[[group]]
+code = "LATAM"
+label = "Latin America"
+name = "Latin America"
+aliases = ["latam", "latin america", "south america"]
+members = ["MX", "BR", "AR", "CL", "CO", "PE", "UY", "CR", "PA", "GT", "HN", "SV", "NI"]
+
+[[group]]
+code = "CENTRAL_AMERICA"
+label = "Central America"
+name = "Central America"
+aliases = ["central america"]
+members = ["BZ", "CR", "GT", "HN", "NI", "PA", "SV"]
+
+[[group]]
+code = "NA"
+label = "North America"
+name = "North America"
+aliases = ["north america", "=NA", "=NAM"]
+members = ["US", "CA", "MX"]
+
+[[group]]
+code = "AMERICAS"
+label = "Americas"
+name = "the Americas"
+aliases = ["americas", "the americas"]
+members = ["AR", "BR", "BZ", "CA", "CL", "CO", "CR", "GT", "HN", "MX", "NI", "PA", "PE", "SV", "US", "UY"]
+
+[[group]]
+code = "DACH"
+label = "DACH"
+name = "Germany, Austria and Switzerland"
+aliases = ["dach"]
+members = ["DE", "AT", "CH"]
+
+[[group]]
+code = "NORDICS"
+label = "Nordics"
+name = "the Nordics"
+aliases = ["nordics", "nordic countries", "scandinavia"]
+members = ["SE", "NO", "DK", "FI", "IS"]
+
+[[group]]
+code = "ANZ"
+label = "ANZ"
+name = "Australia and New Zealand"
+aliases = ["anz"]
+members = ["AU", "NZ"]
+
+[[group]]
+code = "WORLDWIDE"
+label = "Anywhere"
+name = "Anywhere"
+aliases = []
+members = []
+
+[[tz]]
+label = "US time zones"
+aliases = ["us time zones", "us time zone", "us timezones", "us timezone", "us hours", "us business hours", "us working hours", "north american time zones", "north american hours"]
+min_utc = -600
+max_utc = -240
+
+[[tz]]
+label = "US Eastern time"
+aliases = ["=EST", "=EDT", "=ET", "eastern time", "us eastern time", "eastern time zone", "new york time"]
+min_utc = -300
+max_utc = -240
+
+[[tz]]
+label = "US Pacific time"
+aliases = ["=PST", "=PDT", "=PT", "pacific time", "us pacific time", "pacific time zone"]
+min_utc = -480
+max_utc = -420
+
+[[tz]]
+label = "US Central time"
+aliases = ["=CST", "=CDT", "central time", "us central time"]
+min_utc = -360
+max_utc = -300
+
+[[tz]]
+label = "US Mountain time"
+aliases = ["=MST", "=MDT", "mountain time"]
+min_utc = -420
+max_utc = -360
+
+[[tz]]
+label = "European time zones"
+aliases = ["european time zones", "european time zone", "european timezones", "european hours", "eu time zones", "eu timezones", "eu hours", "europe time zones"]
+min_utc = 0
+max_utc = 180
+
+[[tz]]
+label = "CET"
+aliases = ["=CET", "=CEST", "central european time"]
+min_utc = 60
+max_utc = 120
+
+[[tz]]
+label = "UK time"
+aliases = ["=GMT", "=BST", "uk hours", "uk time", "london time"]
+min_utc = 0
+max_utc = 60
+
+[[tz]]
+label = "India time"
+aliases = ["=IST", "india time", "indian standard time", "india hours"]
+min_utc = 330
+max_utc = 330
+
+[[tz]]
+label = "APAC time zones"
+aliases = ["apac time zones", "apac hours", "apac timezones", "asia pacific time zones"]
+min_utc = 330
+max_utc = 780
+
+[[tz]]
+label = "Australian time"
+aliases = ["=AEST", "=AEDT", "australian eastern time"]
+min_utc = 600
+max_utc = 660

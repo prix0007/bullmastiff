@@ -1,0 +1,1 @@
+{"messages":[{"role":"user","content":"Make the first bullet mention React."},{"role":"assistant","content":"Here is a proposal.","proposals":[{"id":"exp/0/b/0","section":"Experience","old_text":"Built dashboards.","new_text":"Built React dashboards.","reason":"The JD asks for React.","allowed":true,"applied":false}]}]}

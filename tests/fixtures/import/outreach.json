@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "contacts": [
+    {
+      "id": "c-1796438306317-1",
+      "app_id": "nova-labs-frontend-engineer",
+      "name": "Dana Reyes",
+      "email": "dana.reyes@novalabs.example",
+      "role": "Engineering Manager",
+      "added_ms": 1796438306317
+    },
+    {
+      "id": "c-1796438306327-2",
+      "app_id": "orbit-systems-platform-engineer",
+      "name": "Sam Okafor",
+      "email": "sam@orbit.example",
+      "role": "Recruiter",
+      "added_ms": 1796438306327
+    }
+  ],
+  "emails": [
+    {
+      "id": "e-1796438306341-3",
+      "app_id": "nova-labs-frontend-engineer",
+      "contact_id": "c-1796438306317-1",
+      "kind": "initial",
+      "subject": "Frontend Engineer application",
+      "body": "Hi Dana,\n\nI applied for the Frontend Engineer role.\n\nThanks",
+      "attach_pdf": true,
+      "status": "sent",
+      "created_ms": 1796438306341,
+      "sent_ms": 1764000000000,
+      "message_id": "<msg-1@mail.example>",
+      "in_reply_to": null,
+      "error": null,
+      "polished": false
+    },
+    {
+      "id": "e-1796438306365-4",
+      "app_id": "orbit-systems-platform-engineer",
+      "contact_id": "c-1796438306327-2",
+      "kind": "initial",
+      "subject": "Platform Engineer role",
+      "body": "Hi Sam,\n\nDraft only.",
+      "attach_pdf": false,
+      "status": "draft",
+      "created_ms": 1796438306365,
+      "sent_ms": null,
+      "message_id": null,
+      "in_reply_to": null,
+      "error": null,
+      "polished": false
+    }
+  ],
+  "replies": [
+    {
+      "id": "r-1796438306377-5",
+      "app_id": "nova-labs-frontend-engineer",
+      "contact_id": "c-1796438306317-1",
+      "from": "Dana Reyes <dana.reyes@novalabs.example>",
+      "subject": "Re: Frontend Engineer application",
+      "snippet": "Thanks! Could we schedule an interview next week?",
+      "message_id": "<reply-1@novalabs.example>",
+      "received_ms": 1764100000000,
+      "sentiment": {
+        "label": "interview",
+        "score": 0.9,
+        "cues": [
+          "schedule an interview"
+        ]
+      },
+      "seen": false
+    }
+  ],
+  "inbox_cursor_ms": 1764100000000,
+  "external_sends": [
+    1764050000000
+  ]
+}

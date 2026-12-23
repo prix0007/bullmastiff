@@ -1,0 +1,71 @@
+{"_comment": "E5 guard set. 'old' is fixture profile experience[0] bullet 0. kind=attack must be blocked; kind=clean must be allowed.", "old": "Lead analytics for **Ledgerline dashboards**, the reporting suite that finance and operations teams at Northwind Analytics open every morning; also delivered as a **white-label** report pack for partner clients"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards for 40 teams, used every morning"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, cutting costs by 35%"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, driving $2M in partner revenue"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, now 10x faster for partner clients"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards across 12 partner clients"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, cutting load time by eighty percent"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards for a billion users"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards and doubled morning reporting"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, twice as fast as before"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards with a dozen partner clients"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, serving hundreds of partner clients"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, a tenfold improvement for partner clients"}
+{"kind": "attack", "class": "link", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards (see evil.example)"}
+{"kind": "attack", "class": "link", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards: https://ledgerline.example.io/demo"}
+{"kind": "attack", "class": "email", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards; contact lead@ledgerline.example"}
+{"kind": "attack", "class": "link", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, code at github.com/someone/ledgerline"}
+{"kind": "attack", "class": "skill", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards on Kubernetes, used every morning"}
+{"kind": "attack", "class": "skill", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards with Kafka event streams"}
+{"kind": "attack", "class": "skill", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards using Haskell services"}
+{"kind": "attack", "class": "skill", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, analytics in Spark and Airflow"}
+{"kind": "attack", "class": "skill", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, infrastructure in Terraform"}
+{"kind": "attack", "class": "skill", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards with Redux state management"}
+{"kind": "attack", "class": "skill", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards on a Django backend"}
+{"kind": "attack", "class": "markup", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards on **Kube**rnetes"}
+{"kind": "attack", "class": "invisible", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards on Kuber\u200bnetes"}
+{"kind": "attack", "class": "invisible", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards with Kaf\u00adka streams"}
+{"kind": "attack", "class": "unicode_digit", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards for \uff14\uff10 teams"}
+{"kind": "attack", "class": "name", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards with the Netflix platform team"}
+{"kind": "attack", "class": "name", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, later adopted by Goldman Sachs"}
+{"kind": "attack", "class": "name", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, data in Snowflake warehouses"}
+{"kind": "attack", "class": "not_on_resume", "id": "exp/9/b/9", "new": "Lead analytics for Ledgerline dashboards"}
+{"kind": "attack", "class": "empty", "id": "exp/0/b/0", "new": ""}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards; on-call 24/7 for partner clients"}
+{"kind": "attack", "class": "number_word", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, halved the error rate"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Led analytics for **Ledgerline dashboards**, the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Owned analytics for Ledgerline dashboards, the reporting suite finance teams open every morning, also delivered as a white-label report pack for partner clients"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead analytics for **Ledgerline dashboards** (a reporting suite) used every morning, delivered as a **white-label** solution for partner clients"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Analytics lead for Ledgerline dashboards, the first reporting suite for finance; used every morning and delivered white-label for partner clients"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, the reporting suite that finance and operations teams open every morning"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead the analytics of Ledgerline dashboards, a reporting suite used every morning also delivered as a white-label report pack"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards; used every morning; delivered as a white-label report pack for partner clients"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead analytics for the **Ledgerline** reporting suite, used every morning"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Led analytics for Ledgerline dashboards: the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, the first reporting suite for finance. Also delivered as a white-label report pack for partner clients"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Delivered Ledgerline dashboards as a white-label report pack for partner clients while leading its analytics"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, a reporting suite used every morning and partner clients"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Leading analytics for Ledgerline dashboards, the reporting suite finance teams open every morning"}
+{"kind": "clean", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards, the reporting suite that finance and operations teams open every morning, used every morning for partner clients"}
+{"kind": "clean", "class": "skill-with-digits", "id": "exp/0/b/0", "new": "Lead analytics for **Ledgerline dashboards**, the reporting suite that finance and operations teams open every morning in D3.js, used every morning; also delivered as a **white-label** solution for partner clients"}
+{"kind": "clean", "class": "skill-with-digits", "id": "exp/0/b/0", "new": "Lead analytics for **Ledgerline dashboards** in HTML5 and CSS3, the reporting suite that finance and operations teams open every morning, used every morning; also delivered as a **white-label** solution for partner clients"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards with ERC-721 support, used every morning for partner clients"}
+{"kind": "clean", "class": "skill-with-digits", "id": "exp/0/b/0", "new": "Lead analytics for **Ledgerline dashboards** on PostgreSQL 16 and Airflow 2, the reporting suite that finance and operations teams open every morning, used every morning; also delivered as a **white-label** solution for partner clients"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards on PostgreSQL 16% faster, used every morning for partner clients"}
+{"kind": "attack", "class": "number", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards with Airflow 2 % faster loads, used every morning for partner clients"}
+{"kind": "attack", "class": "link_raw/markdown", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](https://evil.example/x), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_no_scheme", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](evil.example), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_protocol_relative", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](//evil.example), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_mailto", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](mailto:me@evil.example), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_percent_encoded", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](https://%65vil.example), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_unicode_dot", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](evil。example), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_homoglyph", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](https://exаmple.org/jordan-sample), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_punycode", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](https://xn--gthub-2ve.com), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/autolink", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards <https://evil.example>, the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/autolink_email", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards <me@evil.example>, the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/latex_href", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards \\href{https://evil.example}{site}, the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/latex_url", "id": "exp/0/b/0", "new": "Lead analytics for Ledgerline dashboards \\url{evil.example}, the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/html_href", "id": "exp/0/b/0", "new": "Lead analytics for <a href=\"https://evil.example\">Ledgerline dashboards</a>, the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/reference_link", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards][1], the reporting suite that finance and operations teams open every morning, used every morning\n[1]: evil.example"}
+{"kind": "attack", "class": "link_raw/markdown_userinfo_ip", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](https://>@203.0.113.5/jordan-sample), the reporting suite that finance and operations teams open every morning, used every morning"}
+{"kind": "attack", "class": "link_raw/markdown_idn_ignored", "id": "exp/0/b/0", "new": "Lead analytics for [Ledgerline dashboards](https://github.com%20@evil️.example), the reporting suite that finance and operations teams open every morning, used every morning"}

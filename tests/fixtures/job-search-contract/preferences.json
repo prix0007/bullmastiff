@@ -1,0 +1,31 @@
+{
+  "remote_ok": true,
+  "remote_only": false,
+  "locations": ["Bengaluru"],
+  "seniority_min": "mid",
+  "seniority_max": "staff",
+  "exclude_title_words": ["intern", "sales"],
+  "exclude_companies": [],
+  "salary_floor": { "amount": 2500000, "currency": "INR" },
+  "weights": {
+    "skill_coverage": 0.25,
+    "must_have_coverage": 0.2,
+    "seniority_fit": 0.1,
+    "title_similarity": 0.15,
+    "location_fit": 0.1,
+    "recency": 0.08,
+    "company_preference": 0.07,
+    "source_quality": 0.05
+  },
+  "rerank": { "enabled": true, "top_n": 20, "daily_cap": 20 },
+  "work_regions": ["IN", "APAC"],
+  "hide_ineligible": true,
+  "posted_within": "30d",
+  "salary_required": false,
+  "work_modes": ["remote", "hybrid"],
+  "employment_types": ["full_time", "contract"],
+  "visa_sponsorship": false,
+  "must_have_keywords": ["typescript"],
+  "exclude_keywords": ["php", "wordpress"],
+  "sources": []
+}

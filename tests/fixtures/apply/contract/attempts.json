@@ -1,0 +1,53 @@
+{
+  "attempts": [
+    {
+      "attempt_id": "ap-1765100000000-3fa9c1",
+      "app_id": "demo-robotics-frontend-engineer",
+      "ats": "greenhouse",
+      "listing_url": "https://job-boards.greenhouse.io/demo-robotics/jobs/4001",
+      "target_host": "job-boards.greenhouse.io",
+      "state": "submitted",
+      "started_ms": 1765100000000,
+      "finished_ms": 1765100066000,
+      "submitted_ms": 1765100063000,
+      "submitted_by": "app",
+      "error_code": null,
+      "field_summary": {
+        "total": 15,
+        "by_source": {
+          "profile": 7,
+          "resume": 1,
+          "draft_answer": 1,
+          "preference": 2,
+          "you": 1,
+          "declined": 1,
+          "skipped": 1,
+          "needs_you": 1
+        },
+        "by_status": {
+          "filled": 13,
+          "skipped": 1,
+          "needs_input": 1
+        },
+        "keys": [
+          "first_name",
+          "last_name",
+          "email",
+          "phone",
+          "location",
+          "linkedin",
+          "portfolio",
+          "resume",
+          "cover_letter_file",
+          "custom_question",
+          "work_authorized",
+          "needs_sponsorship",
+          "notice_period",
+          "salary_expectation",
+          "eeo_gender"
+        ]
+      },
+      "screenshot_url": "/api/apply/attempts/ap-1765100000000-3fa9c1/screenshot"
+    }
+  ]
+}

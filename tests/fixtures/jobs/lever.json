@@ -1,0 +1,5 @@
+{"id":"5b1c9a0e-1111-2222-3333-444455556666","text":"Full Stack Engineer","categories":{"team":"Engineering","location":"Remote","commitment":"Full-time"},
+"descriptionPlain":"Orbit is a fintech startup building payments infrastructure.\nAbout the role\nYou will ship features across our Next.js frontend and Go backend.\n",
+"lists":[{"text":"Responsibilities","content":"<li>Build React and TypeScript UIs</li><li>Write Go services backed by PostgreSQL</li><li>Own CI/CD with GitHub Actions and Docker</li>"},
+{"text":"Requirements","content":"<li>3+ years of experience with TypeScript and Node.js</li><li>Experience with AWS and Kubernetes</li><li>Strong communication</li>"}],
+"additionalPlain":"We offer remote work and equity.","hostedUrl":"https://jobs.lever.co/orbit/5b1c9a0e-1111-2222-3333-444455556666"}

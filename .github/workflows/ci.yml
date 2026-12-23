@@ -1,0 +1,142 @@
+# CI for every push and pull request, plus a weekly run.
+# - Supply chain (desktop-security-hardening D3): no known advisory, an allowed license and a
+#   crates.io source for every Rust dependency, and no known advisory in the shipped frontend.
+# - Privacy (desktop-oss-release D4, D7): the personal-data guard and the third-party notices check;
+#   the guard over the whole git history weekly, only where the repository variable
+#   RUN_HISTORY_GUARD is "true" (set it on the public repository, docs/desktop/PUBLISHING.md).
+#
+# Third-party code: only first-party GitHub actions, each pinned by commit SHA. No secrets, and no
+# job can do more than read the repository.
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Weekly, so a new advisory against an unchanged lock file still fails a run.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  deny:
+    name: cargo deny (advisories, licenses, bans, sources)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Cache cargo-deny
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-deny
+          key: cargo-deny-0.22.3-${{ runner.os }}
+
+      - name: cargo-deny (exact version)
+        run: |
+          if ! cargo deny --version 2>/dev/null | grep -qx 'cargo-deny 0.22.3'; then
+            cargo install cargo-deny --locked --version 0.22.3
+          fi
+
+      - name: cargo deny check
+        run: cargo deny --locked --workspace check advisories licenses bans sources
+
+  npm-audit:
+    name: npm audit (frontend, shipped dependencies)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: npm audit --omit=dev
+        working-directory: frontend
+        run: npm audit --omit=dev
+
+  guard:
+    name: Personal-data guard (tracked files)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Guard
+        run: python3 scripts/check-personal-data.py
+
+  notices:
+    name: Third-party notices are current
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cache cargo-about and the crate sources
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-about
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: notices-${{ runner.os }}-cargo-about-0.8.4-${{ hashFiles('Cargo.lock') }}
+          restore-keys: notices-${{ runner.os }}-cargo-about-0.8.4-
+      - name: cargo-about (pinned)
+        run: command -v cargo-about || cargo install cargo-about --version 0.8.4 --locked
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend licenses are current
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npm run licenses
+          git diff --exit-code -- LICENSES.md || { echo "frontend/LICENSES.md is stale: run npm run licenses in frontend/ and commit it"; exit 1; }
+      - name: THIRD_PARTY_NOTICES.md is current
+        run: scripts/notices.sh --check
+
+  history:
+    name: Personal-data guard (whole history)
+    if: github.event_name == 'schedule' && vars.RUN_HISTORY_GUARD == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out (all refs)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Guard over every blob in history
+        run: python3 scripts/check-personal-data.py --history

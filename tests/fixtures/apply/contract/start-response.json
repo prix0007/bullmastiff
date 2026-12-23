@@ -1,0 +1,57 @@
+{
+  "session_id": "ap-1765100000000-3fa9c1",
+  "attempt_id": "ap-1765100000000-3fa9c1",
+  "app_id": "demo-robotics-frontend-engineer",
+  "job": "Demo Robotics Frontend Engineer",
+  "company": "Demo Robotics",
+  "ats": "greenhouse",
+  "ats_label": "Greenhouse",
+  "listing_url": "https://job-boards.greenhouse.io/demo-robotics/jobs/4001",
+  "apply_url": "https://job-boards.greenhouse.io/demo-robotics/jobs/4001",
+  "target_host": "job-boards.greenhouse.io",
+  "employer": "demo-robotics",
+  "state": "detecting",
+  "state_since_ms": 1765100000000,
+  "started_ms": 1765100000000,
+  "step": "Starting the browser",
+  "progress": null,
+  "review_rev": 0,
+  "fields": [],
+  "blocking": [],
+  "counts": {
+    "filled": 0,
+    "needs_you": 0,
+    "skipped": 0
+  },
+  "documents": {
+    "resume": {
+      "file": "Jordan-Demo-Robotics-Frontend-Engineer-Resume.pdf"
+    },
+    "cover_letter": {
+      "status": "none",
+      "doc_id": null,
+      "version": null
+    },
+    "answers_approved_id": null,
+    "answers_draft_id": null
+  },
+  "handoff": null,
+  "site_errors": [],
+  "result": null,
+  "error": null,
+  "can_cancel": true,
+  "can_submit": false,
+  "submit_label": "Submit application to Demo Robotics",
+  "cooldown_until_ms": null,
+  "event_seq": 1,
+  "claude": {
+    "connected": false,
+    "asked": 0,
+    "used": 0,
+    "failed": false,
+    "calls": 0
+  },
+  "fill_all": false,
+  "pages_done": 0,
+  "page_line": null
+}

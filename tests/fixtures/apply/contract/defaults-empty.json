@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "work_authorized": null,
+  "needs_sponsorship": null,
+  "notice_period": null,
+  "salary_expectation": null,
+  "eeo": {
+    "gender": null,
+    "race": null,
+    "hispanic_latino": null,
+    "veteran": null,
+    "disability": null
+  }
+}

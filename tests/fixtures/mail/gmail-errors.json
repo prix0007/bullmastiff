@@ -1,0 +1,25 @@
+{
+  "_about": "Replies Gmail's IMAP (imap.gmail.com:993) and SMTP (smtp.gmail.com:465) servers send when a sign-in fails, as the imap and lettre crates report them, plus the network errors the OS gives. {email} is replaced with the address under test. desktop-first-run task 4.1.",
+  "replies": [
+    { "code": "auth_failed", "step": "signing_in", "raw": "No Response: [AUTHENTICATIONFAILED] Invalid credentials (Failure)" },
+    { "code": "auth_failed", "step": "checking_send", "raw": "permanent error (535): 5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials d2e1a72fcca58-7a1b2c3d4e5sm1234567b3a.11 - gsmtp" },
+    { "code": "auth_failed", "step": "checking_send", "raw": "permanent error (535): 5.7.8 Username and Password not accepted for {email}. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials - gsmtp" },
+    { "code": "two_step_off", "step": "checking_send", "raw": "permanent error (534): 5.7.9 Application-specific password required. For more information, go to\n5.7.9  https://support.google.com/mail/?p=InvalidSecondFactor 41be03b00d2f7-b3c4d5e6f7sm1234567a12.34 - gsmtp" },
+    { "code": "two_step_off", "step": "signing_in", "raw": "No Response: [ALERT] Application-specific password required: https://support.google.com/accounts/answer/185833 (Failure)" },
+    { "code": "app_passwords_blocked", "step": "checking_send", "raw": "permanent error (534): 5.7.14 <https://accounts.google.com/signin/continue?sarp=1&scc=1&plt=AKgnsbtExample> Please log in via your web browser and\n5.7.14 then try again.\n5.7.14  Learn more at\n5.7.14  https://support.google.com/mail/answer/78754 a640c23a62f3a-ab1c2d3e4f5sm123456766b.12 - gsmtp" },
+    { "code": "app_passwords_blocked", "step": "signing_in", "raw": "No Response: [WEBALERT https://accounts.google.com/signin/continue?sarp=1&scc=1&plt=AKgnsbtExample] Web login required. (Failure)" },
+    { "code": "app_passwords_blocked", "step": "checking_send", "raw": "permanent error (534): 5.7.14 Application-specific passwords are not allowed for this account by your administrator - gsmtp" },
+    { "code": "imap_disabled", "step": "signing_in", "raw": "No Response: [ALERT] Your account is not enabled for IMAP use. Please visit your Gmail settings page and enable your account for IMAP access. (Failure)" },
+    { "code": "imap_disabled", "step": "signing_in", "raw": "No Response: [ALERT] IMAP access is disabled for your domain. Please contact your domain administrator for questions about this feature. (Failure)" },
+    { "code": "offline", "step": "signing_in", "raw": "connecting to Gmail IMAP: failed to lookup address information: nodename nor servname provided, or not known" },
+    { "code": "offline", "step": "checking_send", "raw": "Connection error: failed to lookup address information: nodename nor servname provided, or not known" },
+    { "code": "offline", "step": "signing_in", "raw": "connecting to Gmail IMAP: Network is unreachable (os error 51)" },
+    { "code": "offline", "step": "checking_send", "raw": "Connection error: Connection refused (os error 61)" },
+    { "code": "timeout", "step": "signing_in", "raw": "connecting to Gmail IMAP: Operation timed out (os error 60)" },
+    { "code": "timeout", "step": "checking_send", "raw": "network error: Resource temporarily unavailable (os error 35)" },
+    { "code": "timeout", "step": "checking_send", "raw": "Connection error: connection timed out" },
+    { "code": "unknown", "step": "signing_in", "raw": "Bad Response: [CLIENTBUG] Invalid command" },
+    { "code": "unknown", "step": "checking_send", "raw": "permanent error (550): 5.4.5 Daily user sending limit exceeded. - gsmtp" },
+    { "code": "unknown", "step": "signing_in", "raw": "" }
+  ]
+}

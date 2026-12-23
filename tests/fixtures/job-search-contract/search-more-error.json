@@ -1,0 +1,8 @@
+{
+  "_comment": "POST /api/jobs/search/more 400 (D25, Track D): the search's quick filters no longer merge with the preferences saved now. `field` names the filter, prefixed `filters.`; the HUD shows the message at that filter and the search stays (it continues once fixed).",
+  "status": 400,
+  "body": {
+    "error": "\"From\" (mid) is above \"To\" (junior); pick a lower From or a higher To",
+    "field": "filters.seniority_min"
+  }
+}

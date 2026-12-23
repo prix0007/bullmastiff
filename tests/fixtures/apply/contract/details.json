@@ -1,0 +1,90 @@
+{
+  "app_id": "sample-co-ui-engineer",
+  "job": "Sample Co UI Engineer",
+  "company": "Sample Co",
+  "listing_url": "https://careers.sample.example.com/jobs/ui-engineer",
+  "rows": [
+    {
+      "key": "full_name",
+      "label": "Name",
+      "value": "Jordan Sample",
+      "source": "profile",
+      "copyable": true,
+      "note": null
+    },
+    {
+      "key": "first_name",
+      "label": "First name",
+      "value": "Jordan",
+      "source": "profile",
+      "copyable": true,
+      "note": null
+    },
+    {
+      "key": "last_name",
+      "label": "Last name",
+      "value": "Sample",
+      "source": "profile",
+      "copyable": true,
+      "note": null
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "value": "jordan.sample@example.com",
+      "source": "profile",
+      "copyable": true,
+      "note": null
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "value": "+1 555 010 0199",
+      "source": "profile",
+      "copyable": true,
+      "note": null
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn",
+      "value": "https://www.linkedin.com/in/demo-jordan-sample/",
+      "source": "profile",
+      "copyable": true,
+      "note": null
+    },
+    {
+      "key": "notice_period",
+      "label": "Notice period",
+      "value": "4 weeks",
+      "source": "preference",
+      "copyable": true,
+      "note": null
+    },
+    {
+      "key": "cover_letter_text",
+      "label": "Cover letter",
+      "value": "",
+      "source": "needs_you",
+      "copyable": false,
+      "note": "Draft: approve it in Generate first."
+    },
+    {
+      "key": "answer",
+      "label": "Tell us about a project you are proud of",
+      "value": "A project I would pick: Built an accessible design system in React and TypeScript (Example Corp, 2023).",
+      "source": "approved_answer",
+      "copyable": true,
+      "note": null
+    }
+  ],
+  "resume": {
+    "file": "Jordan-Sample-Co-UI-Engineer-Resume.pdf",
+    "download_url": "/download/sample-co-ui-engineer"
+  },
+  "cover_letter": {
+    "status": "draft",
+    "doc_id": "doc-1765090000000-c0ffee",
+    "text": null,
+    "pdf_url": null
+  }
+}

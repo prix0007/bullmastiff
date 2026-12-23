@@ -1,0 +1,69 @@
+# Title synonyms and normalisation (openspec improve-job-search D10). Data only: adding a synonym
+# needs no code. Embedded with include_str!; tests/synonyms.rs checks that every entry parses and
+# that no phrase belongs to two families.
+#
+# [[family]]: equivalent role phrases. `head` is the canonical form; a phrase that ends in a role
+#   noun (engineer, developer) normalises to head + that noun ("ui engineer" -> "frontend engineer").
+#   `related = true`: the phrases are related roles, not the same role (iOS vs Android, SRE vs
+#   platform): they expand queries but titles keep them, so the grouping key never folds them.
+# [abbreviations]: applied only inside titles and queries, word by word. Skills (js, ts, k8s) are
+#   never rewritten. `role_only` abbreviations apply only before a role noun ("fe dev", not "be").
+
+[[family]]
+head = "frontend"
+phrases = ["frontend", "front-end", "front end", "ui engineer", "ui developer", "react developer", "react engineer", "javascript engineer", "web ui engineer"]
+
+[[family]]
+head = "backend"
+phrases = ["backend", "back-end", "back end", "server-side engineer", "api engineer"]
+
+[[family]]
+head = "full stack"
+phrases = ["full stack", "fullstack", "full-stack"]
+
+[[family]]
+head = "mobile"
+related = true
+phrases = ["mobile", "ios", "android", "react native"]
+
+[[family]]
+head = "devops"
+related = true
+phrases = ["devops", "sre", "site reliability", "platform", "infrastructure"]
+
+[[family]]
+head = "data engineer"
+phrases = ["data engineer", "etl engineer", "big data engineer"]
+
+[[family]]
+head = "machine learning"
+related = true
+phrases = ["machine learning", "ml engineer", "ai engineer"]
+
+[[family]]
+head = "qa"
+phrases = ["qa", "sdet", "test automation", "quality assurance"]
+
+[[family]]
+head = "designer"
+related = true
+phrases = ["product designer", "ux designer", "ui/ux", "ux"]
+
+[[family]]
+head = "engineering manager"
+phrases = ["engineering manager", "em"]
+
+[abbreviations]
+sr = "senior"
+snr = "senior"
+jr = "junior"
+eng = "engineer"
+engr = "engineer"
+dev = "developer"
+devs = "developers"
+swe = "software engineer"
+mgr = "manager"
+
+[role_only]
+fe = "frontend"
+be = "backend"

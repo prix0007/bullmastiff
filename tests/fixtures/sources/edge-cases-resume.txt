@@ -1,0 +1,52 @@
+Morgan Quill
+Platform Engineer
+morgan.quill@example.com | +1 555 0177 | github.com/morgan-quill-demo
+
+Summary
+Platform engineer who builds reliable internal tools with AI-
+assisted workflows, clear docs and a cached build pipe­line.
+
+Core Competencies
+Incident Response, Capacity Planning, Mentoring
+
+Experience
+Platform Engineer, Bluefin Data, Austin, TX | Jan 2022 – Present
+▪ Cut deploy time from 40 to 12 minutes with a cached build pipe­
+line shared by every service
+◦ Wrote the on-call runbook used by 3 teams
+Software Developer, Acme, Inc. | Jun 2019 – Dec 2021
+‣ Built a billing export in Go for the finance team
+– Moved 14 cron jobs to a queue-based scheduler
+* Added AI-
+assisted code review to the pull request flow
+● Mentored two interns through their first release
+○ Kept the sample API docs up to date
+■ Ran the weekly bug triage
+1. Shipped the audit log for the admin console
+2. Reduced flaky tests by half
+
+Skills
+Languages: Go, Rust, TypeScript, SQL
+
+Achievements
+Won the sample city hackathon in 2020
+
+Projects
+Tide Tracker | github.com/morgan-quill-demo/tide-tracker | 2023
+• A sample tide chart app built with Svelte and SQLite
+• Works offline on a phone
+Ledger Lite | Rust, SQLite | Mar 2021 – Aug 2021
+• A small double-entry ledger for a fictional club
+
+Education
+Lakeshore University | B.S. in Computer Science | 2015 – 2019
+
+Certifications
+Certified Kubernetes Administrator (2023)
+AWS Certified Developer – Associate (2022)
+
+Languages
+English, Spanish
+
+Volunteering
+Taught weekly coding classes at a sample library

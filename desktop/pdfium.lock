@@ -1,0 +1,12 @@
+# The prebuilt PDFium library behind the portable PDF text backend (desktop-core-portable D6),
+# fetched and verified by scripts/fetch-pdfium.sh. Never committed: desktop/binaries/ is git-ignored.
+# One line per target: name version target url sha256.
+#
+# Source: bblanchon/pdfium-binaries (PDFium is BSD-3-Clause / Apache-2.0; the build scripts are
+# MIT). The SHA-256 values are the asset digests GitHub publishes for release chromium/8125,
+# re-checked on download. The version matches pdfium-render's `pdfium_8125` feature in Cargo.toml:
+# bump both together.
+libpdfium chromium/8125 aarch64-apple-darwin https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8125/pdfium-mac-arm64.tgz 4939bd935ac83ddc09a3a4f038bc43a19cea1660316a3667f26cb07a070e139d
+libpdfium chromium/8125 x86_64-apple-darwin https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8125/pdfium-mac-x64.tgz 8a5193535b80c7215d8932f6647ae5097465b6dba2811602c21e120c2af112b0
+libpdfium chromium/8125 x86_64-unknown-linux-gnu https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8125/pdfium-linux-x64.tgz e1c3ce6e270cb5e0c20816b379ad9f2c1309972697c505f508de92bf5e7d6659
+libpdfium chromium/8125 aarch64-unknown-linux-gnu https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8125/pdfium-linux-arm64.tgz 8b8818f2ec57d1b213d952ca6d7f0ffeca9d0110487d0e20ad83ba918bc92efa

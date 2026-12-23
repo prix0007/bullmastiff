@@ -1,0 +1,14 @@
+# A blank starting profile: copied to data/profile.toml on first run when none exists (the first-run wizard fills it in).
+headlines = ["Your headline"]
+experience = []
+skills = []
+
+[basics]
+name = "Your Name"
+first_name = "Your"
+phone = ""
+email = "you@example.com"
+links = []
+
+[[summaries]]
+text = "A short summary about you."

@@ -1,0 +1,8 @@
+{
+  "examples": [
+    { "request": "/api/library/cover_letter/doc-does-not-exist", "status": 404, "body": { "error": "document not found", "retryable": false } },
+    { "request": "/api/library/resume/doc-1796626000000-3", "status": 404, "body": { "error": "document not found", "retryable": false } },
+    { "request": "/api/library/answers/doc-1796626000000-3", "status": 404, "body": { "error": "document not found", "retryable": false }, "note": "the id exists but is a cover_letter: the kind must match" },
+    { "request": "/api/library/outreach_email/BAD_ID", "status": 404, "body": { "error": "document not found", "retryable": false } }
+  ]
+}

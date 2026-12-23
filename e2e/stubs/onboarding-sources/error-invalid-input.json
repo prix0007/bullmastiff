@@ -1,0 +1,21 @@
+{
+  "error": "Some details need attention.",
+  "code": "invalid_input",
+  "errors": [
+    {
+      "field": "links.linkedin",
+      "code": "wrong_path",
+      "message": "Use your LinkedIn profile link, like https://www.linkedin.com/in/your-name."
+    },
+    {
+      "field": "links.other.0.url",
+      "code": "not_https",
+      "message": "Use a secure link that starts with https://."
+    },
+    {
+      "field": "basics.phone",
+      "code": "bad_phone",
+      "message": "Enter a phone number with 7 to 15 digits, like +1 555 010 0199."
+    }
+  ]
+}

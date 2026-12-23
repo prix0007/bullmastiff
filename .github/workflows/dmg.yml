@@ -1,0 +1,143 @@
+# A DMG on demand (docs/desktop/BUILDING.md): Actions -> dmg -> Run workflow. The DMG is a workflow
+# artifact: no tag, no GitHub release and no auto-update files. Public releases stay in release.yml.
+#
+# With the six APPLE_* secrets in the `release` environment (the same ones release.yml uses), the DMG is signed and notarized and opens on any Mac.
+# With none it is ad-hoc signed: for testing, and macOS blocks it until it is allowed by hand.
+# With only some, the run fails, so a DMG is never unsigned by accident.
+#
+# Third-party code: only first-party GitHub actions, each pinned by commit SHA.
+name: dmg
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: Which Macs it runs on
+        type: choice
+        options: [universal, aarch64]
+        default: universal
+
+permissions: {}
+
+concurrency:
+  group: dmg-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RESUME_FAKE_MAIL: "1"
+  RESUME_FAKE_ASSISTANT: "1"
+  RESUME_FAKE_KEYCHAIN: "1"
+  RESUME_NO_APPLY_BROWSER: "1"
+  RESUME_SCHEDULER: "off"
+
+jobs:
+  dmg:
+    name: macOS DMG
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 120
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Signed or unsigned
+        id: signing
+        env:
+          S1: ${{ secrets.APPLE_CERTIFICATE != '' }}
+          S2: ${{ secrets.APPLE_CERTIFICATE_PASSWORD != '' }}
+          S3: ${{ secrets.APPLE_SIGNING_IDENTITY != '' }}
+          S4: ${{ secrets.APPLE_API_KEY != '' }}
+          S5: ${{ secrets.APPLE_API_ISSUER != '' }}
+          S6: ${{ secrets.APPLE_API_KEY_P8 != '' }}
+        run: |
+          case "$S1$S2$S3$S4$S5$S6" in
+            truetruetruetruetruetrue) echo "signed=true" >> "$GITHUB_OUTPUT" ;;
+            falsefalsefalsefalsefalsefalse)
+              echo "signed=false" >> "$GITHUB_OUTPUT"
+              echo "::warning::No APPLE_* secrets: this DMG is for testing only (ad-hoc signed, not notarized)." ;;
+            *) echo "::error::Only some of the six APPLE_* secrets are set (docs/desktop/BUILDING.md)."; exit 1 ;;
+          esac
+
+      - name: Rust toolchain (stable, both macOS targets)
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Tools the tests run (tectonic, pdftotext)
+        run: brew install tectonic poppler
+
+      - name: Sidecars (checksum-pinned tectonic, both architectures)
+        run: scripts/fetch-sidecars.sh
+
+      - name: Frontend (dist must equal the committed build)
+        run: scripts/check-frontend-dist.sh
+
+      - name: Tests
+        run: |
+          cargo test --locked --no-fail-fast
+          cargo test --locked -p bullmastiff-desktop
+
+      - name: tauri-cli (exact version; this job may hold the signing secrets)
+        run: cargo install tauri-cli --version "=2.13.0" --locked
+
+      - name: Temporary keychain with the certificate and the notary key
+        if: steps.signing.outputs.signed == 'true'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          set -eu
+          kc="$RUNNER_TEMP/release.keychain-db"
+          kc_pw=$(openssl rand -hex 24)
+          echo "::add-mask::$kc_pw"
+          security create-keychain -p "$kc_pw" "$kc"
+          security set-keychain-settings -lut 3600 "$kc"
+          security unlock-keychain -p "$kc_pw" "$kc"
+          printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          rm -f "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$kc_pw" "$kc" >/dev/null
+          # shellcheck disable=SC2046
+          security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
+          printf '%s' "$APPLE_API_KEY_P8" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          xcrun notarytool store-credentials release-notary --key "$RUNNER_TEMP/notary.p8" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" --keychain "$kc" >/dev/null
+          rm -f "$RUNNER_TEMP/notary.p8"
+          echo "RELEASE_KEYCHAIN=$kc" >> "$GITHUB_ENV"
+
+      - name: Build the DMG (signed, notarized and verified when the secrets are set)
+        env:
+          ARCH: ${{ inputs.arch }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_NOTARY_PROFILE: ${{ steps.signing.outputs.signed == 'true' && 'release-notary' || '' }}
+          APPLE_NOTARY_KEYCHAIN: ${{ env.RELEASE_KEYCHAIN }}
+        run: scripts/build-desktop.sh --arch "$ARCH" --skip-frontend
+
+      - name: Upload the DMG
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bullmastiff-dmg-${{ inputs.arch }}-${{ steps.signing.outputs.signed == 'true' && 'signed' || 'unsigned' }}
+          path: target/desktop-dist/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Remove the temporary keychain
+        if: always()
+        run: |
+          if [ -n "${RELEASE_KEYCHAIN:-}" ]; then security delete-keychain "$RELEASE_KEYCHAIN" || true; fi

@@ -1,0 +1,211 @@
+% Preamble derived from the original main.tex. Generated body is appended by the `resume` tool.
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{iftex}
+% ATS: make every glyph map to real Unicode text so parsers can extract it.
+\ifXeTeX
+  \usepackage{fontspec}          % Latin Modern OpenType: Unicode-native text layer
+\else\ifLuaTeX
+  \usepackage{fontspec}
+\else
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi\fi
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\hypersetup{pdftitle={Jordan Sample - Golden Co Frontend Resume}, pdfauthor={Jordan Sample}, pdfsubject={Resume}, pdfkeywords={TypeScript, JavaScript, HTML, CSS, Tailwind CSS, React, Next.js, Vue, Redux, React Query, GraphQL, Vite, Webpack, Storybook, server-side rendering, accessibility, WCAG, design system, web performance, Core Web Vitals, state management, Jest, React Testing Library, Playwright, end-to-end testing}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+% ATS: never hyphenate words across lines (a split keyword is a missed keyword).
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% Page-count probe read back by the tool to keep the resume within the page limit. \clearpage
+% first ships out what is still waiting (a last section that spills onto a new page), then the page
+% counter is one past the last page.
+\newcommand{\resumepages}[1]{}
+\makeatletter
+\AtEndDocument{\clearpage\immediate\write\@mainaux{\string\resumepages{\the\numexpr\value{page}-1\relax}}}
+\makeatother
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Jordan Sample} \\ \vspace{1pt}
+    \small Data Analyst (Dashboards: React, TypeScript, D3.js) \\ \vspace{1pt}
+    \small +1 555 0100 $|$
+    \href{mailto:jordan.sample@example.com}{\underline{jordan.sample@example.com}} $|$
+    \href{https://example.com/in/jordan-sample}{\underline{example.com/in/jordan-sample}} $|$
+    \href{https://example.org/jordan-sample}{\underline{example.org/jordan-sample}} $|$
+    \href{https://jordan-sample.example.org}{\underline{jordan-sample.example.org}}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{Data Analyst with 5 years of experience who also builds the dashboards people use: interactive data visualization in React, TypeScript and D3.js on top of SQL and dbt models. Leads Ledgerline dashboards, shipping user-facing reports end to end, and built Tidepool, a small open-data notebook, solo.}}
+\end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: JavaScript, TypeScript, HTML5, CSS3, SQL, Python} \\
+     \textbf{AI \& LLMs}{: Claude Code, GitHub Copilot, AI-assisted development (AI coding tools), Anthropic API, ChatGPT, prompt engineering} \\
+     \textbf{Dashboards \& Web}{: React, Vite, accessibility (a11y, WCAG), D3.js, Recharts, responsive design} \\
+     \textbf{DevOps \& Cloud}{: GitHub Actions (CI/CD), Docker, AWS (S3, Lambda), Git, Agile/Scrum} \\
+     \textbf{Data platforms \& APIs}{: REST APIs, Node.js, PostgreSQL, PostgreSQL 16, BigQuery, Airflow, Airflow 2} \\
+     \textbf{Testing}{: Playwright, pytest, dbt tests, unit testing, data validation} \\
+     \textbf{Analytics}{: dbt, Looker, statistics (regression, hypothesis testing, time series), A/B testing, forecasting, cohort analysis}
+    }}
+ \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Senior Data Analyst}{April 2024 -- Present}
+      {Northwind Analytics}{Springfield, USA}
+      \resumeItemListStart
+        \resumeItem{Lead analytics for \textbf{Ledgerline dashboards}, the reporting suite that finance and operations teams at Northwind Analytics open every morning; also delivered as a \textbf{white-label} report pack for partner clients}
+        \resumeItem{Built interactive \textbf{data visualization} pages for Ledgerline in \textbf{React}, \textbf{TypeScript} and \textbf{D3.js}: a cash-flow explorer, cohort charts and a drill-down table for operations leads}
+        \resumeItem{Use AI coding assistants (\textbf{Claude Code}) for SQL review and test scaffolding, with a checklist so every generated query is read and tested before it ships}
+        \resumeItem{Mentor two junior analysts through weekly SQL reviews and pairing; run the team's analytics office hours}
+        \resumeItem{Added \textbf{automated data quality tests} to every dbt model (240 checks for uniqueness, freshness and accepted values) and gated pull requests on them in CI with \textbf{GitHub Actions}, catching broken source data before it reached a dashboard}
+        \resumeItem{Cut report refresh time from \textbf{40 to 12 minutes} by tuning query performance: heavy joins moved into incremental dbt models and new indexes, so morning dashboards are ready before the first meeting}
+        \resumeItem{Rebuilt the Ledgerline reporting layer as \textbf{dbt} models on \textbf{PostgreSQL 16}: replaced 30 hand-run SQL scripts with tested, documented models and a shared metrics layer that every dashboard reads}
+        \resumeItem{Designed and ran \textbf{A/B tests} for the pricing page with product managers, wrote the analysis plans and read-outs, and set a shared rule for sample size and stopping}
+        \resumeItem{\textbf{Tech:} React, TypeScript, Docker, GitHub Actions, SQL, Python, dbt, Looker}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Data Analyst}{January 2023 -- March 2024}
+      {Northwind Analytics}{Springfield, USA}
+      \resumeItemListStart
+        \resumeItem{Delivered \textbf{120+ reporting requests} in 12 months for finance and operations, from one-off SQL pulls to recurring Looker dashboards}
+        \resumeItem{Built the first version of Ledgerline's revenue dashboard and its weekly email summary in Looker}
+        \resumeItem{Moved a set of spreadsheet reports into version-controlled SQL with Git, with a short guide for the next analyst}
+        \resumeItem{\textbf{Tech:} SQL, Python, Looker, Excel}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Junior Data Analyst}{July 2022 -- December 2022}
+      {Contoso Retail}{Springfield, USA}
+      \resumeItemListStart
+        \resumeItem{Built \textbf{Basketwise forecasting}, a weekly demand forecast per store and product group in Python, now used in the weekly planning meeting}
+        \resumeItem{Cleaned and joined point-of-sale and stock data for \textbf{18 stores} into one SQL table the buying team could query}
+        \resumeItem{\textbf{Tech:} SQL, Python, Excel, forecasting}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Analytics Intern}{August 2021 -- June 2022}
+      {Contoso Retail Ltd}{Springfield, USA}
+      \resumeItemListStart
+        \resumeItem{Built a store-level \textbf{Excel} model for staffing hours and presented it to regional managers}
+        \resumeItem{Analysed loyalty card data in R for the marketing team, delivering \textbf{6 campaign read-outs in 3 months}}
+        \resumeItem{\textbf{Tech:} Excel, SQL, R}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Tidepool} $|$ \emph{Python, Jupyter, DuckDB, D3.js}}{February 2026 -- Present}
+          \resumeItemListStart
+            \resumeItem{Creator of \href{https://tidepool.example.com}{\underline{tidepool.example.com}}: a small \textbf{open-data notebook} that turns public city datasets into readable charts, with an LLM helper that drafts chart captions from the data}
+            \resumeItem{Built it solo: Python and Jupyter for the analysis, DuckDB for storage, a JavaScript front end in HTML, CSS and D3.js built with Vite, and caption drafts through the \textbf{Anthropic API} with prompt caching}
+            \resumeItem{Privacy-first by design: only public datasets, no accounts and no tracking}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Sample Transit Board} $|$ \emph{SQL, PostgreSQL, Looker}}{February 2025 -- July 2025}
+          \resumeItemListStart
+            \resumeItem{Built a public dashboard (\href{https://example.org/jordan-sample/transit-sql}{\underline{queries}}, \href{https://example.org/jordan-sample/transit-notes}{\underline{notes}}) of sample bus on-time data with PostgreSQL and Looker}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Pantry Planner} $|$ \emph{Python, pandas, SQLite}}{May 2024 -- August 2024}
+          \resumeItemListStart
+            \resumeItem{Small weekly grocery forecast (\href{https://example.org/jordan-sample/pantry-planner}{\underline{source}}) that learns from past receipts stored in SQLite}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Example State University}{Springfield, USA}
+      {Bachelor of Science in Statistics, GPA: 3.6}{August 2018 -- May 2022}
+          \resumeItemListStart
+            \resumeItem{Served as treasurer of the student statistics club, 2020--21}
+          \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{\textbf{dbt Fundamentals}, Example Academy (Jan--Mar 2023) $|$ \textbf{Applied Statistics}, Example Academy (Sep--Dec 2022)}}
+\end{itemize}
+
+\end{document}

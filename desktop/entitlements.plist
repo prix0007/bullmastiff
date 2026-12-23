@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Bullmastiff's entitlements under the hardened runtime (desktop-shell-macos D8). Deliberately empty.
+
+  Why each usual entitlement is absent:
+  - App Sandbox: off. The app spawns the bundled tectonic, the user's Brave/Chrome (auto-apply,
+    over CDP) and the user's `claude` CLI, and reads folders the user picks. The sandbox forbids
+    these, and the Mac App Store is out of scope.
+  - com.apple.security.network.client / network.server: sandbox-only keys; without the sandbox the
+    app may already bind 127.0.0.1 and reach Gmail, job boards and the Anthropic API.
+  - cs.allow-jit / allow-unsigned-executable-memory: WKWebView runs JavaScript in WebKit's own
+    signed processes, and the Rust code needs no writable-executable memory.
+  - cs.disable-library-validation: every library the app loads is a system framework or is signed
+    with the app's own identity (nested binaries are signed by the bundler).
+  - cs.allow-dyld-environment-variables / get-task-allow: debugging aids only, never shipped.
+  - automation.apple-events: the app does not script other apps (browsers are driven over CDP).
+
+  Add a key only with a test in desktop/tests/shell.rs and a reason here.
+-->
+<plist version="1.0">
+<dict>
+</dict>
+</plist>

@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "applications": [
+    {
+      "id": "orbit-systems-platform-engineer",
+      "job": "Orbit Systems Platform Engineer",
+      "slug": "Orbit-Systems-Platform-Engineer",
+      "status": "interview",
+      "notes": "",
+      "created_ms": 1796438306242,
+      "updated_ms": 1796438306305,
+      "builds": 1,
+      "downloads": 0,
+      "last_download_ms": null,
+      "jd_file": "jobs/Orbit-Systems-Platform-Engineer.txt",
+      "pdf": "output/Jordan-Orbit-Systems-Platform-Engineer-Resume.pdf",
+      "tex": "output/Jordan-Orbit-Systems-Platform-Engineer-Resume.tex",
+      "report": {
+        "match_pct": 64.25,
+        "claim_pct": 90.0,
+        "verified_pct": 63.25,
+        "headline": "Frontend Engineer (React, TypeScript)",
+        "total_terms": 12,
+        "matched": [
+          {
+            "term": "React",
+            "surface": "React",
+            "count": 2,
+            "weight": 1.5
+          },
+          {
+            "term": "TypeScript",
+            "surface": "TypeScript",
+            "count": 2,
+            "weight": 1.5
+          }
+        ],
+        "cut": [],
+        "gaps": [
+          {
+            "term": "Kubernetes",
+            "surface": "Kubernetes",
+            "count": 2,
+            "weight": 1.5
+          }
+        ],
+        "unknown": [],
+        "trimmed": [],
+        "lost_in_pdf": [],
+        "pages": 1,
+        "confidence": [],
+        "confidence_score": 0.0,
+        "rounds": [],
+        "source": null,
+        "document": [],
+        "max_pages": 1,
+        "stale_overrides": [],
+        "from_brief": false
+      },
+      "events": [
+        {
+          "at_ms": 1796438306242,
+          "kind": "built",
+          "detail": "64.2% match"
+        },
+        {
+          "at_ms": 1796438306305,
+          "kind": "status",
+          "detail": "generated -> interview"
+        }
+      ]
+    },
+    {
+      "id": "nova-labs-frontend-engineer",
+      "job": "Nova Labs Frontend Engineer",
+      "slug": "Nova-Labs-Frontend-Engineer",
+      "status": "applied",
+      "notes": "Referred by a former colleague.",
+      "created_ms": 1796438306227,
+      "updated_ms": 1796438306281,
+      "builds": 1,
+      "downloads": 1,
+      "last_download_ms": 1796438306294,
+      "jd_file": "jobs/Nova-Labs-Frontend-Engineer.txt",
+      "pdf": "output/Jordan-Nova-Labs-Frontend-Engineer-Resume.pdf",
+      "tex": "output/Jordan-Nova-Labs-Frontend-Engineer-Resume.tex",
+      "report": {
+        "match_pct": 82.5,
+        "claim_pct": 90.0,
+        "verified_pct": 81.5,
+        "headline": "Frontend Engineer (React, TypeScript)",
+        "total_terms": 12,
+        "matched": [
+          {
+            "term": "React",
+            "surface": "React",
+            "count": 2,
+            "weight": 1.5
+          },
+          {
+            "term": "TypeScript",
+            "surface": "TypeScript",
+            "count": 2,
+            "weight": 1.5
+          }
+        ],
+        "cut": [],
+        "gaps": [
+          {
+            "term": "Kubernetes",
+            "surface": "Kubernetes",
+            "count": 2,
+            "weight": 1.5
+          }
+        ],
+        "unknown": [],
+        "trimmed": [],
+        "lost_in_pdf": [],
+        "pages": 1,
+        "confidence": [],
+        "confidence_score": 0.0,
+        "rounds": [],
+        "source": null,
+        "document": [],
+        "max_pages": 1,
+        "stale_overrides": [],
+        "from_brief": false
+      },
+      "events": [
+        {
+          "at_ms": 1796438306227,
+          "kind": "built",
+          "detail": "82.5% match"
+        },
+        {
+          "at_ms": 1796438306264,
+          "kind": "status",
+          "detail": "generated -> applied"
+        },
+        {
+          "at_ms": 1796438306294,
+          "kind": "download",
+          "detail": "#1"
+        }
+      ]
+    },
+    {
+      "id": "lumen-data-ui-developer",
+      "job": "Lumen Data UI Developer",
+      "slug": "Lumen-Data-UI-Developer",
+      "status": "generated",
+      "notes": "",
+      "created_ms": 1796438306252,
+      "updated_ms": 1796438306252,
+      "builds": 1,
+      "downloads": 0,
+      "last_download_ms": null,
+      "jd_file": "jobs/Lumen-Data-UI-Developer.txt",
+      "pdf": "output/Jordan-Lumen-Data-UI-Developer-Resume.pdf",
+      "tex": "output/Jordan-Lumen-Data-UI-Developer-Resume.tex",
+      "report": {
+        "match_pct": 71.0,
+        "claim_pct": 90.0,
+        "verified_pct": 70.0,
+        "headline": "Frontend Engineer (React, TypeScript)",
+        "total_terms": 12,
+        "matched": [
+          {
+            "term": "React",
+            "surface": "React",
+            "count": 2,
+            "weight": 1.5
+          },
+          {
+            "term": "TypeScript",
+            "surface": "TypeScript",
+            "count": 2,
+            "weight": 1.5
+          }
+        ],
+        "cut": [],
+        "gaps": [
+          {
+            "term": "Kubernetes",
+            "surface": "Kubernetes",
+            "count": 2,
+            "weight": 1.5
+          }
+        ],
+        "unknown": [],
+        "trimmed": [],
+        "lost_in_pdf": [],
+        "pages": 1,
+        "confidence": [],
+        "confidence_score": 0.0,
+        "rounds": [],
+        "source": null,
+        "document": [],
+        "max_pages": 1,
+        "stale_overrides": [],
+        "from_brief": false
+      },
+      "events": [
+        {
+          "at_ms": 1796438306252,
+          "kind": "built",
+          "detail": "71.0% match"
+        }
+      ]
+    }
+  ]
+}

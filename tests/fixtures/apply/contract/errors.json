@@ -1,0 +1,216 @@
+{
+  "bad_request": {
+    "status": 400,
+    "body": {
+      "error": "The request body isn't valid JSON for this route.",
+      "code": "bad_request"
+    }
+  },
+  "bad_id": {
+    "status": 400,
+    "body": {
+      "error": "That id isn't valid.",
+      "code": "bad_id"
+    }
+  },
+  "invalid_override": {
+    "status": 400,
+    "body": {
+      "error": "Some changes need attention.",
+      "code": "invalid_override",
+      "errors": [
+        {
+          "field": "f11",
+          "code": "not_an_option",
+          "message": "Choose one of the site's options."
+        }
+      ]
+    }
+  },
+  "required_field": {
+    "status": 400,
+    "body": {
+      "error": "This field is required on the form, so it can't be skipped.",
+      "code": "required_field",
+      "field_id": "f13"
+    }
+  },
+  "invalid_defaults": {
+    "status": 400,
+    "body": {
+      "error": "Some answers need attention.",
+      "code": "invalid_defaults",
+      "errors": [
+        {
+          "field": "salary_expectation",
+          "code": "too_long",
+          "message": "Keep it to 60 characters or fewer."
+        }
+      ]
+    }
+  },
+  "not_found": {
+    "status": 404,
+    "body": {
+      "error": "That mission doesn't exist any more.",
+      "code": "not_found"
+    }
+  },
+  "no_session": {
+    "status": 404,
+    "body": {
+      "error": "That auto-apply session has ended.",
+      "code": "no_session"
+    }
+  },
+  "apply_busy": {
+    "status": 409,
+    "body": {
+      "error": "Another application is in progress. Finish or cancel it first.",
+      "code": "apply_busy",
+      "session_id": "ap-1765100000000-3fa9c1"
+    }
+  },
+  "already_submitted": {
+    "status": 409,
+    "body": {
+      "error": "This application was already sent with auto-apply.",
+      "code": "already_submitted",
+      "attempt_id": "ap-1765000000000-0a1b2c"
+    }
+  },
+  "bad_state": {
+    "status": 409,
+    "body": {
+      "error": "That can't be done while auto-apply is filling the form.",
+      "code": "bad_state",
+      "state": "filling"
+    }
+  },
+  "rev_conflict": {
+    "status": 409,
+    "body": {
+      "error": "The form changed since you last looked. Check it again.",
+      "code": "rev_conflict",
+      "review_rev": 4
+    }
+  },
+  "form_changed": {
+    "status": 409,
+    "body": {
+      "error": "Some fields were changed in the browser. Check them, then press Submit again.",
+      "code": "form_changed",
+      "session": {
+        "$ref": "session-review.json",
+        "note": "the full new snapshot"
+      }
+    }
+  },
+  "blocked_fields": {
+    "status": 409,
+    "body": {
+      "error": "2 fields need you before you can submit.",
+      "code": "blocked_fields",
+      "blocking": [
+        {
+          "field_id": "f10",
+          "reason": "needs_review"
+        },
+        {
+          "field_id": "f13",
+          "reason": "needs_input"
+        }
+      ]
+    }
+  },
+  "too_late": {
+    "status": 409,
+    "body": {
+      "error": "The application is being sent: it can't be cancelled now.",
+      "code": "too_late"
+    }
+  },
+  "tutorial_sandbox": {
+    "status": 409,
+    "body": {
+      "error": "Not available in a tutorial.",
+      "code": "tutorial_sandbox"
+    }
+  },
+  "no_listing_url": {
+    "status": 422,
+    "body": {
+      "error": "This mission has no job link, so it can't be auto-applied.",
+      "code": "no_listing_url"
+    }
+  },
+  "unsupported_site": {
+    "status": 422,
+    "body": {
+      "error": "Auto-apply needs a secure (https) job link it can open. Use Copy application details for this one.",
+      "code": "unsupported_site"
+    }
+  },
+  "portal_forbids_automation": {
+    "status": 422,
+    "body": {
+      "error": "This site's terms don't allow automated forms. Use Copy details instead.",
+      "code": "portal_forbids_automation"
+    }
+  },
+  "resume_missing": {
+    "status": 422,
+    "body": {
+      "error": "The tailored resume PDF for this mission is missing. Rebuild it first.",
+      "code": "resume_missing"
+    }
+  },
+  "fact_guard": {
+    "status": 422,
+    "body": {
+      "error": "The answer says something your profile doesn't support.",
+      "code": "fact_guard",
+      "field_id": "f10",
+      "problem": "mentions \"40\", which is not in your profile"
+    }
+  },
+  "cooldown": {
+    "status": 429,
+    "body": {
+      "error": "Wait a few seconds before trying again.",
+      "code": "cooldown",
+      "retry_after_ms": 6000
+    }
+  },
+  "audit_failed": {
+    "status": 500,
+    "body": {
+      "error": "Couldn't write the audit log entry, so nothing was sent.",
+      "code": "audit_failed"
+    }
+  },
+  "browser_unavailable": {
+    "status": 503,
+    "body": {
+      "error": "No supported browser found. Install Brave, Chrome or Edge, then Check again.",
+      "code": "browser_unavailable"
+    }
+  },
+  "runner_timeout": {
+    "status": 504,
+    "body": {
+      "error": "The browser didn't respond in time. Try again.",
+      "code": "runner_timeout"
+    }
+  },
+  "maybe_applied": {
+    "status": 409,
+    "body": {
+      "error": "You may have already applied to Demo Robotics on 2025-12-06. Start again only if you want to send a second application.",
+      "code": "maybe_applied",
+      "at_ms": 1765000360000,
+      "by": "app",
+      "company": "Demo Robotics"
+    }
+  }
+}

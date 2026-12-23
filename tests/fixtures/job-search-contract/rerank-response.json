@@ -1,0 +1,17 @@
+{
+  "status": "applied",
+  "message": "Reranked the top 2 by Claude.",
+  "retry": false,
+  "top_n": 20,
+  "order": ["4f1c2b9a7d3e5a10", "0b1c2d3e4f5a6b7c"],
+  "reranked": [
+    { "id": "4f1c2b9a7d3e5a10", "reason": "Design-system React and TypeScript work matches the profile.", "from": 2, "to": 1, "fit": "strong" },
+    { "id": "0b1c2d3e4f5a6b7c", "reason": "React and TypeScript interfaces; Needs eligibility check.", "from": 1, "to": 2, "fit": "good" }
+  ],
+  "usage": { "used": 4, "cap": 20 },
+  "fallback": false,
+  "notice": null,
+  "elapsed_ms": 6120,
+  "sent": 2,
+  "cached": 0
+}

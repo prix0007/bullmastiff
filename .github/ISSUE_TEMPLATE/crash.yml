@@ -1,0 +1,50 @@
+name: Crash report
+description: The app quit or froze. Used by the app's Review & report.
+labels: ["crash"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste emails, resumes, API keys or app passwords.** Issues are public. The app's crash report holds no personal data by design, but read it before you paste it, and remove anything that looks personal.
+  - type: textarea
+    id: doing
+    attributes:
+      label: What were you doing?
+      description: The last few things you did before the crash.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Crash report
+      description: From the app's Review & report, after you read it.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: "macOS 15.2, Apple silicon"
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options:
+        - "Every time"
+        - "Sometimes"
+        - "Only once"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: This issue holds no real emails, resumes, keys or passwords.
+          required: true

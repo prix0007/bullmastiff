@@ -1,0 +1,9 @@
+{
+  "email": "jordan@example.com",
+  "from_name": "Jordan Example",
+  "daily_cap": 15,
+  "follow_up_days": 4,
+  "has_secret": true,
+  "last_check_ms": 1764100500000,
+  "last_error": null
+}

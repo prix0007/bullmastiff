@@ -1,0 +1,17 @@
+Senior Frontend Engineer - Example Corp (Remote)
+
+We're looking for a Senior Frontend Engineer to own our customer-facing web app built with React, TypeScript and Next.js.
+
+Responsibilities
+- Lead architecture of a large React and TypeScript codebase; drive server-side rendering (SSR) and performance improvements (Core Web Vitals, Lighthouse).
+- Build and maintain our design system and component library in Storybook with a strong focus on accessibility (WCAG).
+- Write unit and end-to-end tests with Jest, React Testing Library and Playwright; own CI/CD with GitHub Actions.
+- Collaborate with product, design and backend engineers (Node.js, GraphQL, REST APIs) in a cross-functional team.
+- Mentor engineers and lead code reviews.
+
+Requirements
+- 5+ years of experience with React, TypeScript, JavaScript, HTML and CSS.
+- Experience with state management (React Query, Redux or similar) and Vite or Webpack.
+- Familiarity with Docker, AWS and observability tools like Sentry or Datadog.
+- Experience using AI coding tools (Claude Code, Copilot) is a plus.
+- Nice to have: Tailwind CSS, Vue, GraphQL.

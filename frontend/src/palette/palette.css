@@ -1,0 +1,165 @@
+/* The command palette (p4 T4b). Light DOM inside the shell, so its controls use shell.css (.btn, focus outline). */
+@layer shell {
+  hud-palette {
+    display: contents;
+  }
+  /* The shared kbd (base.css, polish D12); only the button's caps and tracking are undone. */
+  hud-palette kbd {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  hud-palette .trigger {
+    color: var(--muted);
+  }
+  hud-palette .trigger .label {
+    color: var(--text);
+  }
+  /* Narrow topbar (the shell hides its minor stats here too): icon and shortcut only. */
+  @media (max-width: 1279px) {
+    hud-palette .trigger .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  hud-palette dialog {
+    width: min(640px, calc(100vw - var(--sp-8)));
+    max-height: min(560px, calc(100vh - var(--sp-12) * 2));
+    margin: var(--sp-12) auto auto;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: var(--elev-3);
+    overflow: hidden;
+  }
+  hud-palette dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  hud-palette dialog::backdrop {
+    background: var(--scrim);
+  }
+  hud-palette .head {
+    display: grid;
+    gap: var(--sp-1);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: var(--border);
+  }
+  hud-palette label {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+  hud-palette input {
+    width: 100%;
+    min-height: var(--ctl-lg);
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--panel-2);
+    color: var(--text);
+    font: var(--fs-lg) var(--font);
+  }
+  hud-palette input:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-outline-offset);
+  }
+  hud-palette .list {
+    flex: 1;
+    min-height: 0;
+    padding: var(--sp-2);
+    overflow-y: auto;
+  }
+  hud-palette .group + .group {
+    margin-top: var(--sp-2);
+  }
+  hud-palette .gh {
+    padding: var(--sp-1) var(--sp-2);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+  hud-palette [role='option'] {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: var(--ctl-lg);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  hud-palette [role='option'][aria-selected='true'] {
+    background: rgb(var(--accent-rgb) / 0.16);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  /* The result's kind (polish p0-11): a 16px leading icon. */
+  hud-palette .kind {
+    flex: none;
+    font-size: var(--icon-md);
+    color: var(--muted);
+  }
+  hud-palette [role='option'][aria-selected='true'] .kind {
+    color: var(--accent);
+  }
+  /* no-hidden-text (D2): the hint (status, ATS score, what a stage holds) takes its own line under
+     the title and wraps, at every width, so arrow keys show it as well as the mouse's title=. */
+  hud-palette .text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  hud-palette .title {
+    min-width: 0;
+    font-size: var(--fs-md);
+    overflow-wrap: anywhere;
+  }
+  hud-palette .hint {
+    min-width: 0;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    overflow-wrap: anywhere;
+  }
+  hud-palette .tag {
+    flex: none;
+  }
+  hud-palette .tag::part(base) {
+    height: auto;
+    padding: 0 var(--sp-1);
+    border-color: var(--line-2);
+    border-radius: var(--radius-sm);
+    background: var(--panel-3);
+    color: var(--muted);
+    font: var(--fs-xs) / var(--lh) var(--font);
+  }
+  hud-palette .foot,
+  hud-palette .status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-2) var(--sp-4);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+  hud-palette .foot {
+    border-top: var(--border);
+  }
+  hud-palette .status.err {
+    color: var(--bad);
+  }
+  hud-palette .none {
+    padding: var(--sp-2);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+}

@@ -1,0 +1,29 @@
+{
+  "totalCount": 2,
+  "jobs": [
+    {
+      "id": -7312458890123456789,
+      "title": "Frontend Developer - <b>React</b>",
+      "location": "Bengaluru, Karnataka",
+      "snippet": "&nbsp;...build responsive UIs with <b>React</b> and TypeScript for Initech Demo...&nbsp;",
+      "salary": "₹15,00,000 - ₹25,00,000 INR",
+      "source": "examplejobs.test",
+      "type": "Full-time",
+      "link": "https://in.jooble.org/desc/-7312458890123456789?ckey=react&rgn=-1",
+      "company": "Initech Demo",
+      "updated": "2026-12-07T10:22:41.5730000"
+    },
+    {
+      "id": 5512345678901234567,
+      "title": "UI Engineer",
+      "location": "Remote",
+      "snippet": "Design systems in React for Umbrella Demo.",
+      "salary": "",
+      "source": "examplejobs.test",
+      "type": "Full-time",
+      "link": "https://in.jooble.org/desc/5512345678901234567?ckey=react&rgn=-1",
+      "company": "Umbrella Demo",
+      "updated": "2026-12-08T09:00:00.0000000"
+    }
+  ]
+}

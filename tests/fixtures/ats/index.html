@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fake ATS fixtures (auto-apply)</title>
+<!-- FICTIONAL fixture page for the auto-apply tests (openspec add-auto-apply D29). No external resources. -->
+<style>
+:root{color-scheme:light;--ink:#1f2328;--muted:#57606a;--line:#d0d7de;--accent:#24805d;--err:#b42318}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+#app_body{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+#header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.logo{display:inline-block;font-weight:700;letter-spacing:.02em;color:var(--accent)}
+.app-title{font-size:28px;margin:8px 0 0}.company-name{color:var(--muted)}.location{color:var(--muted)}
+#content p{margin:0 0 12px}
+#application{margin-top:32px;border-top:1px solid var(--line);padding-top:16px}
+.required-legend{color:var(--muted);font-size:13px}
+.field{margin:16px 0}.field label{display:block;font-weight:600;margin-bottom:4px}
+.asterisk{color:var(--err)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:4px;font:inherit}
+textarea{min-height:110px}
+fieldset{border:0;padding:0;margin:0}
+#eeoc_fields{margin-top:32px;padding:16px;background:#f6f8fa;border-radius:6px}
+#eeoc_fields p{font-size:13px;color:var(--muted)}
+#submit_app{margin-top:24px;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer}
+#error_explanation{border:1px solid var(--err);background:#fef3f2;color:var(--err);padding:12px 16px;border-radius:4px}
+#error_explanation h2{font-size:15px;margin:0 0 4px}
+.field-error-msg{color:var(--err);font-size:13px;margin:4px 0 0}
+.g-recaptcha{width:304px;height:78px;border:1px solid #d3d3d3;border-radius:3px;background:#f9f9f9;display:flex;align-items:center;gap:12px;padding:0 12px;margin-top:16px;box-shadow:0 0 4px rgba(0,0,0,.08)}
+.g-recaptcha .box{width:24px;height:24px;border:2px solid #c1c1c1;border-radius:2px;background:#fff}
+#application_confirmation{max-width:640px;margin:48px auto;padding:24px;border:1px solid var(--line);border-radius:6px}
+#login_form{max-width:360px}
+</style>
+</head>
+<body>
+<div id="app_body">
+<h1>Fake ATS fixtures</h1>
+<p>Fictional Greenhouse, Lever, Ashby and Workable pages for the auto-apply tests (openspec add-auto-apply D29).
+Every page opens from disk with no network. Served by <code>e2e/fixture-server.py</code> under <code>/ats/</code>,
+the extensionless paths and the POST, redirect and error behaviours work too.</p>
+<ul>
+<li><a href="greenhouse/demo-robotics/jobs/4001.html">Greenhouse 4001: the full form</a></li>
+<li><a href="greenhouse/demo-robotics/jobs/4002.html">Greenhouse 4002: CAPTCHA</a></li>
+<li><a href="greenhouse/demo-robotics/jobs/4003.html">Greenhouse 4003: the form behind the sign-in (the server redirects to the login page)</a></li>
+<li><a href="greenhouse/demo-robotics/login.html">Greenhouse login page</a></li>
+<li><a href="greenhouse/demo-robotics/jobs/4005.html">Greenhouse 4005: the site rejects the first submit (the phone)</a></li>
+<li><a href="greenhouse/demo-robotics/jobs/4006.html">Greenhouse 4006: moves to another host (the domain guard)</a></li>
+<li><a href="greenhouse/demo-robotics/confirmation.html">Greenhouse confirmation</a></li>
+<li><a href="offsite/careers.html">Off-site careers page (another host)</a></li>
+<li><a href="lever/demo-robotics/0001.html">Lever 0001: posting</a></li>
+<li><a href="lever/demo-robotics/0001/apply.html">Lever 0001: application</a></li>
+<li><a href="lever/demo-robotics/0002/apply.html">Lever 0002: application with an unknown rich-text box</a></li>
+<li><a href="lever/demo-robotics/thanks.html">Lever thanks</a></li>
+<li><a href="ashby/demo-robotics/7d1e-0001.html">Ashby 7d1e-0001: posting</a></li>
+<li><a href="ashby/demo-robotics/7d1e-0001/application.html">Ashby 7d1e-0001: application</a></li>
+<li><a href="ashby/demo-robotics/7d1e-0001/application-success.html">Ashby success</a></li>
+<li><a href="workable/demo-robotics/j/ABC123/index.html">Workable ABC123: listing</a></li>
+<li><a href="workable/demo-robotics/j/ABC123/apply/index.html">Workable ABC123: application</a></li>
+<li><a href="workable/demo-robotics/j/ABC123/apply/success/index.html">Workable success</a></li>
+<li><a href="generic/demo-robotics/apply.html">Generic careers page: a two-step form (apply-agent)</a></li>
+<li><a href="generic/demo-robotics/apply/thanks.html">Generic thanks</a></li>
+<li><a href="generic/demo-robotics/login-wall.html">Generic login wall</a></li>
+<li><a href="generic/demo-robotics/apply-steps.html">Generic careers page: a three-step form (apply-agent-context)</a></li>
+<li><a href="generic/demo-robotics/job-workday.html">Generic Workday-shaped job page, no form yet (apply-agent-context)</a></li>
+<li><a href="generic/demo-robotics/job-workday-boot.html">Generic heavy app boot before the form (apply-agent-context)</a></li>
+</ul>
+</div>
+</body>
+</html>

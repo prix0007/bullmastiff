@@ -1,0 +1,41 @@
+{
+ "offset": 2,
+ "limit": 2,
+ "totalCount": 5,
+ "jobs": [
+  {
+   "title": "Frontend Engineer",
+   "companyName": "Paged Alpha Demo GmbH",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": null,
+   "currency": "USD",
+   "locationRestrictions": [],
+   "categories": [
+    "React"
+   ],
+   "description": "<p>Paged Alpha Demo GmbH builds React and TypeScript interfaces. Fictional listing for the paging tests.</p>",
+   "pubDate": 1796200000,
+   "applicationLink": "https://himalayas.app/companies/demo/jobs/h3",
+   "guid": "https://himalayas.app/companies/demo/jobs/h3"
+  },
+  {
+   "title": "React Engineer",
+   "companyName": "Paged Eta Demo",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": null,
+   "currency": "USD",
+   "locationRestrictions": [],
+   "categories": [
+    "React"
+   ],
+   "description": "<p>Paged Eta Demo builds React and TypeScript interfaces. Fictional listing for the paging tests.</p>",
+   "pubDate": 1796200000,
+   "applicationLink": "https://himalayas.app/companies/demo/jobs/h4",
+   "guid": "https://himalayas.app/companies/demo/jobs/h4"
+  }
+ ]
+}

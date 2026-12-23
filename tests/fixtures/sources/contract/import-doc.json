@@ -1,0 +1,345 @@
+{
+  "import": {
+    "id": "imp-1765065600000-a1b2c3",
+    "file_name": "demo-resume.pdf",
+    "kind": "pdf",
+    "size": 24816,
+    "uploaded_ms": 1765065600000,
+    "chars": 905,
+    "pages": 1
+  },
+  "proposals": [
+    {
+      "id": "p1",
+      "section": "basics",
+      "field": "name",
+      "value": "Jordan Sample",
+      "fields": null,
+      "excerpt": "Jordan Sample",
+      "match": [
+        0,
+        13
+      ],
+      "parent": null,
+      "status": "replaces",
+      "current": "Your Name",
+      "default_checked": false
+    },
+    {
+      "id": "p2",
+      "section": "basics",
+      "field": "email",
+      "value": "jordan.sample@example.com",
+      "fields": null,
+      "excerpt": "Springfield, Illinois | jordan.sample@example.com | +1 555 010 0199",
+      "match": [
+        24,
+        49
+      ],
+      "parent": null,
+      "status": "replaces",
+      "current": "you@example.com",
+      "default_checked": false
+    },
+    {
+      "id": "p3",
+      "section": "basics",
+      "field": "phone",
+      "value": "+1 555 010 0199",
+      "fields": null,
+      "excerpt": "Springfield, Illinois | jordan.sample@example.com | +1 555 010 0199",
+      "match": [
+        52,
+        67
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p4",
+      "section": "basics",
+      "field": "location",
+      "value": "Springfield, Illinois",
+      "fields": null,
+      "excerpt": "Springfield, Illinois | jordan.sample@example.com | +1 555 010 0199",
+      "match": [
+        0,
+        21
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p5",
+      "section": "links",
+      "field": "linkedin",
+      "value": "linkedin.com/in/demo-jordan-sample",
+      "fields": {
+        "url": "https://linkedin.com/in/demo-jordan-sample",
+        "label": "linkedin.com/in/demo-jordan-sample"
+      },
+      "excerpt": "linkedin.com/in/demo-jordan-sample | github.com/demo-jordan-sample | https://jordan.example.com | x.com/demo_jsample",
+      "match": [
+        0,
+        34
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p6",
+      "section": "links",
+      "field": "github",
+      "value": "github.com/demo-jordan-sample",
+      "fields": {
+        "url": "https://github.com/demo-jordan-sample",
+        "label": "github.com/demo-jordan-sample"
+      },
+      "excerpt": "linkedin.com/in/demo-jordan-sample | github.com/demo-jordan-sample | https://jordan.example.com | x.com/demo_jsample",
+      "match": [
+        37,
+        66
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p7",
+      "section": "links",
+      "field": "portfolio",
+      "value": "https://jordan.example.com",
+      "fields": {
+        "url": "https://jordan.example.com",
+        "label": "jordan.example.com"
+      },
+      "excerpt": "linkedin.com/in/demo-jordan-sample | github.com/demo-jordan-sample | https://jordan.example.com | x.com/demo_jsample",
+      "match": [
+        69,
+        95
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p8",
+      "section": "links",
+      "field": "x",
+      "value": "x.com/demo_jsample",
+      "fields": {
+        "url": "https://x.com/demo_jsample",
+        "label": "x.com/demo_jsample"
+      },
+      "excerpt": "linkedin.com/in/demo-jordan-sample | github.com/demo-jordan-sample | https://jordan.example.com | x.com/demo_jsample",
+      "match": [
+        98,
+        116
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p9",
+      "section": "roles",
+      "field": "role",
+      "value": "Data Analyst, Example Analytics | Jan 2021 – Present",
+      "fields": {
+        "title": "Data Analyst",
+        "company": "Example Analytics",
+        "dates": "Jan 2021 – Present",
+        "location": ""
+      },
+      "excerpt": "Data Analyst, Example Analytics | Jan 2021 – Present",
+      "match": [
+        0,
+        52
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p10",
+      "section": "roles",
+      "field": "bullet",
+      "value": "Built a weekly sales dashboard in SQL and Python used by 4 regional teams",
+      "fields": null,
+      "excerpt": "• Built a weekly sales dashboard in SQL and Python used by 4 regional teams",
+      "match": [
+        2,
+        75
+      ],
+      "parent": "p9",
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p11",
+      "section": "roles",
+      "field": "bullet",
+      "value": "Cleaned and merged 3 legacy customer lists into one reviewed table",
+      "fields": null,
+      "excerpt": "• Cleaned and merged 3 legacy customer lists into one reviewed table",
+      "match": [
+        2,
+        68
+      ],
+      "parent": "p9",
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p12",
+      "section": "roles",
+      "field": "role",
+      "value": "Junior Analyst, Sample Retail Co | Jun 2018 – Dec 2020",
+      "fields": {
+        "title": "Junior Analyst",
+        "company": "Sample Retail Co",
+        "dates": "Jun 2018 – Dec 2020",
+        "location": ""
+      },
+      "excerpt": "Junior Analyst, Sample Retail Co | Jun 2018 – Dec 2020",
+      "match": [
+        0,
+        54
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p13",
+      "section": "roles",
+      "field": "bullet",
+      "value": "Prepared monthly inventory reports in Excel",
+      "fields": null,
+      "excerpt": "• Prepared monthly inventory reports in Excel",
+      "match": [
+        2,
+        45
+      ],
+      "parent": "p12",
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p14",
+      "section": "roles",
+      "field": "bullet",
+      "value": "Answered ad-hoc data questions from store managers",
+      "fields": null,
+      "excerpt": "• Answered ad-hoc data questions from store managers",
+      "match": [
+        2,
+        52
+      ],
+      "parent": "p12",
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p15",
+      "section": "education",
+      "field": "entry",
+      "value": "Sample State University | B.S. in Statistics | 2014 – 2018",
+      "fields": {
+        "school": "Sample State University",
+        "degree": "B.S. in Statistics",
+        "dates": "2014 – 2018",
+        "location": ""
+      },
+      "excerpt": "Sample State University | B.S. in Statistics | 2014 – 2018",
+      "match": [
+        0,
+        58
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p16",
+      "section": "skills",
+      "field": "group",
+      "value": "Languages: Python, SQL, R",
+      "fields": {
+        "category": "Languages",
+        "items": [
+          "Python",
+          "SQL",
+          "R"
+        ]
+      },
+      "excerpt": "Languages: Python, SQL, R",
+      "match": [
+        0,
+        25
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p17",
+      "section": "skills",
+      "field": "group",
+      "value": "Tools: Excel, Tableau, Git",
+      "fields": {
+        "category": "Tools",
+        "items": [
+          "Excel",
+          "Tableau",
+          "Git"
+        ]
+      },
+      "excerpt": "Tools: Excel, Tableau, Git",
+      "match": [
+        0,
+        26
+      ],
+      "parent": null,
+      "status": "new",
+      "current": null,
+      "default_checked": true
+    },
+    {
+      "id": "p18",
+      "section": "summary",
+      "field": "summary",
+      "value": "Data analyst who turns messy spreadsheets into clear weekly reports.",
+      "fields": null,
+      "excerpt": "Data analyst who turns messy spreadsheets into clear weekly reports.",
+      "match": [
+        0,
+        68
+      ],
+      "parent": null,
+      "status": "replaces",
+      "current": "A short summary about you.",
+      "default_checked": true
+    }
+  ],
+  "dropped": 0,
+  "notes": [],
+  "profile_rev": "3f9a1c0d5e7b2a64"
+}

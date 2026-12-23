@@ -1,0 +1,80 @@
+{
+  "note": "Shared by src/core/sources.rs unit tests and frontend/test/sources-models.test.ts (design D6, D27). The exact code and message for every link rule, the other-row cases, and the 10-row cap. The server's codes are the codes; the client mirrors them from this file.",
+  "messages": {
+    "url_required": "Add the link, or remove this row.",
+    "label_required": "Give this link a label, like Blog.",
+    "label_too_long": "Keep the label under 40 characters.",
+    "bad_label": "Use a label without brackets, like Blog.",
+    "not_https": "Use a secure link that starts with https://.",
+    "bad_url": "This doesn't look like a web address.",
+    "too_long": "This link is too long (2,048 characters at most).",
+    "duplicate": "You already added this link.",
+    "too_many_links": "Add up to 10 other links."
+  },
+  "kind_messages": {
+    "linkedin": "Use your LinkedIn profile link, like https://www.linkedin.com/in/your-name.",
+    "github": "Use a GitHub link, like https://github.com/your-name.",
+    "x": "Use an X or Twitter link, like https://x.com/your_handle."
+  },
+  "other_cases": [
+    {
+      "label": "Blog",
+      "url": "https://blog.example.com",
+      "label_code": null,
+      "url_code": null
+    },
+    {
+      "label": "Blog",
+      "url": "",
+      "label_code": null,
+      "url_code": "url_required"
+    },
+    {
+      "label": "",
+      "url": "https://blog.example.com",
+      "label_code": "label_required",
+      "url_code": null
+    },
+    {
+      "label": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+      "url": "https://blog.example.com",
+      "label_code": "label_too_long",
+      "url_code": null
+    },
+    {
+      "label": "My [blog]",
+      "url": "https://blog.example.com",
+      "label_code": "bad_label",
+      "url_code": null
+    },
+    {
+      "label": "Blog (old)",
+      "url": "https://blog.example.com",
+      "label_code": "bad_label",
+      "url_code": null
+    },
+    {
+      "label": "Blog\u0007",
+      "url": "https://blog.example.com",
+      "label_code": "bad_label",
+      "url_code": null
+    },
+    {
+      "label": "Blog",
+      "url": "http://blog.example.com",
+      "label_code": null,
+      "url_code": "not_https"
+    },
+    {
+      "label": "Blog",
+      "url": "https://localhost/blog",
+      "label_code": null,
+      "url_code": "bad_url"
+    }
+  ],
+  "too_many": {
+    "rows": 11,
+    "field": "links.other",
+    "code": "too_many_links"
+  }
+}

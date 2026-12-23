@@ -1,0 +1,7 @@
+{
+  "available": true,
+  "provider": "claude-code",
+  "plan": "max",
+  "can_connect": true,
+  "usage": { "used": 12, "cap": 60, "day": "2026-12-07" }
+}

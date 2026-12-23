@@ -1,0 +1,36 @@
+{
+  "session": "imp_9f2c4e1a0b7d6c35",
+  "target": "lor",
+  "base": { "letter_id": "lor-3", "version": 1765100000000 },
+  "proposals": [
+    {
+      "id": "p1",
+      "item_ref": "para:1",
+      "label": "Paragraph 2",
+      "range": { "start": 32, "end": 112 },
+      "before": "I am writing to recommend Jordan Sample for the Frontend role at Demo Robotics.",
+      "after": "I recommend Jordan Sample for the Frontend role at Demo Robotics without reservation.",
+      "rationale": "A direct opening that leads with the recommendation.",
+      "borrowed": [],
+      "guard": { "status": "ok" },
+      "status": "open"
+    },
+    {
+      "id": "p2",
+      "item_ref": "para:2",
+      "label": "Paragraph 3",
+      "range": { "start": 180, "end": 241 },
+      "before": "Jordan rebuilt the checkout flow.",
+      "after": "Jordan rebuilt the checkout flow and cut load time by 47%.",
+      "rationale": "Adds the impact.",
+      "borrowed": [],
+      "guard": { "status": "blocked", "reason": "adds numbers not in the recommender's evidence (47%)" },
+      "status": "open"
+    }
+  ],
+  "suggestions": [],
+  "dropped": 0,
+  "note": null,
+  "usage": { "used": 13, "cap": 60, "day": "2026-12-07" },
+  "provider": "claude-code"
+}

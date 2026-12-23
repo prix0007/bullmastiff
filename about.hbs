@@ -1,0 +1,19 @@
+{{!-- Rendered by `cargo about generate` (scripts/notices.sh) into the Rust part of
+THIRD_PARTY_NOTICES.md: one section per distinct license text, with the crates that use it. --}}
+## Rust crates
+
+The Rust crates compiled into the app, by license ({{#each overview}}{{#unless @first}}, {{/unless}}{{{name}}}: {{count}}{{/each}}). Each license text below lists the crates it covers.
+
+{{#each licenses}}
+### {{{name}}} ({{id}})
+
+Used by:
+{{#each used_by}}
+- {{crate.name}} {{crate.version}}
+{{/each}}
+
+```
+{{{text}}}
+```
+
+{{/each}}

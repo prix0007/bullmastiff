@@ -1,0 +1,15 @@
+{
+  "cases": [
+    { "name": "crlf", "in": "Dear team,\r\n\r\nThanks\r\n", "out": "Dear team,\n\nThanks" },
+    { "name": "lone cr", "in": "a\rb", "out": "a\nb" },
+    { "name": "trailing spaces", "in": "line one   \nline two\t\n", "out": "line one\nline two" },
+    { "name": "many blank lines", "in": "a\n\n\n\n\nb", "out": "a\n\nb" },
+    { "name": "zero width and nul", "in": "Re\u200bact\u0000 and\ufeff Rust", "out": "React and Rust" },
+    { "name": "other control chars", "in": "a\u0007b\u001bc", "out": "abc" },
+    { "name": "tabs kept inside", "in": "Q:\tWhy?\n", "out": "Q:\tWhy?" },
+    { "name": "bullets kept", "in": "I saw:\n\n- one\n- two\n", "out": "I saw:\n\n- one\n- two" },
+    { "name": "leading and trailing blank", "in": "\n\n  Hello  \n\n", "out": "Hello" },
+    { "name": "empty", "in": "   \n\n", "out": "" },
+    { "name": "unicode kept", "in": "Café — naïve “quotes”", "out": "Café — naïve “quotes”" }
+  ]
+}

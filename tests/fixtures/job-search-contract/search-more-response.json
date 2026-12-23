@@ -1,0 +1,79 @@
+{
+  "search_id": "s3-18d2f0a1b2c",
+  "results": [
+    {
+      "id": "7c6d5e4f3a2b1c0d",
+      "title": "React Engineer",
+      "company": "Eta Demo",
+      "location": "Worldwide",
+      "remote": true,
+      "url": "https://example.test/jobs/eta-react",
+      "source": "himalayas",
+      "posted": "2026-12-03",
+      "tags": [
+        "react"
+      ],
+      "description": "React and TypeScript dashboards.",
+      "fit": 79.5,
+      "matched": [
+        "React",
+        "TypeScript"
+      ],
+      "signals": 6,
+      "facets": {
+        "work_mode": "remote",
+        "employment_type": "full_time",
+        "visa": null,
+        "posted_days": 4
+      }
+    }
+  ],
+  "filtered": [],
+  "filtered_counts": {
+    "eligibility": 1,
+    "posted": 1
+  },
+  "active_filters": [
+    {
+      "kind": "eligibility",
+      "origin": "preferences",
+      "hidden": 1
+    },
+    {
+      "kind": "posted",
+      "origin": "quick",
+      "hidden": 1
+    }
+  ],
+  "grouped": 1,
+  "has_more": false,
+  "exhausted": {
+    "himalayas": true,
+    "remoteok": true,
+    "remotive": true
+  },
+  "totals": {
+    "shown": 3,
+    "hidden": 2
+  },
+  "errors": [],
+  "waiting": [],
+  "searched": [
+    "himalayas"
+  ],
+  "rank_step": {
+    "will_run": true,
+    "skipped": null,
+    "top_n": 20,
+    "cached": 0,
+    "to_send": 1,
+    "timeout_ms": 20000,
+    "usage": {
+      "used": 4,
+      "cap": 20
+    },
+    "applied": null
+  },
+  "dismissed": [],
+  "feedback": {}
+}

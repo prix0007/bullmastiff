@@ -1,0 +1,804 @@
+/*
+ * Your links and resume (add-onboarding-sources, D22): the wizard, the link fields, the drop zone,
+ * the import review and the Settings section. Tokens only (the token lint runs over this file).
+ * Adopted as a constructed sheet by each root that shows one of them (sources/styles.ts): the CSP
+ * refuses <style> tags. The standard controls, fields and dialogs (buttons, input.check, the spinner,
+ * details.disclosure, .field, dialog.dlg) come from the shared sheets, scoped to the hosts and
+ * adopted just before this one (polish G8): this file is layout only.
+ */
+
+/* ------------------------------------------------------------ shared */
+hud-link-fields,
+hud-resume-drop,
+hud-import-review {
+  display: block;
+  min-width: 0;
+}
+
+/* Fields stack with the grid gap of their container, not the .field + .field margin. */
+.src-known > .field,
+.src-other-row > .field,
+.wiz-fields > .field {
+  margin-top: 0;
+}
+
+.field-error:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* ------------------------------------------------------------ link fields */
+.src-links {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.src-known {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+
+.src-field {
+  min-width: 0;
+}
+
+.src-other {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.src-other legend {
+  padding: 0 var(--sp-1);
+  font-weight: var(--fw-strong);
+  font-size: var(--fs-sm);
+}
+
+.src-count,
+.src-hint,
+.rd-hint,
+.rd-or,
+.rd-meta,
+.ir-note,
+.wiz-hint {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.src-hint,
+.rd-hint,
+.wiz-hint {
+  margin: 0;
+}
+
+.src-other-row {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  /* p7-5: lined up at the top, so a field error grows its own row down and moves nothing. */
+  align-items: start;
+}
+
+.src-remove {
+  min-height: var(--ctl-md);
+  /* Level with the inputs: below the label line and the label gap. */
+  margin-top: calc(var(--fs-sm) * var(--lh-tight) + var(--sp-1));
+}
+
+.src-needs {
+  justify-self: start;
+}
+
+/* ------------------------------------------------------------ drop zone */
+.rd {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+
+.rd-zone {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-4);
+  border: 2px dashed var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--panel-2);
+  text-align: center;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+/* The zone centres its content; the error banner spans it and reads from the start (d10-4). */
+.rd-zone:focus-within {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.rd-zone > hud-error {
+  justify-self: stretch;
+  text-align: start;
+}
+
+/* p7-11: once a file is in, the zone is no longer a drop target: no dashed frame. */
+.rd-zone.has-file {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.rd-zone.dragging {
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.08);
+}
+
+.rd-icon {
+  color: var(--muted);
+  font-size: var(--fs-2xl);
+}
+
+.rd-or,
+.rd-drop-text,
+.rd-text {
+  margin: 0;
+}
+
+.rd-status {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.rd-status progress {
+  width: 100%;
+  height: var(--sp-2);
+  accent-color: var(--accent);
+}
+
+/* One file row (the drop zone's done state, Settings' stored resumes): icon, name (one line,
+   ellipsis, the full name in a tooltip), the kind as a tag, the size, then the actions (p5-18). */
+.rd-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: start;
+}
+
+.rd-file > sl-tooltip,
+.ps-file > sl-tooltip {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rd-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--fw-strong);
+}
+
+.rd-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-inline-start: auto;
+}
+
+/* ------------------------------------------------------------ import review */
+.ir {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.ir-section {
+  margin: 0;
+  padding: var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.ir-section legend {
+  padding: 0 var(--sp-1);
+  font-weight: var(--fw-strong);
+}
+
+.ir-all-note {
+  color: var(--muted);
+  font-weight: var(--fw-regular);
+}
+
+.ir-all {
+  display: block;
+  margin-bottom: var(--sp-3);
+  /* The same box as the items' input.check. */
+  --sl-toggle-size-medium: var(--icon-md);
+}
+
+.ir-nothing {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+
+.ir-nothing sl-icon {
+  color: var(--ok);
+  font-size: var(--icon-md);
+}
+
+.ir-list,
+.ir-bullets,
+.ir-same ul,
+.ir-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ir-list {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.ir-item {
+  display: grid;
+  /* p7-12: the value column is the wider one, so emails and URLs keep to one line. */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--sp-2) var(--sp-4);
+  align-items: start;
+}
+
+/* A role's or project's bullets: indented under it with a rule, so they never read as entries. */
+.ir-bullets {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--sp-2);
+  margin-inline-start: calc(var(--icon-md) / 2);
+  padding-inline-start: var(--sp-5);
+  border-inline-start: 2px solid var(--line-2);
+}
+
+/* The entry (a role, a project ...) is the strong line; its bullets are plain text. */
+.ir-list > .ir-item > .ir-main .ir-value {
+  font-weight: var(--fw-strong);
+}
+.ir-item.bullet .ir-value {
+  font-weight: var(--fw-regular);
+}
+
+/* left-1 part 2: the sections the import did not read, with what to do. */
+.ir-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  overflow-wrap: break-word;
+}
+.ir-callout.info {
+  border: 1px solid rgb(var(--info-rgb) / 0.45);
+  background: rgb(var(--info-rgb) / 0.08);
+}
+.ir-callout > sl-icon {
+  flex: none;
+  margin-block-start: 0.15em;
+  color: var(--info);
+}
+.ir-callout > p {
+  margin: 0;
+  min-width: 0;
+}
+
+.ir-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-height: var(--target-min);
+  cursor: pointer;
+}
+
+/* d10-3: the box is centred on the value's first line (1lh is the label's line, as the input
+   inherits its font), not on the whole row. */
+.ir-check input.check {
+  /* The app's text-input sizing (hud-app input: min-height, padding) does not apply to a checkbox. */
+  min-height: 0;
+  padding: 0;
+  margin-block-start: max(0px, calc((1lh - var(--icon-md)) / 2));
+  font: inherit;
+}
+
+/* d10-3, w2-2: emails and URLs wrap at the <wbr> after @ / . and mid-word only when they must. */
+.ir-value {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* d10-3: notes and the role error start under the value, not under the checkbox. */
+/* q7-7: a row typed in the wizard is left out: dimmed, its checkbox off, Select all says so. */
+.ir-item.typed > .ir-main .ir-check,
+.ir-item.typed > .ir-excerpt {
+  opacity: 0.55;
+}
+.ir-item.typed .ir-check {
+  cursor: not-allowed;
+}
+
+.ir-main > .ir-note,
+.ir-main > .field-error {
+  margin-inline-start: calc(var(--icon-md) + var(--sp-2));
+  overflow-wrap: break-word;
+}
+
+/* fix-b: a role whose title and company could not be told apart. */
+.ir-main > .ir-check-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-start: var(--sp-1);
+  margin-inline-start: calc(var(--icon-md) + var(--sp-2));
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid rgb(var(--warn-rgb) / 0.45);
+  border-radius: var(--radius);
+  background: rgb(var(--warn-rgb) / 0.08);
+  font-size: var(--fs-sm);
+  overflow-wrap: break-word;
+}
+
+.ir-check-note > sl-icon {
+  color: var(--warn);
+  flex: none;
+}
+
+.ir-check-note > span {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.ir-dropped {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.ir-excerpt {
+  margin: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border-inline-start: 2px solid var(--line-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: break-word;
+}
+
+.ir-excerpt mark {
+  background: rgb(var(--accent-rgb) / 0.25);
+  color: var(--text);
+}
+
+.ir-same > summary {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.ir-same li {
+  padding: var(--sp-1) 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.ir-same li.bullet {
+  padding-inline-start: var(--sp-4);
+}
+
+.ir-notes li {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------ the wizard (D4, D22) */
+/* dialog.dlg.lg (polish D8) gives the surface, the width and the modal standard (p7: radius-lg, the
+   head with its divider, the sentence-case title, the 44px close at 390; the confirm's filled
+   .btn.danger.solid); the wizard and the import dialog only make the body the one scrolling part. */
+dialog.wiz,
+dialog.ps-dialog {
+  max-width: none;
+  max-height: 90dvh;
+  overflow: hidden;
+}
+
+/* p7-10: the wizard keeps one size from step to step, so its header never jumps. q7-6: that size grows
+   with the viewport (80% of it), never below 36rem (or 90% of a short one). */
+dialog.dlg.wiz {
+  block-size: max(80dvh, min(36rem, 90dvh));
+}
+
+/* q7-6: a scroll-shadow cue. The panel-coloured covers scroll with the content (local); the shadows stay
+   at the edges (scroll), so a shadow shows only where more content is hidden. */
+.wiz .dlg-body,
+.ps-dialog .dlg-body {
+  background:
+    linear-gradient(var(--panel) 30%, transparent) top / 100% var(--sp-8) no-repeat local,
+    linear-gradient(transparent, var(--panel) 70%) bottom / 100% var(--sp-8) no-repeat local,
+    linear-gradient(rgb(var(--shadow-rgb) / 0.45), transparent) top / 100% var(--sp-3) no-repeat scroll,
+    linear-gradient(transparent, rgb(var(--shadow-rgb) / 0.45)) bottom / 100% var(--sp-3) no-repeat scroll,
+    var(--panel);
+}
+
+dialog.wiz[open],
+dialog.ps-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.wiz .dlg-body,
+.ps-dialog .dlg-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* First run: the page behind is not set up yet, so it is hidden; the replay shows it under the scrim. */
+dialog.wiz::backdrop {
+  background: var(--bg);
+}
+
+dialog.wiz.replay::backdrop {
+  background: var(--scrim);
+}
+
+.wiz form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.dlg-head.wiz-head {
+  display: grid;
+  align-items: stretch;
+  gap: var(--sp-2);
+}
+
+/* The eyebrow row keeps one height with or without the replay's tag and Close. */
+.wiz-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--ctl-sm);
+}
+
+/* p7-14: the progress dots and "Step N of 3" (390) share one row. */
+.wiz-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.wiz-eyebrow {
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.wiz-title:focus-visible,
+.ps-dialog .dlg-title:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.wiz-steps {
+  display: flex;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.wiz-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.wiz-steps .dot {
+  display: inline-block;
+  width: var(--sp-2);
+  height: var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--line-2);
+}
+
+.wiz-steps li[aria-current='step'] {
+  color: var(--text);
+  font-weight: var(--fw-strong);
+}
+
+/* d10-8: amber and bold mark the current step only; a done step has a muted check. */
+.wiz-steps li[aria-current='step'] .dot {
+  background: var(--accent);
+}
+
+.wiz-steps .tick {
+  flex: none;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.wiz-count {
+  display: none;
+  margin: 0 0 0 auto;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.wiz-body {
+  padding-top: var(--sp-4);
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+}
+
+.wiz-step {
+  display: grid;
+  gap: var(--sp-4);
+  animation: wiz-in var(--dur) var(--ease);
+}
+
+@keyframes wiz-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--sp-4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wiz-fields {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.wiz-section-title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-strong);
+}
+
+.wiz-typed {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.wiz-typed dt {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.wiz-typed dd {
+  margin: 0 0 var(--sp-2);
+  overflow-wrap: break-word;
+}
+
+.wiz-typed .wiz-replaces {
+  display: block;
+}
+
+.wiz-foot,
+.ps-dialog .dlg-foot {
+  align-items: center;
+  background: var(--panel);
+}
+
+.ps-dialog .dlg-foot > .field-error {
+  flex: 1 1 100%;
+}
+
+.wiz-foot .spacer {
+  flex: 1 1 auto;
+}
+
+/* p7-6: every footer button is one height. */
+.wiz-foot .btn,
+.ps-dialog .dlg-foot .btn {
+  min-height: var(--ctl-lg);
+}
+
+.wiz-ask {
+  display: grid;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.wiz-ask p {
+  margin: 0;
+  font-weight: var(--fw-strong);
+}
+
+.wiz-ask .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.wiz-error,
+.ps-error {
+  padding: 0 var(--sp-4);
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.form-error {
+  color: var(--bad);
+  font-size: var(--fs-sm);
+}
+
+/* ------------------------------------------------------------ Settings: Your links and resume (D16) */
+.ps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+
+.ps-files {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.ps-file .rd-actions {
+  align-items: center;
+}
+
+.ps-empty {
+  margin: var(--sp-2) 0 0;
+  color: var(--muted);
+}
+
+.ps-sub {
+  margin: var(--sp-6) 0 var(--sp-1);
+  font-size: var(--fs-md);
+}
+
+/* The import dialog's head: the title and Close on one line, a divider under it (p5-19). */
+/* p5-19, p7-3: a panel's h2 margin (Settings) does not reach the dialog title. */
+.ps-dialog .dlg-head > .dlg-title {
+  margin: 0;
+}
+
+.ps-dialog .dlg-head > sl-tooltip {
+  margin-inline-start: auto;
+}
+
+.ps-dialog .dlg-body {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+}
+
+/* ------------------------------------------------------------ wide: the link grid (1440) */
+@media (min-width: 1280px) {
+  .ps-links .src-known {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------ narrow (390): a full-screen sheet */
+@media (max-width: 599px) {
+  dialog.dlg.wiz,
+  dialog.dlg.ps-dialog {
+    width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Hidden on screen only: the progress list still names each step for screen readers. */
+  .wiz-steps .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .wiz-count {
+    display: block;
+  }
+
+  .wiz-foot {
+    position: sticky;
+    bottom: 0;
+    padding-bottom: calc(var(--sp-3) + env(safe-area-inset-bottom));
+  }
+
+  /* 44 px: the touch-target size for the one primary action (D22). */
+  /* The primary stays last in the DOM and on screen (full width under Back and Skip): one order for eyes and Tab. */
+  .wiz-foot .btn,
+  .ps-dialog .dlg-foot .btn {
+    min-height: calc(var(--ctl-lg) + var(--sp-1));
+  }
+
+  .wiz-foot .btn.primary {
+    flex: 1 1 100%;
+  }
+
+  /* w2-4: Save links and Import from resume, one under the other at one width. */
+  .ps-actions .btn {
+    flex: 1 1 100%;
+    min-height: calc(var(--ctl-lg) + var(--sp-1));
+  }
+
+  .wiz-foot .spacer {
+    display: none;
+  }
+
+  .src-other-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ir-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ir-bullets {
+    padding-inline-start: var(--sp-3);
+    margin-inline-start: var(--sp-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiz-step {
+    animation: none;
+  }
+
+  .rd-zone {
+    transition: none;
+  }
+}
