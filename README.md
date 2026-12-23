@@ -23,7 +23,9 @@ It runs only on your computer. There is no Bullmastiff server and no account wit
 2. Open the DMG and drag **Bullmastiff** to **Applications**.
 3. Open it from Applications. Releases are signed and notarized by Apple, so Gatekeeper opens them without a warning. If macOS still says it can't check the app, you downloaded it from somewhere else: delete it and download it again from the Releases page.
 
-**Updating.** The app doesn't update itself yet. When a newer version is on the [Releases](https://github.com/prix0007/bullmastiff/releases) page: export your data first (Settings → Privacy & data → **Export my data**), quit Bullmastiff, open the new DMG and drag the app into **Applications**, choosing **Replace**. Your data stays where it is.
+**Updating.** The app updates itself. Every few hours it asks GitHub whether there is a newer version, downloads it, and says "ready" when you can use it: press **Restart to update**, or just quit, and the next launch is the new version. Only a version signed by the developer is installed. **Settings → This Mac → Updates** shows your version, checks now, and turns this off. Your data stays where it is.
+
+Version 0.1.0 can't do this yet. To leave it: quit Bullmastiff, open the newest DMG from [Releases](https://github.com/prix0007/bullmastiff/releases) and drag the app into **Applications**, choosing **Replace**.
 
 ## Run it locally from source
 

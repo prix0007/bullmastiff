@@ -1,4 +1,4 @@
-import{U as ue,ai as fe,q as re,a2 as ge,aS as H,cu as x,ax as M,c as g,b as m,a1 as N,d as Y,n as C,t as D,i as F,W as k,A as l,e as n,cv as me,D as u,al as ve,r as d,g as ae,o as ye,s as ie,V as be,N as we,O as $e}from"./app.js";import"./hud-busy-button.js";import"./hud-browser-permission.js";const mt=re`
+import{U as ue,ai as fe,q as re,a2 as ge,aS as H,cB as x,ax as M,c as g,b as m,a1 as N,d as Y,n as C,t as D,i as F,W as k,A as l,e as n,cC as me,D as u,al as ve,r as d,g as ae,o as ye,s as ie,V as be,N as we,O as $e}from"./app.js";import"./hud-busy-button.js";import"./hud-browser-permission.js";const mt=re`
   ${ue}
   ${fe}
   /* improve-job-search: Preferences' work mode and employment type checkboxes, one wrapping row. */

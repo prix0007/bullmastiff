@@ -14,7 +14,7 @@
 // - apply-agent-context: a three-page form planned with the job context (a team the JD names, a field
 //   it reveals, a "why us" for this job, one repair after the site's validation, Next twice, never the
 //   submit, "Page N of 3"), and a Workday-shaped job page whose Apply keeps the page busy and
-//   navigating during the hand-off (the two real `internal` failures): the session waits it out.
+//   navigating (the two real `internal` failures): the app presses it and waits it out.
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import {
@@ -294,28 +294,12 @@ test.describe('Auto-apply with Claude (apply-agent)', () => {
     expect(posted.why).toMatch(/Demo Robotics/);
   });
 
-  test('5. A Workday-shaped job page: Apply in Brave keeps the page busy and navigating during the hand-off; the session waits, then Continue reads the form', async ({ request }) => {
+  test('5. A Workday-shaped job page: the app presses Apply, waits out the busy, navigating page, then reads the form', async ({ request }) => {
     const res = await applyApi.start(request, apps.workday);
     expect(res.status(), await res.text()).toBe(202);
     trackSession(await res.json());
-    let snap = await waitForState(request, 'handoff', { timeout: 60_000 });
-    expect(snap.handoff.reason).toBe('unknown_page');
-    // The user clicks Apply: a heavy app boots (the page can't answer for 6 s), then the form loads.
-    await hand(request, { action: 'navigate', to: atsUrl('generic/demo-robotics/job-workday-boot'), path: '/ats/generic/demo-robotics/job-workday' });
-    const until = Date.now() + 15_000;
-    while (Date.now() < until) {
-      snap = await snapshotOf(request);
-      expect(snap.state, `never a failure: ${snap.error?.code} ${snap.error?.message}`).toBe('handoff');
-      await new Promise((r) => setTimeout(r, 500));
-    }
-    // Continue reads the form.
-    await expect
-      .poll(async () => {
-        const r = await applyApi.rescan(request, snap.session_id);
-        return r.ok() ? (await r.json()).state : `${r.status()}`;
-      }, { timeout: 30_000, intervals: [3_500] })
-      .toMatch(/^(filling|needs_input|review)$/);
-    snap = await waitForState(request, ['needs_input', 'review'], { timeout: 90_000 });
+    // The app presses Apply: a heavy app boots (the page can't answer for 6 s), then the form loads.
+    const snap = await waitForState(request, ['needs_input', 'review'], { timeout: 90_000 });
     expect(byLabel(snap, 'Full name')).toMatchObject({ value: JORDAN.name, source: 'profile' });
     expect(snap.error).toBeNull();
     expect(await atsSubmissions(request)).toEqual([]);

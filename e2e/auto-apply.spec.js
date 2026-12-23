@@ -81,7 +81,7 @@ test.describe('ATS fixtures (Track C)', () => {
     await open('greenhouse/demo-robotics/confirmation.html', MARKERS.greenhouse.done);
     await open('lever/demo-robotics/0001.html', '.posting-page');
     await open('lever/demo-robotics/0001/apply.html', MARKERS.lever.form);
-    await open('lever/demo-robotics/0002/apply.html', '[contenteditable="true"][role="textbox"][aria-required="true"]');
+    await open('lever/demo-robotics/0002/apply.html', 'div[role="textbox"][aria-required="true"]');
     await open('lever/demo-robotics/thanks.html', MARKERS.lever.done);
     await open('ashby/demo-robotics/7d1e-0001/application.html', MARKERS.ashby.form);
     await open('ashby/demo-robotics/7d1e-0001/application-success.html', MARKERS.ashby.done);
@@ -102,7 +102,7 @@ test.describe('ATS fixtures (Track C)', () => {
       for (const t of await page.evaluate(() => [...document.querySelectorAll('input:not([type=hidden]), select, textarea, [contenteditable], [role=combobox]')].map((e) => (e.getAttribute('role') === 'combobox' ? 'combobox' : e.tagName === 'INPUT' ? e.type : e.tagName.toLowerCase())))) types.add(t);
     }
     await page.goto(atsUrl('lever/demo-robotics/0002/apply'));
-    if (await page.locator('[contenteditable="true"]').count()) types.add('unknown');
+    if (await page.locator('div[role="textbox"]:not([contenteditable])').count()) types.add('unknown');
     for (const t of ['text', 'email', 'tel', 'url', 'number', 'textarea', 'select', 'radio', 'checkbox', 'file', 'combobox', 'unknown']) expect([...types], t).toContain(t);
   });
 

@@ -66,6 +66,9 @@ pub enum Purpose {
     /// validated by `apply::agent::decide` (mapped values come from true sources, drafts are
     /// fact-guarded and need the user's review).
     ApplyMap,
+    /// Auto-apply's navigator: which ONE of the links and buttons the app allows leads to the
+    /// application form, validated by `apply::navigate::decide`. No profile data is sent.
+    ApplyNavigate,
     /// The email agent (gmail-agent-pipeline D2): for ONE inbox email, whether it is about an
     /// application, its pipeline label and sentiment, which candidate mission, a confidence and a
     /// short reason, validated by `mail::ai_match::answer`; `mail::flow::settle` decides what to do.
@@ -81,7 +84,7 @@ pub enum Purpose {
 
 impl Purpose {
     /// Every purpose (desktop-ai-provider D4: the default model is checked for each).
-    pub const ALL: [Purpose; 10] = [
+    pub const ALL: [Purpose; 11] = [
         Purpose::Chat,
         Purpose::Polish,
         Purpose::Rerank,
@@ -89,6 +92,7 @@ impl Purpose {
         Purpose::Improve,
         Purpose::Assistant,
         Purpose::ApplyMap,
+        Purpose::ApplyNavigate,
         Purpose::MailAgent,
         Purpose::MissionCompany,
         Purpose::SummaryFit,
@@ -104,6 +108,7 @@ impl Purpose {
             Purpose::Improve => "improve",
             Purpose::Assistant => "assistant",
             Purpose::ApplyMap => "apply_map",
+            Purpose::ApplyNavigate => "apply_navigate",
             Purpose::MailAgent => "mail_agent",
             Purpose::MissionCompany => "mission_company",
             Purpose::SummaryFit => "summary_fit",
@@ -126,7 +131,7 @@ impl Purpose {
     /// Whether the answer contains text the user will read or send (and so must be fact-guarded).
     pub fn user_facing(self) -> bool {
         match self {
-            Purpose::Chat | Purpose::Polish | Purpose::Generate | Purpose::Rerank | Purpose::Improve | Purpose::Assistant | Purpose::ApplyMap | Purpose::SummaryFit => true,
+            Purpose::Chat | Purpose::Polish | Purpose::Generate | Purpose::Rerank | Purpose::Improve | Purpose::Assistant | Purpose::ApplyMap | Purpose::ApplyNavigate | Purpose::SummaryFit => true,
             Purpose::MailAgent | Purpose::MissionCompany => false,
         }
     }
@@ -134,7 +139,7 @@ impl Purpose {
     pub fn effort(self) -> &'static str {
         match self {
             Purpose::Chat | Purpose::Generate | Purpose::Improve | Purpose::Assistant => "medium",
-            Purpose::Polish | Purpose::Rerank | Purpose::ApplyMap | Purpose::MailAgent | Purpose::MissionCompany | Purpose::SummaryFit => "low",
+            Purpose::Polish | Purpose::Rerank | Purpose::ApplyMap | Purpose::ApplyNavigate | Purpose::MailAgent | Purpose::MissionCompany | Purpose::SummaryFit => "low",
         }
     }
 
@@ -143,7 +148,7 @@ impl Purpose {
             Purpose::Chat | Purpose::Generate | Purpose::Improve => Duration::from_secs(180),
             Purpose::Assistant => Duration::from_secs(240),
             Purpose::Polish | Purpose::Rerank | Purpose::ApplyMap => Duration::from_secs(90),
-            Purpose::MailAgent | Purpose::MissionCompany | Purpose::SummaryFit => Duration::from_secs(60),
+            Purpose::ApplyNavigate | Purpose::MailAgent | Purpose::MissionCompany | Purpose::SummaryFit => Duration::from_secs(60),
         }
     }
 }

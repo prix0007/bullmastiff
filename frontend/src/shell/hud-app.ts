@@ -9,6 +9,7 @@ import { NETWORK_MESSAGE, onPreconditionRequired, type Account } from '../api';
 import { announce } from '../lib/announce';
 import { ASSISTANT_SHORTCUT_LABEL, IS_MAC, deepActiveElement, shortcut } from '../lib/keys';
 import { SignalController } from '../lib/signal-controller';
+import { listenToDesktop } from '../lib/desktop-events';
 import { toasts } from '../lib/toast';
 import { parseRoute, stageHref, type Route } from '../router';
 import { STAGES, stageById } from '../stages/registry';
@@ -263,11 +264,15 @@ export class HudApp extends LitElement {
     if (!this.phone.matches) this.navOpen = false;
   };
 
+  /** Undo for the desktop app's download and update messages. */
+  private offDesktop: () => void = () => undefined;
+
   override connectedCallback(): void {
     super.connectedCallback();
     initMotion();
     // Right after startup, so opening it never waits.
     setTimeout(loadTutorialsHub, 0);
+    this.offDesktop = listenToDesktop();
     window.addEventListener('hashchange', this.onHash);
     document.addEventListener('keydown', this.onKeydown);
     document.addEventListener('keydown', this.onAssistantKey, true);
@@ -302,6 +307,7 @@ export class HudApp extends LitElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.offDesktop();
     this.bannerObs?.disconnect();
     window.removeEventListener('hashchange', this.onHash);
     document.removeEventListener('keydown', this.onKeydown);

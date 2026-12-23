@@ -207,7 +207,68 @@ fn the_first_hide_notification_shows_once_per_data_folder() {
     assert_eq!(notices::FIRST_HIDE_BODY, "Bullmastiff is still checking Gmail in the menu bar.");
     assert!(notices::take_first_hide(dir.path()));
     assert!(!notices::take_first_hide(dir.path()), "only the first hide notifies");
-    assert_eq!(notices::saved_body(Path::new("/Users/x/Downloads/resume (1).pdf")), "Saved resume (1).pdf");
+    assert_eq!(notices::download_notice(true, Some("resume (1).pdf")), ("Download finished", "Saved resume (1).pdf to Downloads".into()));
+    assert_eq!(notices::download_notice(false, None).0, "Download failed");
+}
+
+/// macOS answers a finished download with no path: the file is known by its address.
+#[test]
+fn a_finished_download_is_named_though_macos_gives_no_path() {
+    use bullmastiff_desktop::downloads::{event_script, Downloads, Ended, EVENT};
+    let dir = tempfile::tempdir().unwrap();
+    let (a, b) = (dir.path().join("resume.pdf"), dir.path().join("resume (1).pdf"));
+    std::fs::write(&a, b"x").unwrap();
+    std::fs::write(&b, b"x").unwrap();
+    let d = Downloads::default();
+    assert_eq!(d.last(), None);
+    // The same file saved twice at once keeps both names, in order.
+    d.started("http://127.0.0.1:1/download/x", a.clone());
+    d.started("http://127.0.0.1:1/download/x", b.clone());
+    assert_eq!(d.finished("http://127.0.0.1:1/download/x", None, true), Ended { ok: true, file: Some("resume.pdf".into()) });
+    assert_eq!(d.last(), Some(a));
+    // A failure is reported with its name and never becomes the file to show.
+    assert_eq!(d.finished("http://127.0.0.1:1/download/x", None, false), Ended { ok: false, file: Some("resume (1).pdf".into()) });
+    assert_eq!(d.last().unwrap().file_name().unwrap(), "resume.pdf");
+    assert_eq!(d.finished("http://127.0.0.1:1/unknown", None, true), Ended { ok: true, file: None });
+    std::fs::remove_file(d.last().unwrap()).unwrap();
+    assert_eq!(d.last(), None, "a file moved away can't be shown");
+    let js = event_script(EVENT, &serde_json::json!({ "ok": true, "file": "a\"); alert(1); (\".pdf" }));
+    assert!(js.contains(r#"a\"); alert(1)"#), "the name stays inside its JSON string: {js}");
+}
+
+#[test]
+fn updates_run_one_at_a_time_and_remember_the_choice() {
+    use bullmastiff_desktop::updates::{replaceable_bundle, Phase, Updates};
+    let dir = tempfile::tempdir().unwrap();
+    let u = Updates::new(dir.path(), "0.1.0", true);
+    assert!(u.auto(), "on unless turned off");
+    u.set_auto(false).unwrap();
+    assert!(!Updates::new(dir.path(), "0.1.0", true).auto(), "kept across launches");
+    u.set_auto(true).unwrap();
+    u.set_auto(true).unwrap();
+    assert!(u.auto());
+    assert!(!u.begin_install(), "nothing to install yet");
+    assert!(u.begin_check());
+    assert!(!u.begin_check(), "one check at a time");
+    u.downloading("0.2.0");
+    assert!(u.progress(50, Some(200)));
+    assert!(!u.progress(51, Some(200)), "told once per percent");
+    assert!(!u.progress(1, None));
+    assert_eq!((u.view()["percent"].as_u64(), u.view()["state"].as_str()), (Some(25), Some("downloading")));
+    u.set(Phase::Ready);
+    assert_eq!(u.version().as_deref(), Some("0.2.0"));
+    assert!(!u.begin_check(), "a waiting update is kept");
+    assert!(u.begin_install());
+    assert!(!u.begin_install(), "installed once");
+    u.set(Phase::Failed("no".into()));
+    assert_eq!(u.view()["error"], "no");
+    assert!(u.begin_check(), "a failure can be retried");
+    assert!(!Updates::new(dir.path(), "0.1.0", false).begin_check(), "no key, no checks");
+    // Quit updates only an app this user can replace.
+    let exe = dir.path().join("Bullmastiff.app/Contents/MacOS/bullmastiff");
+    std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
+    assert!(replaceable_bundle(&exe));
+    assert!(!replaceable_bundle(Path::new("/usr/bin/true")));
 }
 
 #[test]
@@ -247,6 +308,19 @@ fn the_wake_notification_runs_the_callback() {
     assert_eq!(hits.load(Ordering::SeqCst), 1, "a dropped observer no longer runs");
 }
 
+#[cfg(target_os = "macos")]
+#[test]
+fn the_power_off_notification_runs_the_callback() {
+    use bullmastiff_desktop::wake;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::Arc;
+    let off = Arc::new(AtomicBool::new(false));
+    let o = off.clone();
+    let _observer = wake::observe_power_off(move || o.store(true, Ordering::SeqCst));
+    wake::post_power_off_for_test();
+    assert!(off.load(Ordering::SeqCst));
+}
+
 // ------------------------------------------------------------------ data folder
 
 #[test]
@@ -281,10 +355,15 @@ fn tauri_conf_pins_the_updater_and_the_bundle_rules() {
     assert_eq!(mac["entitlements"], serde_json::json!("entitlements.plist"));
     assert!(mac["signingIdentity"].is_null(), "the identity comes from APPLE_SIGNING_IDENTITY, never the repo");
     assert_eq!(c["bundle"]["externalBin"], serde_json::json!(["binaries/tectonic"]));
-    // A local build has no updater signing key; the release config turns the artifacts on.
+    // The version is part of the signature: an old release can't be offered as a new one.
+    assert_eq!(up["requireSignedVersion"], serde_json::json!(true));
+    // The update archive is made after stapling and signed in a step of its own: the updater key is
+    // in the environment of scripts/sign-update.sh only, never of a build.
     assert_ne!(c["bundle"]["createUpdaterArtifacts"], serde_json::json!(true));
-    let rel = json(&crate_dir().join("tauri.release.conf.json"));
-    assert_eq!(rel["bundle"]["createUpdaterArtifacts"], serde_json::json!(true));
+    let wf = std::fs::read_to_string(crate_dir().join("../.github/workflows/release.yml")).unwrap();
+    let with_key: Vec<&str> = wf.split("\n      - name: ").filter(|s| s.contains("secrets.TAURI_SIGNING_PRIVATE_KEY")).collect();
+    assert_eq!(with_key.len(), 1);
+    assert!(with_key[0].contains("run: scripts/sign-update.sh ") && !with_key[0].contains("cargo"), "{}", with_key[0]);
     // The boot page runs under a strict CSP.
     let csp = c["app"]["security"]["csp"].as_str().unwrap();
     assert!(csp.contains("default-src 'self'") && !csp.contains("unsafe-eval"), "{csp}");
@@ -308,7 +387,7 @@ fn entitlements_are_minimal_and_never_sandboxed() {
 
 #[test]
 fn no_signing_identity_or_team_is_committed() {
-    for f in ["tauri.conf.json", "tauri.release.conf.json", "entitlements.plist"] {
+    for f in ["tauri.conf.json", "entitlements.plist"] {
         let s = std::fs::read_to_string(crate_dir().join(f)).unwrap();
         assert!(!s.contains("Developer ID Application:"), "{f}");
         assert!(!s.contains("Apple Development:"), "{f}");

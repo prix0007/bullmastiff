@@ -161,6 +161,7 @@ function view(d: Demo): ApplySnapshot {
     fill_all: false,
     pages_done: 0,
     page_line: null,
+    trail: [],
   };
 }
 

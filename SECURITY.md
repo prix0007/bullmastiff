@@ -14,7 +14,7 @@ There is no security email address: private vulnerability reporting is the only 
 
 ## Supported versions
 
-Only the latest minor release gets security fixes. Before 1.0, that is the latest `0.x` release. The app doesn't update itself yet: check the Releases page for the newest version.
+Only the latest minor release gets security fixes. Before 1.0, that is the latest `0.x` release. The Mac app updates itself from 0.2.0 on; from 0.1.0, install the newest version by hand once.
 
 | Version | Supported |
 |---|---|

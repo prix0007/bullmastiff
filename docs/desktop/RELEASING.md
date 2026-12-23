@@ -2,9 +2,9 @@
 
 How a version goes from a tag to a published GitHub release. CI builds, signs, notarizes and uploads a **draft**. A person checks the draft and publishes it. Nothing is public until then. For local builds, see [BUILDING.md](BUILDING.md).
 
-## Release by hand (how v0.1.0 ships)
+## Release by hand (how v0.1.0 shipped)
 
-Automatic updates are not set up yet, so people update by downloading the newer DMG.
+For a version without automatic updates, or when the workflow can't run. An app released this way still finds later updates if the updater key was set, but installed apps don't find this release: it has no `latest.json`.
 
 1. Set the version (step 1 of [Cut a release](#cut-a-release)) and merge to `main`.
 2. Actions → **dmg** → **Run workflow** on `main`. Download the signed DMG and `SHA256SUMS` from the run page.
@@ -14,14 +14,13 @@ Automatic updates are not set up yet, so people update by downloading the newer 
 
 The Tectonic source archive must be on every release: the app bundles Tectonic, which contains GPL code. Download it from the tag in `desktop/sidecars.lock`.
 
-The rest of this page is the automatic path. It stays off until the repository variable `AUTO_UPDATE` is `true`, which needs the updater key below.
+The rest of this page is the automatic path. It stays off until the repository variable `AUTO_UPDATE` is `true`, which `scripts/setup-updates.sh` sets.
 
 ## One-time setup (owner)
 
 1. **Repository and updater endpoint.** `plugins.updater.endpoints` in `desktop/tauri.conf.json` names the public repository. The endpoint must stay on `https://github.com/` (a test checks this).
-2. **Updater key pair.** On your own Mac, run `cargo tauri signer generate -w ~/.tauri/bullmastiff.key`.
-   - Put the public key in `plugins.updater.pubkey`, replacing `REPLACE_WITH_THE_TAURI_UPDATER_PUBLIC_KEY`.
-   - Store the private key and its password as the secrets below, plus an offline backup (a password manager and an offline copy).
+2. **Updater key pair.** On your own Mac, run `scripts/setup-updates.sh`. It makes the key in `~/.tauri/`, puts the public half in `plugins.updater.pubkey`, stores the private half and its password as the two `TAURI_` secrets below, and sets `AUTO_UPDATE`. Commit the changed `tauri.conf.json`.
+   - Copy `~/.tauri/bullmastiff.key` and `bullmastiff.key.password` into a password manager.
    - Never commit them. Losing the key strands every installed copy. To rotate it, ship a release with the new public key, signed with the old key.
 3. **The `release` environment.** In GitHub, open Settings → Environments, create `release`, and add **Required reviewers**. Add these secrets to the environment, not to the repository:
 
@@ -36,7 +35,7 @@ The rest of this page is the automatic path. It stays off until the repository v
    | `TAURI_SIGNING_PRIVATE_KEY` | The updater private key |
    | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Its password |
 
-Then set the repository variable `AUTO_UPDATE` to `true`. The workflow refuses to run while the updater key is still the placeholder.
+`scripts/setup-signing.sh` adds the six `APPLE_` secrets. The workflow refuses to run while the updater key is still the placeholder.
 
 ## Cut a release
 
@@ -51,7 +50,9 @@ Then set the repository variable `AUTO_UPDATE` to `true`. The workflow refuses t
    - checks that `frontend/dist` matches the committed build;
    - runs the tests;
    - builds the universal app with `scripts/build-desktop.sh --arch universal --release-config`, which signs, notarizes, staples and verifies it with `codesign --verify --deep --strict` and `spctl -a -vv`;
-   - writes `latest.json`, the signed CLI archive and `SHA256SUMS`;
+   - makes the signed CLI archive;
+   - signs the update and writes `latest.json` with `scripts/sign-update.sh`, the only step that sees the updater key;
+   - adds Tectonic's source and writes `SHA256SUMS`;
    - attests build provenance;
    - creates the draft release.
 
@@ -64,7 +65,8 @@ Then set the repository variable `AUTO_UPDATE` to `true`. The workflow refuses t
    ```
    Open the DMG on a Mac, drag the app to Applications, and launch it. There must be no Gatekeeper warning, and the HUD must load. `latest.json` must name the new version and the `.app.tar.gz` asset of this release.
 5. **Edit the notes.** Replace the draft text with the version's section from `CHANGELOG.md`. Mention anything users must know, such as a one-time Keychain prompt after a signing change.
-6. **Publish.** Installed apps pick it up on their next update check.
+6. **Publish**, as the latest release. Installed apps pick it up within six hours, or at their next launch.
+7. In `site/index.html`, update the download link, version and size.
 
 ## Pull a bad release
 

@@ -141,7 +141,7 @@ async fn about() -> Json<serde_json::Value> {
 pub fn render_page(md: &str) -> String {
     format!(
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
-         <title>Third-party notices · Bullmastiff</title>\n<link rel=\"stylesheet\" href=\"/licenses.css\">\n</head>\n<body>\n\
+         <title>Third-party notices · Bullmastiff</title>\n<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n<link rel=\"stylesheet\" href=\"/licenses.css\">\n</head>\n<body>\n\
          <a class=\"skip\" href=\"#notices\">Skip to the notices</a>\n<main id=\"notices\" tabindex=\"-1\">\n{}</main>\n</body>\n</html>\n",
         render_markdown(md)
     )

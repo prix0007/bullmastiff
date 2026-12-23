@@ -6,6 +6,7 @@
 //! [`FakeControl`] is the test's hand on the "Brave window": change a value as the user would,
 //! show a CAPTCHA, navigate away, submit by hand, or close the browser. All data is fictional.
 
+use super::navigate::Element;
 use super::driver::{Driver, DriverError, DriverFactory, PageInfo};
 use super::fields::{Control, ScannedField, SelectOption};
 use super::js;
@@ -83,6 +84,16 @@ pub struct FakePage {
     pub reveal: Vec<(String, String, ScannedField)>,
     /// The site's validation: (`selector`, a regex the value must match, the message).
     pub rules: Vec<(String, String, String)>,
+    /// What can be pressed (the navigator), the frames, and where a pressed button leads.
+    pub elements: Vec<Element>,
+    pub frames: Vec<String>,
+    pub leads: Vec<(String, String)>,
+    /// The form is too small for an application.
+    pub weak: bool,
+    /// Fields behind a closed section, by the text of the button that opens it.
+    pub sections: Vec<(String, Vec<ScannedField>)>,
+    /// The options a closed dropdown shows when opened, by selector.
+    pub dropdowns: Vec<(String, Vec<String>)>,
 }
 
 impl FakePage {
@@ -108,6 +119,12 @@ impl FakePage {
             steps_total: None,
             reveal: vec![],
             rules: vec![],
+            elements: vec![],
+            frames: vec![],
+            leads: vec![],
+            weak: false,
+            sections: vec![],
+            dropdowns: vec![],
         }
     }
 }
@@ -141,6 +158,8 @@ struct World {
     /// The agent's pick and the button clicked, per Next (apply-agent-context B).
     step_picks: Vec<Option<String>>,
     step_clicked: Vec<String>,
+    /// What the navigator pressed on the page, by text.
+    acted: Vec<String>,
 }
 
 /// The test's view of, and hand on, the fake browser.
@@ -261,6 +280,11 @@ impl FakeControl {
     }
 
     /// The scripts run, in order: "scan", "fill", "probe" or "submit".
+    /// What the navigator pressed, in order.
+    pub fn acted(&self) -> Vec<String> {
+        self.w().acted.clone()
+    }
+
     pub fn evals(&self) -> Vec<&'static str> {
         self.w().evals.clone()
     }
@@ -380,7 +404,7 @@ impl FakeDriver {
         let w = self.ctl.w();
         let page = w.current.map(|i| &w.pages[i]);
         match page {
-            Some(p) if p.markers && !w.confirmation && w.url == p.url => json!({ "found": true, "fields": p.fields, "page_text": p.page_text }),
+            Some(p) if p.markers && !w.confirmation && w.url == p.url => json!({ "found": true, "fields": p.fields, "page_text": p.page_text, "collapsed": p.sections.len() }),
             _ => json!({ "found": false, "fields": [] }),
         }
     }
@@ -398,11 +422,12 @@ impl FakeDriver {
         if self.ctl.w().failing_fills.contains(&selector) {
             return Ok(json!({ "ok": false, "value": "", "error": "not_fillable" }));
         }
+        let dropdowns = { let w = self.ctl.w(); w.current.map(|i| w.pages[i].dropdowns.clone()).unwrap_or_default() };
         let r = self.ctl.field_mut(&selector, |f| {
             let ok = match f.control {
                 c if c.is_text() => true,
                 Control::Date => value.len() == 10 && value.as_bytes()[4] == b'-' && value.as_bytes()[7] == b'-',
-                Control::Select | Control::Radio | Control::Combobox => f.options.as_ref().is_some_and(|o| o.iter().any(|o| o.value == value)),
+                Control::Select | Control::Radio | Control::Combobox => f.options.as_ref().is_some_and(|o| o.iter().any(|o| o.value == value)) || dropdowns.iter().any(|(s, o)| *s == selector && o.contains(&value)),
                 Control::Checkbox => value == "true" || value == "false",
                 _ => false,
             };
@@ -471,7 +496,45 @@ impl FakeDriver {
             // probe.js's candidates: never a final submit or a back/cancel/save-for-later button.
             "buttons": page.filter(|p| on_page && p.markers && !p.steps.is_empty() && !w.confirmation).map(|p| Self::buttons(p).into_iter().filter(|b| !guarded(b)).collect::<Vec<_>>()).unwrap_or_default(),
             "steps_total": page.and_then(|p| p.steps_total),
+            "weak": flag(|p| p.weak),
         })
+    }
+
+    /// js::OBSERVE: the page's elements, and a button per closed section.
+    fn observe(&self) -> Value {
+        let w = self.ctl.w();
+        let Some(p) = w.current.map(|i| &w.pages[i]) else { return json!({ "url": w.url, "host": host_of(&w.url) }) };
+        let closed = p.sections.iter().map(|(t, _)| Element { selector: format!("#open-{t}"), text: t.clone(), kind: "button".into(), region: "form".into(), here: true, hides: true, in_form: true, ..Default::default() });
+        let elements: Vec<Element> = p.elements.iter().cloned().chain(closed).collect();
+        json!({ "url": w.url, "host": host_of(&w.url), "title": p.title, "heading": p.title, "text": p.page_text, "elements": elements, "frames": p.frames })
+    }
+
+    /// js::ACT: a section opens, or a button leads to its page.
+    fn act(&self, arg: &Value) -> Value {
+        let mut w = self.ctl.w();
+        if arg["expected_host"].as_str().is_some_and(|h| h != host_of(&w.url)) {
+            return json!({ "ok": false, "error": "off_host" });
+        }
+        let text = arg["text"].as_str().unwrap_or("").to_string();
+        let Some(i) = w.current else { return json!({ "ok": false, "error": "not_found" }) };
+        w.acted.push(text.clone());
+        if let Some(at) = w.pages[i].sections.iter().position(|(t, _)| *t == text) {
+            let (_, fields) = w.pages[i].sections.remove(at);
+            w.pages[i].fields.extend(fields);
+            return json!({ "ok": true, "opened": null });
+        }
+        if let Some((_, to)) = w.pages[i].leads.iter().find(|(t, _)| *t == text).cloned() {
+            w.current = w.pages.iter().position(|p| p.url == to);
+            w.url = to;
+        }
+        json!({ "ok": true, "opened": null })
+    }
+
+    /// js::OPTIONS.
+    fn options(&self, arg: &Value) -> Value {
+        let w = self.ctl.w();
+        let found = w.current.and_then(|i| w.pages[i].dropdowns.iter().find(|(s, _)| arg["selector"] == json!(s)).map(|(_, o)| o.clone()));
+        json!({ "options": found })
     }
 
     /// js::STEP: Next shows the following page; never on the last page.
@@ -587,8 +650,14 @@ impl Driver for FakeDriver {
             "submit"
         } else if script == js::STEP {
             "step"
+        } else if script == js::OBSERVE {
+            "observe"
+        } else if script == js::ACT {
+            "act"
+        } else if script == js::OPTIONS {
+            "options"
         } else {
-            return Err(DriverError::Protocol("the fake browser runs only the five page scripts".into()));
+            return Err(DriverError::Protocol("the fake browser runs only the known page scripts".into()));
         };
         self.ctl.w().evals.push(kind);
         {
@@ -609,6 +678,9 @@ impl Driver for FakeDriver {
             "fill" => self.fill(arg, deadline),
             "probe" => Ok(self.probe()),
             "step" => Ok(self.step(arg)),
+            "observe" => Ok(self.observe()),
+            "act" => Ok(self.act(arg)),
+            "options" => Ok(self.options(arg)),
             _ => Ok(self.submit(arg)),
         }
     }

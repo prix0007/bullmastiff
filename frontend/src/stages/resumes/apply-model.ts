@@ -80,6 +80,16 @@ export function claudeStatus(s: Pick<ApplySnapshot, 'claude'>): { text: string; 
   };
 }
 
+/** How the app got to the form, when the listing itself wasn't it: one line and the steps. */
+export function trailText(s: Pick<ApplySnapshot, 'trail'>): { text: string; tip: string } | null {
+  const t = s.trail ?? [];
+  if (!t.length) return null;
+  return {
+    text: `Found the form in ${t.length} step${t.length === 1 ? '' : 's'}`,
+    tip: t.map((x, i) => `${i + 1}. ${x.text}${x.why ? ` (Claude: ${x.why})` : ''}`).join(' · '),
+  };
+}
+
 export const GROUP_LABEL: Readonly<Record<FieldGroup, string>> = {
   about: 'About you',
   links: 'Links',

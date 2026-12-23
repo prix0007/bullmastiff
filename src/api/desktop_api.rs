@@ -5,7 +5,8 @@
 //!   when the server next opens the folder: the desktop app restarts its server by itself (through
 //!   [`set_restart_hook`]); `resume serve` answers `restart: "manual"`.
 //! - `GET /api/diagnostics/report`: Diagnostics → Copy report ([`crate::core::crash::report`]).
-//! - `POST /api/desktop/pick-folder`, `/pick-file`, `GET`/`PUT /api/desktop/autostart`: answered
+//! - `POST /api/desktop/pick-folder`, `/pick-file`, `/reveal-download`, `GET`/`PUT
+//!   /api/desktop/autostart`, `GET`/`PUT /api/desktop/update` and its `/check` and `/install`: answered
 //!   by the desktop shell through [`set_bridge`], so the HUD page never gets native IPC. Without
 //!   the shell (a browser build) they are 404 and the HUD falls back to a path field or a file input.
 
@@ -25,6 +26,9 @@ use std::sync::{Arc, RwLock};
 /// A native picker's answer: the chosen path, or None when cancelled.
 pub type Pick = Pin<Box<dyn Future<Output = Option<PathBuf>> + Send>>;
 
+/// The answer to "Restart to update": why not, in words for the user.
+pub type Install = Pin<Box<dyn Future<Output = Result<(), String>> + Send>>;
+
 /// What the desktop shell does for the HUD.
 pub trait DesktopBridge: Send + Sync {
     fn pick_folder(&self, title: Option<String>) -> Pick;
@@ -34,6 +38,16 @@ pub trait DesktopBridge: Send + Sync {
     fn autostart(&self) -> anyhow::Result<bool>;
     /// Turn Open at login on or off; answers the new state.
     fn set_autostart(&self, on: bool) -> anyhow::Result<bool>;
+    /// Show the newest downloaded file in Finder. The page never names a path.
+    fn reveal_download(&self) -> anyhow::Result<()>;
+    /// `{state, current, version, percent, auto, error}`.
+    fn update_status(&self) -> Value;
+    /// Turn automatic updates on or off.
+    fn set_auto_update(&self, on: bool) -> anyhow::Result<()>;
+    /// Look for an update in the background.
+    fn check_update(&self);
+    /// Install the downloaded update and restart the app.
+    fn install_update(&self) -> Install;
 }
 
 /// Restarts the server (the desktop app's; after a staged restore).
@@ -65,6 +79,10 @@ pub fn routes() -> Router<AppState> {
         .route("/api/desktop/pick-folder", post(pick_folder))
         .route("/api/desktop/pick-file", post(pick_file))
         .route("/api/desktop/autostart", get(autostart).put(set_autostart))
+        .route("/api/desktop/reveal-download", post(reveal_download))
+        .route("/api/desktop/update", get(update_status).put(set_auto_update))
+        .route("/api/desktop/update/check", post(check_update))
+        .route("/api/desktop/update/install", post(install_update))
 }
 
 fn data_dir(st: &AppState) -> ApiResult<PathBuf> {
@@ -173,4 +191,36 @@ async fn set_autostart(Json(t): Json<Toggle>) -> ApiResult<Json<Value>> {
         .map_err(internal)?
         .map_err(|e| internal(format!("Couldn't change Open at login: {e:#}")))?;
     Ok(Json(json!({ "enabled": on })))
+}
+
+/// An empty JSON object: required, so a CORS-simple POST does nothing.
+#[derive(Deserialize)]
+struct Empty {}
+
+async fn reveal_download(Json(_): Json<Empty>) -> ApiResult<Json<Value>> {
+    let b = bridge()?;
+    tokio::task::spawn_blocking(move || b.reveal_download()).await.map_err(internal)?.map_err(|e| ApiError(StatusCode::NOT_FOUND, format!("{e:#}")))?;
+    Ok(Json(json!({ "ok": true })))
+}
+
+async fn update_status() -> ApiResult<Json<Value>> {
+    Ok(Json(bridge()?.update_status()))
+}
+
+async fn set_auto_update(Json(t): Json<Toggle>) -> ApiResult<Json<Value>> {
+    let b = bridge()?;
+    b.set_auto_update(t.enabled).map_err(|e| internal(format!("Couldn't change automatic updates: {e:#}")))?;
+    Ok(Json(b.update_status()))
+}
+
+async fn check_update(Json(_): Json<Empty>) -> ApiResult<Json<Value>> {
+    let b = bridge()?;
+    b.check_update();
+    Ok(Json(b.update_status()))
+}
+
+async fn install_update(Json(_): Json<Empty>) -> ApiResult<Json<Value>> {
+    let b = bridge()?;
+    b.install_update().await.map_err(|m| ApiError(StatusCode::CONFLICT, m))?;
+    Ok(Json(json!({ "ok": true })))
 }

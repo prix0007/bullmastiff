@@ -157,6 +157,12 @@ impl<'a> ApplyAttempts<'a> {
         Ok(())
     }
 
+    /// The application goes on at another address (the job board a company page links to).
+    pub fn set_target(&self, id: &str, ats: &str, host: &str) -> Result<()> {
+        self.conn.execute("UPDATE apply_attempts SET ats = ?2, target_host = ?3 WHERE id = ?1", params![id, ats, host])?;
+        Ok(())
+    }
+
     pub fn set_field_summary(&self, id: &str, s: &FieldSummary) -> Result<()> {
         s.check()?;
         self.conn.execute("UPDATE apply_attempts SET field_summary = ?2 WHERE id = ?1", params![id, serde_json::to_string(s)?])?;

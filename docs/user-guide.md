@@ -12,7 +12,9 @@ This guide walks through every stage of the HUD, then the CLI and the MCP server
 2. Open it. Setup takes about three minutes; [First run](#first-run) describes it.
 3. Moving from another computer? Choose **Restore a backup** on the first screen and pick the file made with **Export my data**. Then reconnect Gmail and Claude: passwords and keys are never in an export.
 
-**Updating.** The app doesn't update itself yet. When a newer version is on the [Releases](https://github.com/prix0007/bullmastiff/releases) page: export your data first (Settings → Privacy & data → **Export my data**), quit Bullmastiff, open the new DMG and drag the app into **Applications**, choosing **Replace**. Your data stays where it is.
+**Updating.** The app updates itself. Every few hours it asks GitHub whether there is a newer version, downloads it, and says "ready" when you can use it: press **Restart to update**, or just quit, and the next launch is the new version. Only a version signed by the developer is installed. **Settings → This Mac → Updates** shows your version, checks now, and turns this off. Your data stays where it is.
+
+Version 0.1.0 can't do this yet. To leave it: quit Bullmastiff, open the newest DMG from [Releases](https://github.com/prix0007/bullmastiff/releases) and drag the app into **Applications**, choosing **Replace**.
 
 The installed app keeps its data in `~/Library/Application Support/app.bullmastiff.desktop`. Closing the window leaves it in the menu bar; quit it with `⌘Q`.
 
@@ -183,7 +185,7 @@ Everything Bullmastiff wrote for you is in one place: **Resumes → Documents** 
 ### Auto-apply to a listing
 
 Each mission card and the open mission's header have an **Apply** menu:
-- **Auto-apply on Greenhouse / Lever / Ashby / Workable** when the mission was built from a listing on one of those four sites. Otherwise the item says why ("needs a job link", "not available for this site", "Brave isn't installed", "already sent on <date>", "another application is in progress").
+- **Auto-apply on Greenhouse / Lever / Ashby / Workable**, or **on this site** for another company's careers page. When it can't, the item says why ("needs a job link", "not available for this site", "Brave isn't installed", "already sent on <date>", "another application is in progress").
 - **Open listing** opens the job page in your usual browser.
 - **Copy application details** works for any site: your name, email, phone, location, links, current role, the resume, an approved cover letter and approved answers, each with **Copy**, plus **Copy all**. Drafts are not offered ("approve it in Generate first"). Below them, the mission's auto-apply history with its confirmation screenshots.
 
@@ -192,13 +194,17 @@ Each mission card and the open mission's header have an **Apply** menu:
 - **Draft answer: review it:** a draft from your profile, filled so you can see it; press **Use this answer** or **Edit** it.
 - **Needs you:** a question only you can answer (notice period, "Do you have 5+ years of …?", a consent box). **Edit** it right in the card; for the eligibility and pay questions, tick **Save for next time in Preferences**. Self-identification questions get one click: **Decline to self-identify**.
 
+**Finding the form.** When the link opens a job description instead of a form, auto-apply looks for the way there, as you would: it presses **Apply**, picks **Apply manually** over importing a profile, continues as a guest, or opens the job board's form that the page embeds or links to. When it isn't obvious which button leads on, the connected Claude picks one and says why; it sees the page's text and buttons, nothing about you. The card then says "Found the form in 2 steps", with the steps in its tip. It never presses anything that sends, signs in, agrees, pays or applies with another service, and it follows links only to the employer's own site or one of the four job boards. It does this only before anything is filled in.
+
+On the form it also opens closed sections, reads the choices of custom dropdowns, and fills text boxes, radio buttons and switches that a site built itself.
+
 **Submit.** The footer asks "Submit this application to <Company> on <ATS>?" with **Cancel** and **Submit application to <Company>**. Nothing is sent until you press it, and it stays unavailable while a field still needs you (pressing it takes you to that field). Before it clicks, the app checks the form again: if you changed a value in Brave, the card shows it and asks you to press Submit again. If the site asks for changes (an invalid phone, say), they show on their fields; fix them and Submit again (at least 10 seconds later). On success the card shows "Application sent to <Company>", a screenshot of the confirmation page, and the mission is marked **Applied**.
 
 **Handed to you.** CAPTCHAs, sign-ins, verification codes, bot checks, a part of the form the app doesn't recognise, or a page outside the job site stop the filling: Brave comes to the front with a message, and **Continue** re-checks when you are done. If you send the form yourself in Brave, the card says "You sent it in Brave" and asks **Mark as Applied?** (**Not now** leaves the status as it is).
 
 **Never twice by accident.** After the app pressed Submit for a mission (even when no confirmation came back), or after you sent it in Brave, starting auto-apply again first warns "You may have already applied to <Company> on <date>." and starts only on **Apply again anyway**.
 
-**What it never does:** submit without your click, solve or get around a CAPTCHA or bot check, sign in for you, pick an answer to a qualification or yes/no question for you, guess self-identification, invent anything (every free-text answer is checked against your profile), send data to any site but the listing's, or apply to more than one listing at a time. Closing the card (× or Esc) doesn't stop it: the **Activity** dock shows an Auto-apply row with its state, elapsed time and Cancel, and reopens the card.
+**What it never does:** submit without your click, solve or get around a CAPTCHA or bot check, sign in for you, pick an answer to a qualification or yes/no question for you, guess self-identification, invent anything (every free-text answer is checked against your profile), send data to any site but the one with the form, or apply to more than one listing at a time. Closing the card (× or Esc) doesn't stop it: the **Activity** dock shows an Auto-apply row with its state, elapsed time and Cancel, and reopens the card.
 
 ## Pipeline
 

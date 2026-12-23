@@ -1,6 +1,6 @@
 [package]
 name = "bullmastiff-desktop"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Bullmastiff for macOS: the HUD server in-process, in a Tauri v2 window"
 # PLACEHOLDER until the owner's license decision (desktop-oss-release 2.1); matches ../Cargo.toml.
