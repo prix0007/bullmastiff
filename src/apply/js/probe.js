@@ -53,6 +53,8 @@ function (arg) {
   // apply-agent A6: on a multi-step form, a Next button with no final submit means "more pages".
   let next = false;
   let final_submit = false;
+  // Two boxes and no file or long answer: more likely a newsletter or search form than an application.
+  let weak = false;
   // apply-agent-context B: the buttons that may move to the next page (never a final submit or a
   // back/cancel/save-for-later one), for the agent to pick from; "Step 2 of 3" when the page says so.
   let buttons = [];
@@ -62,6 +64,8 @@ function (arg) {
     const count = (r) => r.querySelectorAll('input:not([type=hidden]), select, textarea').length;
     const roots = Array.from(document.querySelectorAll(arg.form_selector || 'form')).filter(visible).sort((a, b) => count(b) - count(a));
     const root = roots[0] || document.body;
+    weak = Array.from(root.querySelectorAll('input:not([type=hidden]):not([type=submit]):not([type=button]), select, [role=radiogroup], button[aria-haspopup=listbox]')).filter(visible).length <= 2
+      && !root.querySelector('input[type=file], textarea, [contenteditable="true"]');
     const nx = new RegExp(arg.step.next, 'i');
     const fin = new RegExp(arg.step.final, 'i');
     const label = (b) => ((b.innerText || b.value || b.getAttribute('aria-label') || '') + '').replace(/\s+/g, ' ').trim();
@@ -81,7 +85,7 @@ function (arg) {
   // A9: a sign-up or sign-in page without the application form is a login wall.
   const signUp = !page && /\b(create (an )?account|sign up|register|sign in|log in)\b/i.test(Array.from(document.querySelectorAll('h1, h2, legend')).map((h) => h.innerText || '').join(' '));
   return {
-    url: location.href, host: location.host, title: document.title.slice(0, 200), next, final_submit, buttons, steps_total,
+    url: location.href, host: location.host, title: document.title.slice(0, 200), next, final_submit, buttons, steps_total, weak,
     ready: document.readyState === 'complete',
     page,
     // A text marker ("thank you for applying") may also be in the job description: it confirms

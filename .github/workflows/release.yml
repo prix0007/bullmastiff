@@ -129,25 +129,7 @@ jobs:
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           APPLE_NOTARY_PROFILE: release-notary
           APPLE_NOTARY_KEYCHAIN: ${{ env.RELEASE_KEYCHAIN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: scripts/build-desktop.sh --arch universal --skip-frontend --release-config
-
-      - name: Updater manifest (latest.json)
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -eu
-          dist=target/desktop-dist
-          tarball="Bullmastiff_${VERSION}_universal.app.tar.gz"
-          mv "$dist/Bullmastiff.app.tar.gz" "$dist/$tarball"
-          mv "$dist/Bullmastiff.app.tar.gz.sig" "$dist/$tarball.sig"
-          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${tarball}"
-          sig=$(cat "$dist/$tarball.sig")
-          jq -n --arg v "$VERSION" --arg url "$url" --arg sig "$sig" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            '{version: $v, notes: "See the release notes.", pub_date: $date,
-              platforms: {"darwin-aarch64": {signature: $sig, url: $url}, "darwin-x86_64": {signature: $sig, url: $url}}}' \
-            > "$dist/latest.json"
 
       - name: CLI archive (universal, signed)
         env:
@@ -164,6 +146,20 @@ jobs:
           (cd "$out" && /usr/bin/ditto -c -k resume resume.zip)
           xcrun notarytool submit "$out/resume.zip" --keychain-profile release-notary --keychain "$RELEASE_KEYCHAIN" --wait
           tar -czf "target/desktop-dist/resume-${VERSION}-universal-apple-darwin.tar.gz" -C "$out" resume
+
+      # After every build step, so the updater key is never in reach of a dependency's build script.
+      - name: Sign the update and write latest.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: scripts/sign-update.sh target/desktop-dist "$VERSION" "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
+
+      # The app bundles Tectonic, which contains GPL code: its source goes with every release.
+      - name: Tectonic's source
+        run: |
+          curl -fsSL 'https://github.com/tectonic-typesetting/tectonic/archive/refs/tags/tectonic%400.17.0.tar.gz' -o target/desktop-dist/tectonic-0.17.0-source.tar.gz
+          echo "30adda98f67dd5389844f6023adeeb54b5475c17a54b777900644468fbc9765d  target/desktop-dist/tectonic-0.17.0-source.tar.gz" | shasum -a 256 -c -
 
       - name: SHA256SUMS over every artifact
         run: scripts/desktop-sums.sh target/desktop-dist

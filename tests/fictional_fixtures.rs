@@ -139,22 +139,3 @@ fn mail_fixtures_come_from_vendor_hosts_or_example_domains() {
     let spec = read("e2e/pipeline-ack-flow.spec.js");
     assert!(spec.contains("Quillfeather Labs"), "the e2e ack flow uses the fictional startup");
 }
-
-// ------------------------------------------------------------------ leftovers of the old fixture
-
-/// Runs the personal-data guard with extra token and phrase hashes, over `files` (all tracked
-/// files when empty). The old values are only named by their SHA-256, like the guard's own table.
-#[cfg(unix)]
-fn guard_with(tokens: &[&str], phrases: &[&str], files: &[String]) -> (bool, String) {
-    let mut cmd = std::process::Command::new("python3");
-    cmd.arg(root().join("scripts/check-personal-data.py")).arg("--repo").arg(root());
-    for h in tokens {
-        cmd.args(["--extra-hash", h]);
-    }
-    for h in phrases {
-        cmd.args(["--extra-phrase-hash", h]);
-    }
-    cmd.current_dir(root()).args(files);
-    let out = cmd.output().expect("python3 runs the guard script");
-    (out.status.success(), format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
-}

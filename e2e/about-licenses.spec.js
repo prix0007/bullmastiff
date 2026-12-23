@@ -17,7 +17,7 @@ test.describe('About and third-party notices', () => {
     await expect(about).toBeVisible();
     await expect(about.getByTestId('about-version')).toHaveText(/^\d+\.\d+\.\d+$/);
     await expect(about.getByTestId('about-license')).toHaveText('Apache-2.0');
-    await expect(about.getByTestId('about-source')).toContainText('Not public yet');
+    await expect(about.getByTestId('about-source')).toContainText('github.com/prix0007/bullmastiff');
     await expect(about.getByTestId('about-security')).toContainText('GitHub private vulnerability reporting');
     await expect(about.getByTestId('about-security')).not.toContainText('@');
     const link = about.getByRole('link', { name: /Third-party notices/ });

@@ -30,6 +30,7 @@ impl Provider for Fake {
             Purpose::Improve => improve(last(&req.messages)),
             Purpose::Assistant => Ok(assistant(req)?.0),
             Purpose::ApplyMap => apply_map(last(&req.messages)),
+            Purpose::ApplyNavigate => Ok(apply_navigate(last(&req.messages))),
             Purpose::MailAgent => mail_agent(last(&req.messages)),
             Purpose::MissionCompany if req.system == crate::mail::role::SYSTEM => Ok(mission_role(last(&req.messages))),
             Purpose::MissionCompany => Ok(mission_company(last(&req.messages))),
@@ -277,6 +278,18 @@ fn apply_map(prompt: &str) -> Result<Value> {
     // The Next button: the first listed that reads like one.
     let next = inside("next_buttons").lines().map(str::trim).find(|b| { let b = b.to_lowercase(); b.starts_with("next") || b.starts_with("continue") }).map(str::to_string);
     Ok(json!({ "fields": items, "next": { "button": next, "why": null } }))
+}
+
+/// The navigator's script: the first listed element that speaks of the application, else stop.
+fn apply_navigate(prompt: &str) -> Value {
+    let pick = prompt.lines().filter_map(|l| l.strip_prefix("[id:")?.split_once("] ")).find(|(_, rest)| {
+        let l = rest.to_lowercase();
+        ["application", "apply", "join us", "candidate"].iter().any(|w| l.contains(w))
+    });
+    match pick {
+        Some((id, _)) => json!({ "action": "press", "id": id, "confidence": 0.9, "why": "It leads to the application form." }),
+        None => json!({ "action": "stop", "id": null, "confidence": 0.9, "why": "Nothing here leads to an application form." }),
+    }
 }
 
 fn last(messages: &[ChatMsg]) -> &str {

@@ -12,7 +12,7 @@ import { formatElapsed } from '../../lib/time';
 import { toasts } from '../../lib/toast';
 import { sandbox } from '../../tutorials/sandbox';
 import { tutorialSignal } from '../../tutorials/signals';
-import { canAcceptDraft, chipLabel, chipTone, claudeStatus, cooldownLeft, fieldMarks, groupFields, isBlocked, isEditable, pagesText, progressSteps, reapplyText, sessionLive, shortDate, submitReason, summaryText } from './apply-model';
+import { canAcceptDraft, chipLabel, chipTone, claudeStatus, cooldownLeft, fieldMarks, groupFields, isBlocked, isEditable, pagesText, trailText, progressSteps, reapplyText, sessionLive, shortDate, submitReason, summaryText } from './apply-model';
 import '../../components/hud-chip';
 import '../../components/hud-drawer';
 import '../../components/hud-error';
@@ -1186,8 +1186,10 @@ export class HudApplyCard extends LitElement {
   private renderClaude(s: ApplySnapshot) {
     const c = claudeStatus(s);
     const pages = pagesText(s);
-    if (!c && !pages && !s.fill_all) return nothing;
+    const way = trailText(s);
+    if (!c && !pages && !way && !s.fill_all) return nothing;
     return html`<p class="claude-line" data-testid="apply-claude-status">
+      ${way ? html`<span data-testid="apply-trail">${way.text}<hud-info-tip label="How it found the form" text=${way.tip}></hud-info-tip></span>` : nothing}
       ${c ? html`<span class=${s.claude?.failed ? 'warn' : 'info'}><sl-icon name="stars" aria-hidden="true"></sl-icon>${c.text}<hud-info-tip label="About Claude's part" text=${c.tip}></hud-info-tip></span>` : nothing}
       ${pages
         ? html`<span data-testid="apply-pages">${pages}<hud-info-tip label="About earlier pages" text=${`Fields from earlier pages are already in the form and can't be changed here. Go back in ${browserName()} to change them.`}></hud-info-tip></span>`

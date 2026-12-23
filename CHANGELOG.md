@@ -11,6 +11,24 @@ The version lives in `Cargo.toml`; `desktop/Cargo.toml`, `frontend/package.json`
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Added
+
+- The Mac app updates itself: it checks every few hours, downloads a signed update in the background,
+  and installs it when you restart or quit. Settings → This Mac → Updates shows the version, checks
+  now, and turns it off. Version 0.1.0 needs one last update by hand.
+- Auto-apply finds its way from a job listing to the form: it presses Apply, chooses "Apply manually",
+  continues as a guest, or opens the job board's form a company page embeds. Claude picks when the way
+  isn't obvious. It never presses anything that sends, signs in or agrees.
+- Auto-apply opens closed sections and fills custom dropdowns, radio buttons, switches, rich-text boxes
+  and forms built without a form element.
+
+### Fixed
+
+- Downloads in the Mac app now say so: a message names the file and offers Show in Finder, and a failed
+  download is reported. Before, nothing showed.
+
 ## [0.1.0] - 2026-12-23
 
 The first public release (macOS).

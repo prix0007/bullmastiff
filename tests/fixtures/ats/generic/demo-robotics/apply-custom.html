@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apply - Demo Robotics careers</title>
+<!-- FICTIONAL fixture page for the auto-apply tests (openspec add-auto-apply D29). No external resources. -->
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--muted:#5f6368;--line:#dadce0;--accent:#1a73e8;--err:#c5221f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+.brand{font-weight:700;color:var(--accent)}
+.row{margin:16px 0}.row label,.row legend{display:block;font-weight:600;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=password],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit}
+textarea{min-height:96px}fieldset{border:0;padding:0;margin:0}
+.select__control{position:relative}.select__menu{border:1px solid var(--line);border-radius:6px;margin-top:4px;background:#fff}
+.select__option{padding:6px 10px;cursor:pointer}.select__option:hover{background:#e8f0fe}
+.actions{display:flex;gap:12px;margin-top:24px}
+button{font:inherit;padding:10px 20px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}
+
+[contenteditable]{border:1px solid var(--line);border-radius:6px;min-height:80px;padding:8px}[role=radio],[role=switch]{cursor:pointer;margin-right:12px}[aria-checked=true]{outline:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Reporting Analyst</h1>
+<form id="apply-form" data-fixture-form method="post" action="/ats/generic/demo-robotics/apply/submit" enctype="multipart/form-data">
+<div class="row"><label for="full_name">Full name *</label><input type="text" id="full_name" name="full_name" required></div>
+<div class="row"><label for="email">Email address *</label><input type="email" id="email" name="email" required></div>
+<div class="row"><label for="resume">Resume *</label><input type="file" id="resume" name="resume" accept=".pdf" required></div>
+
+<div class="row"><div id="why-label">What do you enjoy building? *</div><div contenteditable="true" role="textbox" aria-multiline="true" aria-required="true" aria-labelledby="why-label" data-into="enjoy"></div></div>
+<div class="row"><label id="source-label">How did you hear about us? *</label><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-required="true" id="source">Select one</button></div>
+<div class="row"><label for="notice">Preferred office</label><div class="select__control"><span class="select__single-value" id="office-value"></span><input type="text" id="office" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" aria-label="Preferred office"></div></div>
+<div class="row"><div id="visa-label">Do you need visa sponsorship? *</div><div role="radiogroup" aria-required="true" aria-labelledby="visa-label" data-into="visa"><span role="radio" tabindex="0" aria-checked="false">Yes</span><span role="radio" tabindex="0" aria-checked="false">No</span></div></div>
+<div class="row"><span role="switch" tabindex="0" aria-checked="false" aria-label="Keep my details for other jobs" data-into="keep">Keep my details for other jobs</span></div>
+<div class="row"><button type="button" aria-expanded="false" aria-controls="more">Contact details</button><div id="more" hidden><div class="row"><label for="phone">Phone *</label><input type="tel" id="phone" name="phone" required></div>
+</div></div>
+<input type="hidden" name="enjoy"><input type="hidden" name="source"><input type="hidden" name="office"><input type="hidden" name="visa"><input type="hidden" name="keep">
+<div class="actions"><button type="submit" class="primary">Submit application</button></div>
+</form>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('apply-form');
+  function into(n, v) { form.querySelector('input[type=hidden][name="' + n + '"]').value = v; }
+  function list(anchor, items, pick) {
+    var old = document.getElementById('portal'); if (old) { old.remove(); if (old.owner === anchor) return; }
+    var ul = document.createElement('div'); ul.id = 'portal'; ul.owner = anchor; ul.setAttribute('role', 'listbox');
+    items.forEach(function (t) { var o = document.createElement('div'); o.setAttribute('role', 'option'); o.textContent = t; o.addEventListener('click', function () { pick(t); ul.remove(); anchor.setAttribute('aria-expanded', 'false'); }); ul.appendChild(o); });
+    document.body.appendChild(ul); anchor.setAttribute('aria-expanded', 'true');
+  }
+  document.addEventListener('keydown', function (e) { var p = document.getElementById('portal'); if (e.key === 'Escape' && p) { p.owner.setAttribute('aria-expanded', 'false'); p.remove(); } });
+  var rich = form.querySelector('[contenteditable]'); rich.addEventListener('input', function () { into('enjoy', rich.innerText); });
+  var source = document.getElementById('source'); source.addEventListener('click', function () { list(source, ['Job board', 'Referral', 'Event'], function (t) { source.textContent = t; into('source', t); }); });
+  var office = document.getElementById('office'), offices = ['Springfield', 'Remote'];
+  office.parentElement.addEventListener('mousedown', function () { if (!document.getElementById('portal')) list(office, offices, function (t) { office.value = ''; document.getElementById('office-value').textContent = t; into('office', t); }); });
+  form.querySelectorAll('[role=radio]').forEach(function (r) { r.addEventListener('click', function () { form.querySelectorAll('[role=radio]').forEach(function (x) { x.setAttribute('aria-checked', String(x === r)); }); into('visa', r.textContent); }); });
+  var keep = form.querySelector('[role=switch]'); keep.addEventListener('click', function () { var on = keep.getAttribute('aria-checked') !== 'true'; keep.setAttribute('aria-checked', String(on)); into('keep', String(on)); });
+  var more = form.querySelector('[aria-controls=more]'); more.addEventListener('click', function () { var p = document.getElementById('more'); p.hidden = !p.hidden; more.setAttribute('aria-expanded', String(!p.hidden)); });
+})();
+</script>
+<script>
+/* TEST ONLY: the E2E "user's hand" (e2e/fixture-server.py, POST /ats/_hand). Playwright cannot reach
+   the auto-apply Brave window, so a spec queues what a person would do there (complete the CAPTCHA,
+   sign in, change a value, submit by hand, follow a link) and this fixture page does it. It runs only
+   when the fixture server serves the page over http, never from disk. Real ATS pages have nothing like it. */
+(function () {
+  if (location.protocol !== 'http:') return;
+  function appForm() { return document.querySelector('form[data-fixture-form]') || document.querySelector('form'); }
+  function byName(n) { return document.getElementsByName(n)[0] || null; }
+  function setValue(el, v) {
+    var proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, v);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function act(a) {
+    var f = appForm();
+    if (a.action === 'clear_captcha') {
+      document.querySelectorAll('.g-recaptcha').forEach(function (el) { el.remove(); });
+      var t = document.createElement('input');
+      t.type = 'hidden'; t.name = 'g-recaptcha-response'; t.value = 'fixture-token';
+      (f || document.body).appendChild(t);
+    } else if (a.action === 'sign_in') {
+      var u = byName('username'), p = byName('password');
+      if (u) u.value = 'jordan.sample@example.com';
+      if (p) p.value = 'fixture-password';
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'set') {
+      var el = byName(a.name);
+      if (el) setValue(el, a.value);
+    } else if (a.action === 'submit') {
+      // A person pressing the site's own button, required fields or not: no constraint validation.
+      if (f) HTMLFormElement.prototype.submit.call(f);
+    } else if (a.action === 'navigate') {
+      location.href = a.to;
+    }
+  }
+  function poll() {
+    fetch('/ats/_hand?path=' + encodeURIComponent(location.pathname), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (a) { if (a && a.action) act(a); setTimeout(poll, 400); })
+      .catch(function () { setTimeout(poll, 2000); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

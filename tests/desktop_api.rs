@@ -148,6 +148,24 @@ impl DesktopBridge for FakeBridge {
         self.login.store(on, Ordering::SeqCst);
         Ok(on)
     }
+    fn reveal_download(&self) -> anyhow::Result<()> {
+        if self.cancel {
+            anyhow::bail!("The file isn't in Downloads any more.")
+        }
+        Ok(())
+    }
+    fn update_status(&self) -> Value {
+        json!({ "state": "ready", "current": "0.1.0", "version": "0.2.0", "percent": null, "auto": self.login.load(Ordering::SeqCst), "error": null })
+    }
+    fn set_auto_update(&self, on: bool) -> anyhow::Result<()> {
+        self.login.store(on, Ordering::SeqCst);
+        Ok(())
+    }
+    fn check_update(&self) {}
+    fn install_update(&self) -> desktop_api::Install {
+        let busy = self.cancel;
+        Box::pin(async move { if busy { Err("An application is being filled.".into()) } else { Ok(()) } })
+    }
 }
 
 #[tokio::test]
@@ -155,7 +173,7 @@ async fn the_native_bridge_is_404_in_a_browser_and_answers_in_the_app() {
     let d = tempfile::tempdir().unwrap();
     let a = app(d.path());
     desktop_api::set_bridge(None);
-    for (m, uri) in [(Method::POST, "/api/desktop/pick-folder"), (Method::POST, "/api/desktop/pick-file"), (Method::GET, "/api/desktop/autostart")] {
+    for (m, uri) in [(Method::POST, "/api/desktop/pick-folder"), (Method::POST, "/api/desktop/pick-file"), (Method::GET, "/api/desktop/autostart"), (Method::GET, "/api/desktop/update"), (Method::POST, "/api/desktop/update/install")] {
         let (s, _) = call(&a, req(m, uri, Some(json!({})))).await;
         assert_eq!(s, StatusCode::NOT_FOUND, "{uri}");
     }
@@ -168,13 +186,28 @@ async fn the_native_bridge_is_404_in_a_browser_and_answers_in_the_app() {
     assert_eq!((s, v["enabled"].clone()), (StatusCode::OK, json!(false)));
     let (s, v) = call(&a, req(Method::PUT, "/api/desktop/autostart", Some(json!({ "enabled": true })))).await;
     assert_eq!((s, v["enabled"].clone()), (StatusCode::OK, json!(true)));
+    // Downloads and updates.
+    let (s, _) = call(&a, req(Method::POST, "/api/desktop/reveal-download", Some(json!({})))).await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, v) = call(&a, req(Method::PUT, "/api/desktop/update", Some(json!({ "enabled": false })))).await;
+    assert_eq!((s, v["auto"].clone()), (StatusCode::OK, json!(false)));
+    let (s, v) = call(&a, req(Method::GET, "/api/desktop/update", None)).await;
+    assert_eq!((s, v["state"].as_str(), v["version"].as_str()), (StatusCode::OK, Some("ready"), Some("0.2.0")));
+    for uri in ["/api/desktop/update/check", "/api/desktop/update/install"] {
+        assert_eq!(call(&a, req(Method::POST, uri, Some(json!({})))).await.0, StatusCode::OK, "{uri}");
+    }
     // A cancelled picker answers a null path.
     desktop_api::set_bridge(Some(Arc::new(FakeBridge { login: AtomicBool::new(false), cancel: true })));
     let (s, v) = call(&a, req(Method::POST, "/api/desktop/pick-folder", Some(json!({})))).await;
     assert_eq!((s, v["path"].clone()), (StatusCode::OK, Value::Null));
+    // Refusals say why.
+    let (s, v) = call(&a, req(Method::POST, "/api/desktop/update/install", Some(json!({})))).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+    assert!(v.to_string().contains("being filled"), "{v}");
+    assert_eq!(call(&a, req(Method::POST, "/api/desktop/reveal-download", Some(json!({})))).await.0, StatusCode::NOT_FOUND);
     // A CORS-simple request (no body, or a text/plain or form body) never opens a picker: like
     // every other mutating route, the pickers need an application/json body.
-    for uri in ["/api/desktop/pick-folder", "/api/desktop/pick-file"] {
+    for uri in ["/api/desktop/pick-folder", "/api/desktop/pick-file", "/api/desktop/reveal-download", "/api/desktop/update/check", "/api/desktop/update/install"] {
         let (s, _) = call(&a, req(Method::POST, uri, None)).await;
         assert_eq!(s, StatusCode::UNSUPPORTED_MEDIA_TYPE, "{uri} with no body");
         for ct in ["text/plain", "application/x-www-form-urlencoded"] {

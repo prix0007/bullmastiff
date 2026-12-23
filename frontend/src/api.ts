@@ -1799,6 +1799,8 @@ export interface ApplySnapshot {
   pages_done?: number;
   /** apply-agent-context: "Page 2 of ~3: filled 7, 2 need you" on a multi-step form. */
   page_line?: string | null;
+  /** How the app got from the listing to the form: what it pressed, and Claude's reason when Claude chose. */
+  trail?: Array<{ text: string; why: string | null }>;
 }
 
 export type OverrideAction = 'set' | 'accept_draft' | 'skip' | 'decline' | 'reload';

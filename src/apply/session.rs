@@ -19,7 +19,7 @@ use super::agent::{self, ClaudeMark};
 use super::defaults::{check_text, ApplyDefaults, EeoChoice, FillAll};
 use super::detect::{company_for, detect, DetectEnv};
 use super::driver::{Driver, DriverError, DriverFactory};
-use super::lease;
+use super::{lease, navigate};
 use super::fields::{
     self, classify, decline_option, eeo_default_key, guard, guard_note, yes_no_option, Control, CoverState, Docs, FieldGroup, FieldKey, FieldSource, FieldStatus, ResolveCtx,
     Resolved, ScannedField, SelectOption,
@@ -234,6 +234,9 @@ pub struct Snapshot {
     /// "Page 2 of ~3: filled 7, 2 need you" on a multi-step form (apply-agent-context B).
     #[serde(default)]
     pub page_line: Option<String>,
+    /// How the app got from the listing to the form ([`navigate`]).
+    #[serde(default)]
+    pub trail: Vec<navigate::TrailStep>,
 }
 
 /// One event (D27): never values, labels or URLs.
@@ -667,6 +670,7 @@ impl ApplyState {
             fill_all: false,
             pages_done: 0,
             page_line: None,
+            trail: vec![],
         };
         let (tx, rx) = mpsc::channel();
         let (events, _) = tokio::sync::broadcast::channel(CHANNEL);
@@ -872,6 +876,12 @@ fn audit_summary(s: &Snapshot) -> String {
     format!("Applied to {company} via {} ({}): {} fields: {}", s.ats_label, s.target_host, s.fields.len(), parts.join(", "))
 }
 
+/// Whether the page still shows what was written. A rich-text box keeps its own line breaks and
+/// spaces, so long answers compare by their words.
+fn same_value(c: Control, a: &str, b: &str) -> bool {
+    a == b || (c == Control::Textarea && a.split_whitespace().eq(b.split_whitespace()))
+}
+
 // ------------------------------------------------------------------ the runner
 
 /// A field as the runner tracks it.
@@ -921,6 +931,9 @@ struct Probe {
     /// "Step N of M" on the page.
     #[serde(default)]
     steps_total: Option<u32>,
+    /// Too small for an application form (a newsletter box, say).
+    #[serde(default)]
+    weak: bool,
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -1034,6 +1047,24 @@ struct Runner {
     plan_used: bool,
     /// Since when the page has been unreadable while waiting (Task C).
     unreadable_since: Option<Instant>,
+    /// The navigator: what was pressed ([`navigate::mark`]), the questions asked, and the last
+    /// list Claude was asked about (never twice about the same one).
+    nav_pressed: Vec<String>,
+    nav_asks: usize,
+    nav_seen: Vec<String>,
+    /// The options read by opening a dropdown, by (page, selector, label); None: none to read.
+    options: HashMap<(u32, String, String), Option<Vec<SelectOption>>>,
+    /// The form as last read has a closed section; the sections opened so far.
+    closed: bool,
+    sections: Vec<String>,
+}
+
+/// What one look for the way to the form came to.
+enum Way {
+    /// Something was pressed or opened: the page may be another one now.
+    Moved,
+    /// Nothing the app may press leads there, with Claude's reason when it gave one.
+    Nowhere(Option<String>),
 }
 
 impl Runner {
@@ -1089,6 +1120,12 @@ impl Runner {
             next_retry: false,
             plan_used: false,
             unreadable_since: None,
+            nav_pressed: vec![],
+            nav_asks: 0,
+            nav_seen: vec![],
+            options: HashMap::new(),
+            closed: false,
+            sections: vec![],
         }
     }
 
@@ -1296,8 +1333,30 @@ impl Runner {
             }
             Err(e) => return Err(e.into()),
         }
-        // Markers may appear late on client-rendered forms.
-        let until = Instant::now() + self.t().markers;
+        if self.find_form()? {
+            self.go(Ev::PageReady);
+            self.s.emit("state");
+        }
+        Ok(())
+    }
+
+    // -------------------------------------------------------------- the way to the form (navigate)
+
+    /// Nothing was filled in yet: the only time the navigator presses anything on the way.
+    fn untouched(&self) -> bool {
+        self.fields.is_empty() && self.done_fields.is_empty() && !self.submit_clicked
+    }
+
+    /// Wait for the application form, going there when the page isn't it: an "Apply" button, the
+    /// job board a company page embeds or links to, a way past a sign-in page. False when a
+    /// hand-off took over.
+    fn find_form(&mut self) -> Result<bool, Stop> {
+        let markers = self.t().markers;
+        // A client-rendered form gets this long to appear before anything is pressed.
+        let settle = (markers / 4).min(Duration::from_millis(2500));
+        let mut until = Instant::now() + markers;
+        let mut look = Instant::now() + settle;
+        let mut why: Option<String> = None;
         loop {
             // Task C: a page that is busy or navigating while it opens is waited out until the
             // markers deadline, then handed to the user (never `internal`).
@@ -1305,7 +1364,7 @@ impl Runner {
                 Ok(p) => p,
                 Err(Stop::Failed(code, _)) if UNREADABLE.contains(&code) => {
                     if Instant::now() >= until {
-                        return self.handoff("page_unreadable", None);
+                        return self.handoff("page_unreadable", None).map(|_| false);
                     }
                     self.idle_step(self.t().watch_every);
                     continue;
@@ -1315,19 +1374,243 @@ impl Runner {
             // While the page is still loading, a blank host is a moment, not a move (the check
             // stays strict before every fill and the click).
             let loading = !p.ready && p.host.is_empty();
-            if let Some(reason) = self.blocker_of(&p).filter(|_| !loading) {
-                return self.handoff(reason, None);
+            let mut moved = !loading && !p.confirmation && p.host != self.listing.target_host && self.follow_page(true)?;
+            if let Some(reason) = self.blocker_of(&p).filter(|_| !loading && !moved) {
+                moved = reason == "login" && self.past_sign_in()?;
+                if !moved {
+                    return self.handoff(reason, None).map(|_| false);
+                }
             }
-            if p.page && !loading {
-                self.go(Ev::PageReady);
-                self.s.emit("state");
-                return Ok(());
+            if !moved && !loading {
+                if p.page && (!p.weak || p.next) {
+                    return Ok(true);
+                }
+                if p.ready && Instant::now() >= look {
+                    match self.navigate(p.page)? {
+                        Way::Moved => moved = true,
+                        // A small form with no way onward is the form.
+                        Way::Nowhere(_) if p.page => return Ok(true),
+                        Way::Nowhere(w) => {
+                            why = w.or(why);
+                            look = Instant::now() + settle;
+                        }
+                    }
+                }
+            }
+            if moved {
+                // Twice as long: what opens is often a heavy app.
+                until = Instant::now() + markers * 2;
+                look = Instant::now() + settle;
+                continue;
             }
             if Instant::now() >= until {
-                return self.handoff("unknown_page", None);
+                if p.page {
+                    return Ok(true);
+                }
+                return self.handoff("unknown_page", why.as_deref()).map(|_| false);
             }
             self.idle_step(self.t().watch_every);
         }
+    }
+
+    /// What can be pressed on the page; None while it can't be read.
+    fn observe(&mut self) -> Result<Option<navigate::Observation>, Stop> {
+        let arg = json!({ "form_selector": self.adapter.form_selector() });
+        let deadline = Instant::now() + self.t().field_fill;
+        match self.drv().eval(js::OBSERVE, &arg, deadline) {
+            Ok(v) => Ok(serde_json::from_value(v).ok()),
+            Err(DriverError::Cancelled) => Err(Stop::Cancelled),
+            Err(DriverError::Closed) => Err(Stop::Closed),
+            Err(_) => Ok(None),
+        }
+    }
+
+    /// One look and at most one press. `small_form`: the page shows a form too small for an
+    /// application, whose own buttons are left alone.
+    fn navigate(&mut self, small_form: bool) -> Result<Way, Stop> {
+        if self.listing.ats != Ats::Generic || !self.untouched() || self.nav_pressed.len() >= navigate::MAX_PRESSES {
+            return Ok(Way::Nowhere(None));
+        }
+        let Some(o) = self.observe()? else { return Ok(Way::Nowhere(None)) };
+        // The company page embeds the job board's form: open the form itself.
+        if let Some(l) = o.frames.iter().find_map(|f| navigate::follow(&self.listing, f, &self.cfg.detect).filter(|l| l.ats != Ats::Generic)) {
+            self.nav_pressed.push(format!("link {}", l.apply_url));
+            self.retarget(l, true)?;
+            return Ok(Way::Moved);
+        }
+        let mut may = navigate::allowed(&o, &self.listing, &self.cfg.detect, &self.nav_pressed);
+        may.retain(|i| !(small_form && o.elements[*i].in_form));
+        match navigate::obvious(&o, &may) {
+            Some(i) => self.press(&o, i, None),
+            None => match self.ask_way(&o, &may)? {
+                Ok((i, why)) => self.press(&o, i, Some(why)),
+                Err(why) => Ok(Way::Nowhere(why)),
+            },
+        }
+    }
+
+    /// Claude picks among the allowed elements when the way isn't obvious.
+    fn ask_way(&mut self, o: &navigate::Observation, may: &[usize]) -> Result<Result<(usize, String), Option<String>>, Stop> {
+        let marks: Vec<String> = may.iter().map(|i| navigate::mark(o, &o.elements[*i])).collect();
+        if self.provider.is_none() || may.is_empty() || self.nav_asks >= navigate::MAX_ASKS || self.nav_seen == marks {
+            return Ok(Err(None));
+        }
+        self.nav_asks += 1;
+        self.nav_seen = marks;
+        let trail = self.s.snapshot().trail;
+        let req = navigate::build(o, may, self.job.role.as_deref().unwrap_or("not known"), self.job.company.as_deref().unwrap_or("not known"), &trail);
+        self.s.update(|s| s.step = "Asking Claude for the way to the form".into());
+        self.s.emit("progress");
+        let answer = self.ask_provider(req)?;
+        match answer.is_some() {
+            true => eprintln!("auto-apply: claude asked for the way to the form"),
+            false => eprintln!("auto-apply: claude asked for the way to the form (no answer)"),
+        }
+        self.s.update(|s| {
+            s.claude.calls += 1;
+            s.step = step_for(St::Opening).into();
+        });
+        Ok(answer.map_or(Err(None), |v| navigate::decide(&v, may)))
+    }
+
+    /// Press an allowed element: a link is opened by its checked address, anything else is clicked.
+    fn press(&mut self, o: &navigate::Observation, i: usize, why: Option<String>) -> Result<Way, Stop> {
+        let e = &o.elements[i];
+        self.nav_pressed.push(navigate::mark(o, e));
+        let target = match e.href.as_deref().filter(|_| !e.here) {
+            Some(h) => navigate::follow(&self.listing, h, &self.cfg.detect),
+            None => {
+                let arg = json!({ "expected_host": self.listing.target_host, "selector": e.selector, "text": e.text });
+                let deadline = Instant::now() + self.t().field_fill;
+                match self.drv().eval(js::ACT, &arg, deadline) {
+                    Ok(v) if v["ok"] != json!(true) => return Ok(Way::Nowhere(None)),
+                    // It would open a new window: that address, when the app may go there.
+                    Ok(v) => v["opened"].as_str().and_then(|u| navigate::follow(&self.listing, u, &self.cfg.detect)),
+                    Err(DriverError::Cancelled) => return Err(Stop::Cancelled),
+                    Err(DriverError::Closed) => return Err(Stop::Closed),
+                    // The press moved the page before the script could answer.
+                    Err(_) => None,
+                }
+            }
+        };
+        let n = self.nav_pressed.len();
+        eprintln!("auto-apply: pressed a way to the form ({n})");
+        self.trail(format!("Pressed \"{}\"", agent::clean(&e.text, 80)), why.filter(|w| !w.is_empty()));
+        if let Some(l) = target {
+            self.retarget(l, true)?;
+        }
+        Ok(Way::Moved)
+    }
+
+    fn trail(&mut self, text: String, why: Option<String>) {
+        self.s.update(|s| s.trail.push(navigate::TrailStep { text, why }));
+        self.s.emit("progress");
+    }
+
+    /// A sign-in page that also offers a way without an account ("Continue as guest").
+    fn past_sign_in(&mut self) -> Result<bool, Stop> {
+        if self.listing.ats != Ats::Generic || !self.untouched() || self.nav_pressed.len() >= navigate::MAX_PRESSES {
+            return Ok(false);
+        }
+        let Some(o) = self.observe()? else { return Ok(false) };
+        let may = navigate::allowed(&o, &self.listing, &self.cfg.detect, &self.nav_pressed);
+        match navigate::guest_way(&o, &may).or_else(|| navigate::obvious(&o, &may)) {
+            Some(i) => Ok(matches!(self.press(&o, i, None)?, Way::Moved)),
+            None => Ok(false),
+        }
+    }
+
+    /// The page itself went to another host: go on there when it is the employer's own site or a
+    /// known job board, and nothing was filled in yet.
+    fn follow_page(&mut self, open: bool) -> Result<bool, Stop> {
+        if !self.untouched() {
+            return Ok(false);
+        }
+        let url = match self.drv().info() {
+            Ok(i) => i.url,
+            Err(DriverError::Cancelled) => return Err(Stop::Cancelled),
+            Err(DriverError::Closed) => return Err(Stop::Closed),
+            Err(_) => return Ok(false),
+        };
+        let Some(l) = navigate::follow(&self.listing, url.as_str(), &self.cfg.detect) else { return Ok(false) };
+        let open = open && l.apply_url.path() != url.path();
+        self.retarget(l, open)?;
+        Ok(true)
+    }
+
+    /// The application goes on at `l`: its host is the only one filled from now on.
+    fn retarget(&mut self, l: Listing, open: bool) -> Result<(), Stop> {
+        let board = (l.ats != self.listing.ats).then(|| l.ats.label());
+        self.adapter = adapter(l.ats);
+        self.drv().lock_host(&l.target_host);
+        self.s.update(|s| {
+            s.ats = l.ats;
+            s.ats_label = l.ats.label().to_string();
+            s.apply_url = l.apply_url.to_string();
+            s.target_host = l.target_host.clone();
+        });
+        if let Err(e) = self.store.with(|st| st.apply_attempts().set_target(&self.s.id, l.ats.as_str(), &l.target_host)) {
+            eprintln!("auto-apply: the new address wasn't recorded: {e:#}");
+        }
+        let url = l.apply_url.clone();
+        self.listing = l;
+        if let Some(b) = board {
+            self.trail(format!("The form is on {b}"), None);
+        }
+        if open {
+            let deadline = Instant::now() + self.t().navigation;
+            match self.drv().open(&url, deadline) {
+                // A page that never finishes loading may still show its form: the caller looks.
+                Ok(_) | Err(DriverError::Timeout(_)) => {}
+                Err(e) => return Err(e.into()),
+            }
+        }
+        Ok(())
+    }
+
+    /// Open the form's closed sections that hold fields, then read the form again.
+    fn scan_open(&mut self) -> Result<Option<Vec<ScannedField>>, Stop> {
+        for _ in 0..navigate::MAX_SECTIONS {
+            let found = self.scan()?;
+            if !self.closed {
+                return Ok(found);
+            }
+            let Some(o) = self.observe()? else { return Ok(found) };
+            let Some(i) = navigate::closed_sections(&o, &self.sections).first().copied() else { return Ok(found) };
+            let e = &o.elements[i];
+            self.sections.push(navigate::mark(&o, e));
+            let arg = json!({ "expected_host": self.listing.target_host, "selector": e.selector, "text": e.text });
+            let deadline = Instant::now() + self.t().field_fill;
+            match self.drv().eval(js::ACT, &arg, deadline) {
+                Err(DriverError::Cancelled) => return Err(Stop::Cancelled),
+                Err(DriverError::Closed) => return Err(Stop::Closed),
+                _ => {}
+            }
+        }
+        self.scan()
+    }
+
+    /// A custom dropdown shows its options only when open: read them once, so an answer is one of
+    /// the site's own. One that needs typing first stays without.
+    fn read_options(&mut self, scanned: &mut [ScannedField]) -> Result<(), Stop> {
+        for f in scanned.iter_mut().filter(|f| f.control == Control::Combobox && f.options.as_deref().is_none_or(|o| o.is_empty())) {
+            let key = (self.pages_done, f.selector.clone(), f.label.clone());
+            if !self.options.contains_key(&key) && f.value.is_empty() {
+                let arg = json!({ "expected_host": self.listing.target_host, "selector": f.selector });
+                let deadline = Instant::now() + self.t().field_fill;
+                let read = match self.drv().eval(js::OPTIONS, &arg, deadline) {
+                    Ok(v) => serde_json::from_value::<Option<Vec<String>>>(v["options"].clone()).ok().flatten(),
+                    Err(DriverError::Cancelled) => return Err(Stop::Cancelled),
+                    Err(DriverError::Closed) => return Err(Stop::Closed),
+                    Err(_) => None,
+                };
+                self.options.insert(key.clone(), read.map(|o| o.into_iter().map(|l| SelectOption { value: l.clone(), label: l }).collect()));
+            }
+            if let Some(Some(o)) = self.options.get(&key) {
+                f.options = Some(o.clone());
+            }
+        }
+        Ok(())
     }
 
     fn drv(&mut self) -> &mut Box<dyn Driver> {
@@ -1394,7 +1677,10 @@ impl Runner {
             "mfa" => "The site sent you a verification code. Enter it in the auto-apply window, then press Continue.".into(),
             "bot_check" => "The site is checking the browser. Wait for it in the auto-apply window, or finish there. Bullmastiff doesn't get around these checks.".into(),
             "unknown_element" => format!("The form has a part Bullmastiff doesn't recognise: \"{}\". Fill it in the auto-apply window, then press Continue.", detail.unwrap_or("")),
-            "unknown_page" if self.listing.ats == Ats::Generic => "This doesn't look like an application form. Open the form in the auto-apply window, then press Continue, or Cancel.".into(),
+            "unknown_page" if self.listing.ats == Ats::Generic => {
+                let note = detail.map(|d| format!(" Claude's note: {d}")).unwrap_or_default();
+                format!("This doesn't look like an application form.{note} Open the form in the auto-apply window, then press Continue, or Cancel.")
+            }
             "unknown_page" => format!("This doesn't look like a {} application form. Check the auto-apply window, then press Continue, or Cancel.", self.listing.ats.label()),
             _ => format!("The page moved to {host}, outside {}. Bullmastiff stopped filling. Go back in the browser, then press Continue, or Cancel.", self.listing.target_host),
         }
@@ -1433,6 +1719,7 @@ impl Runner {
         if v["found"] != json!(true) {
             return Ok(None);
         }
+        self.closed = v["collapsed"].as_u64().is_some_and(|n| n > 0);
         self.page_text = v["page_text"].as_str().unwrap_or("").chars().take(agent::MAX_PAGE_TEXT).collect();
         Ok(Some(serde_json::from_value(v["fields"].clone()).unwrap_or_default()))
     }
@@ -1568,9 +1855,14 @@ impl Runner {
         if let Some(reason) = self.blocker_of(&p) {
             return self.handoff(reason, None);
         }
-        let Some(scanned) = self.scan()? else {
+        // The user got past a sign-in or a check, and the page is the listing again.
+        if !p.page && self.listing.ats == Ats::Generic && self.untouched() && !self.find_form()? {
+            return Ok(());
+        }
+        let Some(mut scanned) = self.scan_open()? else {
             return self.handoff("unknown_page", None);
         };
+        self.read_options(&mut scanned)?;
         if let Some(u) = scanned.iter().find(|f| f.control == Control::Unknown && f.required) {
             let label = u.label.clone();
             return self.handoff("unknown_element", Some(&label));
@@ -1599,7 +1891,7 @@ impl Runner {
             // The user's own values, and drafts they accepted, stay as they were.
             let user_set = prev.is_some_and(|p| matches!(p.view.source, FieldSource::You | FieldSource::Browser) || (matches!(p.view.source, FieldSource::DraftAnswer | FieldSource::ClaudeDraft) && p.view.status == FieldStatus::Filled));
             let page_has = !f.value.is_empty() && !(f.control == Control::Checkbox && f.value == "false");
-            let changed_in_brave = page_has && prev.is_none_or(|p| p.page_value != f.value) && f.value != r.value;
+            let changed_in_brave = page_has && prev.is_none_or(|p| !same_value(f.control, &p.page_value, &f.value)) && !same_value(f.control, &f.value, &r.value);
             if user_set && !changed_in_brave {
                 let p = prev.expect("user_set implies prev");
                 rt.view = ApplyField { id: rt.view.id.clone(), ..p.view.clone() };
@@ -1669,7 +1961,8 @@ impl Runner {
                     }
                 }
             }
-            let revealed: Vec<ScannedField> = now.iter().filter(|f| !self.fields.iter().any(|x| x.selector == f.selector)).cloned().collect();
+            let mut revealed: Vec<ScannedField> = now.iter().filter(|f| !self.fields.iter().any(|x| x.selector == f.selector)).cloned().collect();
+            self.read_options(&mut revealed)?;
             let retry: Vec<usize> = errors.iter().copied().filter(|i| !self.repaired.contains(&self.fields[*i].selector)).collect();
             for i in errors.iter().copied().filter(|i| !retry.contains(i)) {
                 self.site_error(i);
@@ -1755,7 +2048,9 @@ impl Runner {
     /// a rejected answer never replaces a generator draft.
     fn plan(&mut self, scanned: &[ScannedField], resolved: &mut [(FieldKey, Resolved)], only: Option<&[usize]>) -> Result<Vec<Option<ClaudeMark>>, Stop> {
         let mut marks = vec![None; scanned.len()];
-        let Some(provider) = self.provider.clone() else { return Ok(marks) };
+        if self.provider.is_none() {
+            return Ok(marks);
+        }
         let repair = only.is_some();
         let base = agent::candidates(scanned, resolved, self.fill_all);
         let cands: Vec<agent::Candidate> = match only {
@@ -1807,28 +2102,7 @@ impl Runner {
             }
             self.s.update(|s| s.step = if repair { format!("Asking Claude to fix {n} field{}", if n == 1 { "" } else { "s" }) } else { format!("Asking Claude about {n} field{}", if n == 1 { "" } else { "s" }) });
             self.s.emit("progress");
-            let (tx, rx) = mpsc::channel();
-            std::thread::Builder::new()
-                .name("auto-apply-claude".into())
-                .spawn(move || {
-                    let _ = tx.send(provider.complete(&req));
-                })
-                .map_err(|_| Stop::Failed("internal", "Auto-apply couldn't start the Claude call (the system refused a new thread). Try again.".into()))?;
-            let deadline = Instant::now() + self.t().drafts;
-            let answer = loop {
-                match rx.recv_timeout(Duration::from_millis(20)) {
-                    Ok(r) => break r.ok(),
-                    Err(RecvTimeoutError::Disconnected) => break None,
-                    Err(RecvTimeoutError::Timeout) => {}
-                }
-                self.serve_pending();
-                if self.s.cancel.load(Ordering::SeqCst) {
-                    return Err(Stop::Cancelled);
-                }
-                if Instant::now() >= deadline {
-                    break None;
-                }
-            };
+            let answer = self.ask_provider(req)?;
             let failed = answer.is_none();
             if let Some(pick) = answer.as_ref().filter(|_| !repair).and_then(|v| agent::next_pick(v, &buttons)) {
                 self.plan_next = Some(pick);
@@ -1873,6 +2147,33 @@ impl Runner {
             resolved[i] = (o.key, o.resolved);
         }
         Ok(marks)
+    }
+
+    /// One call to Claude, serving commands meanwhile. None: no provider, no answer in time, or an error.
+    fn ask_provider(&mut self, req: crate::ai::Request) -> Result<Option<Value>, Stop> {
+        let Some(provider) = self.provider.clone() else { return Ok(None) };
+        let (tx, rx) = mpsc::channel();
+        std::thread::Builder::new()
+            .name("auto-apply-claude".into())
+            .spawn(move || {
+                let _ = tx.send(provider.complete(&req));
+            })
+            .map_err(|_| Stop::Failed("internal", "Auto-apply couldn't start the Claude call (the system refused a new thread). Try again.".into()))?;
+        let deadline = Instant::now() + self.t().drafts;
+        loop {
+            match rx.recv_timeout(Duration::from_millis(20)) {
+                Ok(r) => return Ok(r.ok()),
+                Err(RecvTimeoutError::Disconnected) => return Ok(None),
+                Err(RecvTimeoutError::Timeout) => {}
+            }
+            self.serve_pending();
+            if self.s.cancel.load(Ordering::SeqCst) {
+                return Err(Stop::Cancelled);
+            }
+            if Instant::now() >= deadline {
+                return Ok(None);
+            }
+        }
     }
 
     /// The page as a string that changes when Next moved to another page (A6).
@@ -2056,7 +2357,7 @@ impl Runner {
         for f in &scanned {
             let Some(i) = self.fields.iter().position(|x| x.selector == f.selector) else { continue };
             let mut rt = self.fields[i].clone();
-            let differs = if rt.view.control == Control::File { f.value != rt.page_value && !(f.value.is_empty() && rt.page_value.is_empty()) } else { f.value != rt.page_value };
+            let differs = if rt.view.control == Control::File { f.value != rt.page_value && !(f.value.is_empty() && rt.page_value.is_empty()) } else { !same_value(rt.view.control, &f.value, &rt.page_value) };
             if differs {
                 self.mark_browser(&mut rt, &f.value);
                 self.fields[i] = rt;
@@ -2253,15 +2554,27 @@ impl Runner {
         self.last_rescan = Some(Instant::now());
         let to_err = |_: Stop| ApplyError::new(409, "bad_state", "The auto-apply window isn't available. Cancel, then start again.");
         if self.state() == St::Handoff {
-            let p = self.probe().map_err(|e| match e {
+            let busy = |e: Stop| match e {
                 Stop::Failed(c, _) if c != "browser_unavailable" => ApplyError::new(409, "page_busy", "The page is still changing in the browser. Wait a moment, then press Continue."),
                 other => to_err(other),
-            })?;
+            };
+            let mut p = self.probe().map_err(busy)?;
+            // The user opened the form on the employer's other host or its job board.
+            if !p.confirmation && p.host != self.listing.target_host && self.follow_page(false).map_err(busy)? {
+                p = self.probe().map_err(busy)?;
+            }
+            // Past a sign-in or a check, and the listing is back: the app looks for the form again.
+            let wall = self.s.snapshot().handoff.is_some_and(|h| matches!(h.reason.as_str(), "login" | "mfa" | "captcha" | "bot_check"));
+            let look_again = wall && !p.page && self.listing.ats == Ats::Generic && self.untouched();
+            if look_again {
+                self.nav_pressed.clear();
+                self.nav_seen.clear();
+            }
             if p.confirmation {
                 self.confirmed(self.confirmed_by()).map_err(to_err)?;
                 return Ok(self.s.snapshot());
             }
-            if let Some(reason) = self.blocker_of(&p).or(if p.page { None } else { Some("unknown_page") }) {
+            if let Some(reason) = self.blocker_of(&p).or(if p.page || look_again { None } else { Some("unknown_page") }) {
                 let message = self.handoff_message(reason, None, &p.host);
                 let clicked = self.submit_clicked;
                 let keep = self.s.snapshot().handoff.filter(|h| h.reason == "unknown_element" && reason == "unknown_page");

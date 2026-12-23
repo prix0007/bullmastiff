@@ -1,5 +1,5 @@
 // add-auto-apply D9: read the application form. Pure DOM reads: no network, no listeners left
-// behind, no attribute changes. Returns { found, fields: ScannedField[] }.
+// behind, no attribute changes. Returns { found, fields: ScannedField[], collapsed }.
 function (arg) {
   const visible = (el) => {
     if (!el || !el.isConnected) return false;
@@ -107,11 +107,25 @@ function (arg) {
     const tag = el.tagName.toLowerCase();
     if (tag === 'textarea') return 'textarea';
     if (tag === 'select') return 'select';
-    if (el.getAttribute('role') === 'combobox') return 'combobox';
+    if (el.getAttribute('role') === 'combobox' || el.getAttribute('aria-autocomplete') === 'list') return 'combobox';
     const t = (el.getAttribute('type') || 'text').toLowerCase();
     if (['email', 'tel', 'url', 'number', 'radio', 'checkbox', 'file', 'date'].includes(t)) return t;
     return 'text';
   };
+  // The text a closed custom dropdown shows; its "Select..." prompt is no value.
+  const shownChoice = (t) => {
+    const s = clip(t, 300);
+    return /^(-+|(please )?(select|choose|pick)\b.*)$/i.test(s) ? '' : s;
+  };
+  // A react-select style box keeps the choice next to an empty input.
+  const boxValue = (el) => {
+    if (el.value) return el.value;
+    const box = el.closest('[class*="control"]');
+    const one = box && box.querySelector('[class*="single-value"], [class*="singleValue"]');
+    return one ? clip(text(one), 300) : '';
+  };
+  // The element each entry came from: the list is put in page order at the end.
+  const at = new Map();
   const out = [];
   const seenGroups = new Set();
   for (const el of form.querySelectorAll('input, select, textarea')) {
@@ -128,6 +142,7 @@ function (arg) {
       const group = el.name ? Array.from(form.querySelectorAll('input[type="radio"][name="' + CSS.escape(el.name) + '"]')) : [el];
       const raw = labelOf(el, true);
       const checked = group.find((r) => r.checked);
+      at.set(out.length, el);
       out.push({
         selector: selectorOf(el, true), control, name: el.name || null, id: el.id || null,
         label: clean(raw),
@@ -141,6 +156,7 @@ function (arg) {
     }
     const raw = labelOf(el, control === 'checkbox' && !!el.closest('fieldset'));
     const ml = el.maxLength && el.maxLength > 0 ? el.maxLength : null;
+    at.set(out.length, el);
     out.push({
       selector: selectorOf(el, false), control, name: el.getAttribute('name'), id: el.id || null,
       label: clean(raw),
@@ -149,19 +165,49 @@ function (arg) {
       max_length: control === 'select' || control === 'file' || control === 'checkbox' ? null : ml,
       accept: control === 'file' ? el.getAttribute('accept') : null,
       options: control === 'select' ? Array.from(el.options).map((o) => ({ value: o.value, label: clean(o.text) })) : null,
-      value: control === 'checkbox' ? String(el.checked) : control === 'file' ? (el.files && el.files[0] ? el.files[0].name : '') : el.value || '',
+      value: control === 'checkbox' ? String(el.checked) : control === 'file' ? (el.files && el.files[0] ? el.files[0].name : '') : control === 'combobox' ? boxValue(el) : el.value || '',
       visible: true,
       help: helpOf(el), section: sectionOf(el), error: errorOf(el),
     });
   }
   const captchaFrame = (f) => /recaptcha|hcaptcha|challenges\.cloudflare\.com/i.test(f.getAttribute('src') || '');
-  for (const el of form.querySelectorAll('[contenteditable="true"], [role="textbox"], [role="combobox"], iframe')) {
+  // Parts built without a native input: a rich-text box is typed into, a custom dropdown, radio group
+  // or tick box is pressed like the real one. Anything else (a frame, say) stays unknown.
+  const RICH = '[contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"]';
+  const native = (el) => !!el.querySelector('input:not([type=hidden]), select, textarea');
+  for (const el of form.querySelectorAll('[role="radiogroup"], [role="checkbox"], [role="switch"], button[aria-haspopup="listbox"], ' + RICH + ', [role="textbox"], [role="combobox"], iframe')) {
     if (!visible(el)) continue;
     if (el.tagName === 'IFRAME' && captchaFrame(el)) continue;
     if (el.matches('input, select, textarea')) continue;
     if (el.getAttribute('role') === 'textbox' && el.querySelector('input, textarea')) continue;
     if (el.getAttribute('role') === 'combobox' && el.querySelector('input')) continue;
-    const raw = labelOf(el, false);
+    const role = el.getAttribute('role');
+    if (['radiogroup', 'checkbox', 'switch'].includes(role) && (native(el) || (el.parentElement && el.parentElement.querySelector(':scope > input')))) continue;
+    if (el.parentElement && el.parentElement.closest(RICH)) continue;
+    const radios = role === 'radiogroup' ? Array.from(el.querySelectorAll('[role="radio"]')) : [];
+    if (role === 'radiogroup' && !radios.length) continue;
+    const on = radios.find((r) => r.getAttribute('aria-checked') === 'true');
+    const name = (r) => clean(r.getAttribute('aria-label') || text(r));
+    const control = radios.length ? 'radio'
+      : role === 'checkbox' || role === 'switch' ? 'checkbox'
+        : el.matches(RICH) ? 'textarea'
+          : el.tagName !== 'IFRAME' && (role === 'combobox' || el.matches('button[aria-haspopup="listbox"]')) ? 'combobox' : 'unknown';
+    // A custom dropdown's own text is its value, never its label.
+    const named = labelOf(el, false);
+    const raw = named || (control === 'combobox' && el.closest('.field, .form-group, .form-field, [class*="field"], .row, li, div') ? text(el.closest('.field, .form-group, .form-field, [class*="field"], .row, li, div').querySelector('label, legend')) : '');
+    if (control !== 'unknown') {
+      at.set(out.length, el);
+      out.push({
+        selector: selectorOf(el, false), control, name: el.getAttribute('name'), id: el.id || null,
+        label: clean(raw), required: el.getAttribute('aria-required') === 'true' || starred(raw),
+        autocomplete: null, max_length: null, accept: null,
+        options: radios.length ? radios.map((r) => ({ value: name(r), label: name(r) })) : null,
+        value: radios.length ? (on ? name(on) : '') : control === 'checkbox' ? String(el.getAttribute('aria-checked') === 'true') : control === 'textarea' ? (el.innerText || '').trim() : shownChoice(text(el)),
+        visible: true, help: helpOf(el), section: sectionOf(el), error: errorOf(el),
+      });
+      continue;
+    }
+    at.set(out.length, el);
     out.push({
       selector: selectorOf(el, false), control: 'unknown', name: null, id: el.id || null,
       label: clean(raw), required: el.getAttribute('aria-required') === 'true' || starred(raw),
@@ -169,12 +215,21 @@ function (arg) {
       help: helpOf(el), section: sectionOf(el),
     });
   }
+  const fields = out.map((f, i) => [f, at.get(i)])
+    .sort(([, a], [, b]) => (a === b ? 0 : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+    .map(([f]) => f);
+  // Closed sections of the form that hold fields: the navigator opens them.
+  const collapsed = Array.from(form.querySelectorAll('details:not([open]), [aria-expanded="false"][aria-controls]')).filter((el) => {
+    if (!visible(el) || el.getAttribute('aria-haspopup') || el.getAttribute('role') === 'combobox') return false;
+    const panel = el.tagName === 'DETAILS' ? el : document.getElementById(el.getAttribute('aria-controls'));
+    return !!panel && (el === panel || !visible(panel)) && !!panel.querySelector('input:not([type=hidden]), select, textarea');
+  }).length;
   // apply-agent-context A: the page's own text for the agent (untrusted, clipped): the main
   // heading, then the form's text.
   const h1 = document.querySelector('h1');
   // Never a value: options, textareas and any filled control are left out (review round 1).
   const copy = form.cloneNode(true);
-  copy.querySelectorAll('select, option, textarea, input, script, style, [hidden]').forEach((n) => n.remove());
+  copy.querySelectorAll('select, option, textarea, input, script, style, [hidden], [role=combobox], button[aria-haspopup=listbox], ' + RICH).forEach((n) => n.remove());
   const page_text = clip((h1 && !form.contains(h1) ? text(h1) + ' \n ' : '') + (copy.textContent || ''), 4000);
-  return { found: true, fields: out, page_text };
+  return { found: true, fields, page_text, collapsed };
 }

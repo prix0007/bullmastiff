@@ -19,7 +19,12 @@ pub fn take_first_hide(data_dir: &Path) -> bool {
     true
 }
 
-/// "Saved <file>" for a finished download.
-pub fn saved_body(path: &Path) -> String {
-    format!("Saved {}", path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
+/// The title and body for a download that ended.
+pub fn download_notice(ok: bool, file: Option<&str>) -> (&'static str, String) {
+    let file = file.unwrap_or("the file");
+    if ok {
+        ("Download finished", format!("Saved {file} to Downloads"))
+    } else {
+        ("Download failed", format!("Couldn't save {file}. Try again."))
+    }
 }

@@ -29,7 +29,7 @@ fn the_default_for_every_purpose_is_opus_5_5() {
         let plain = build_request(&Request::new(p, "SYS", user("hi"), json!({})));
         assert_eq!(plain["model"], "claude-opus-5-5", "{p:?}");
     }
-    assert_eq!(Purpose::ALL.len(), 10, "every purpose is listed");
+    assert_eq!(Purpose::ALL.len(), 11, "every purpose is listed");
 }
 
 #[test]

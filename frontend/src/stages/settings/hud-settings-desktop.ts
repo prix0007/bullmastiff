@@ -3,7 +3,8 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import { isAbort } from '../../api';
 import { announce } from '../../lib/announce';
-import { backupLabel, desktopApi, isDesktopMissing, restartNote, type PreUpdateBackup } from './desktop-model';
+import { restartToUpdate, UPDATE_EVENT } from '../../lib/desktop-events';
+import { backupLabel, desktopApi, isDesktopMissing, restartNote, updateLine, type PreUpdateBackup, type UpdateStatus } from './desktop-model';
 import '../../components/hud-copy-button';
 import '../../components/hud-error';
 import '../../components/hud-info-tip';
@@ -50,6 +51,9 @@ export class HudSettingsDesktop extends LitElement {
   @state() private login: boolean | null = null;
   @state() private loginBusy = false;
   @state() private loginError = '';
+  /** null: not the desktop app. */
+  @state() private updates: UpdateStatus | null = null;
+  @state() private updateError = '';
   @state() private backups: PreUpdateBackup[] | null = null;
   @state() private loadError = '';
   /** The backup in the confirm dialog. */
@@ -68,19 +72,30 @@ export class HudSettingsDesktop extends LitElement {
     if (changed.has('active') && this.active) void this.load();
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    window.addEventListener(UPDATE_EVENT, this.onUpdate);
+  }
+
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    window.removeEventListener(UPDATE_EVENT, this.onUpdate);
     this.ctrl?.abort();
   }
+
+  private readonly onUpdate = (e: Event): void => {
+    this.updates = (e as CustomEvent<UpdateStatus>).detail;
+  };
 
   private async load(): Promise<void> {
     this.ctrl?.abort();
     const ctrl = (this.ctrl = new AbortController());
     this.loadError = '';
     this.backups = null;
-    const [login, list] = await Promise.allSettled([desktopApi.autostart(ctrl.signal), desktopApi.backups(ctrl.signal)]);
+    const [login, list, update] = await Promise.allSettled([desktopApi.autostart(ctrl.signal), desktopApi.backups(ctrl.signal), desktopApi.update(ctrl.signal)]);
     if (ctrl.signal.aborted) return;
     this.login = login.status === 'fulfilled' ? login.value.enabled : null;
+    this.updates = update.status === 'fulfilled' ? update.value : null;
     if (list.status === 'fulfilled') this.backups = list.value.backups;
     else if (!isAbort(list.reason)) {
       this.backups = [];
@@ -101,6 +116,28 @@ export class HudSettingsDesktop extends LitElement {
       sw.checked = !want;
     } finally {
       this.loginBusy = false;
+    }
+  }
+
+  private async toggleUpdates(e: Event): Promise<void> {
+    const sw = e.currentTarget as HTMLInputElement;
+    const want = sw.checked;
+    this.updateError = '';
+    try {
+      this.updates = await desktopApi.setAutoUpdate(want);
+      announce(want ? 'Automatic updates are on.' : 'Automatic updates are off.');
+    } catch (err) {
+      this.updateError = (err as Error).message || "Couldn't change automatic updates.";
+      sw.checked = !want;
+    }
+  }
+
+  private async checkUpdates(): Promise<void> {
+    this.updateError = '';
+    try {
+      this.updates = await desktopApi.checkUpdate();
+    } catch (err) {
+      this.updateError = (err as Error).message || "Couldn't check for updates.";
     }
   }
 
@@ -159,6 +196,31 @@ export class HudSettingsDesktop extends LitElement {
         text="Bullmastiff starts hidden in the menu bar when you log in, so Gmail checks and saved searches keep running. Off by default."
       ></hud-info-tip>
       ${this.loginError ? html`<p class="field-error" role="alert">${this.loginError}</p>` : nothing}
+    </section>`;
+  }
+
+  private renderUpdates() {
+    const u = this.updates;
+    if (!u) return nothing;
+    const busy = u.state === 'checking' || u.state === 'downloading' || u.state === 'installing';
+    return html`<section class="panel" aria-labelledby="h-updates" data-testid="desktop-updates">
+      <h2 id="h-updates">Updates</h2>
+      <p class=${u.state === 'failed' ? 'field-error' : 'note'} role="status" data-testid="update-line">
+        ${busy ? html`<span class="spin" aria-hidden="true"></span>` : nothing}${updateLine(u)}
+      </p>
+      ${u.state === 'unavailable'
+        ? nothing
+        : html`<sl-switch data-testid="auto-update" .checked=${live(u.auto)} @sl-change=${(e: Event) => void this.toggleUpdates(e)}>Update automatically</sl-switch
+            ><hud-info-tip
+              label="About automatic updates"
+              text="Every few hours Bullmastiff asks GitHub for a newer version and downloads it. It's installed when you restart to update or quit, never in the middle of your work. Only a version signed by the developer is installed. Nothing about you is sent."
+            ></hud-info-tip>
+            <div class="actions">
+              ${u.state === 'ready'
+                ? html`<button type="button" class="btn primary" data-testid="update-restart" @click=${() => void restartToUpdate()}>Restart to update</button>`
+                : html`<button type="button" class="btn" data-testid="update-check" ?disabled=${busy} @click=${() => void this.checkUpdates()}>Check for updates</button>`}
+            </div>`}
+      ${this.updateError ? html`<p class="field-error" role="alert">${this.updateError}</p>` : nothing}
     </section>`;
   }
 
@@ -229,7 +291,7 @@ export class HudSettingsDesktop extends LitElement {
   }
 
   override render() {
-    return html`${this.renderLogin()} ${this.renderBackups()} ${this.renderDiagnostics()} ${this.renderDialog()}`;
+    return html`${this.renderLogin()} ${this.renderUpdates()} ${this.renderBackups()} ${this.renderDiagnostics()} ${this.renderDialog()}`;
   }
 }
 

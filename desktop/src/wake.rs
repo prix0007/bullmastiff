@@ -42,12 +42,29 @@ fn center() -> objc2::rc::Retained<objc2_foundation::NSNotificationCenter> {
     objc2_app_kit::NSWorkspace::sharedWorkspace().notificationCenter()
 }
 
+#[cfg(target_os = "macos")]
+fn listen(name: &objc2_foundation::NSNotificationName, then: impl Fn() + Send + Sync + 'static) -> Observer {
+    let block = block2::RcBlock::new(move |_n: std::ptr::NonNull<objc2_foundation::NSNotification>| then());
+    let token = unsafe { center().addObserverForName_object_queue_usingBlock(Some(name), None, None, &block) };
+    Observer { token }
+}
+
 /// Run `on_wake` every time the Mac wakes (on the thread that posts the notice: AppKit's main thread).
 #[cfg(target_os = "macos")]
 pub fn observe(on_wake: impl Fn() + Send + Sync + 'static) -> Observer {
-    let block = block2::RcBlock::new(move |_n: std::ptr::NonNull<objc2_foundation::NSNotification>| on_wake());
-    let token = unsafe { center().addObserverForName_object_queue_usingBlock(Some(objc2_app_kit::NSWorkspaceDidWakeNotification), None, None, &block) };
-    Observer { token }
+    listen(unsafe { objc2_app_kit::NSWorkspaceDidWakeNotification }, on_wake)
+}
+
+/// Run `on_off` when the user logs out, restarts or shuts down, before the app is told to quit.
+#[cfg(target_os = "macos")]
+pub fn observe_power_off(on_off: impl Fn() + Send + Sync + 'static) -> Observer {
+    listen(unsafe { objc2_app_kit::NSWorkspaceWillPowerOffNotification }, on_off)
+}
+
+/// Post a power-off notice by hand (tests).
+#[cfg(target_os = "macos")]
+pub fn post_power_off_for_test() {
+    unsafe { center().postNotificationName_object(objc2_app_kit::NSWorkspaceWillPowerOffNotification, None) };
 }
 
 #[cfg(target_os = "macos")]
@@ -65,5 +82,10 @@ pub fn post_wake_for_test() {
 
 #[cfg(not(target_os = "macos"))]
 pub fn observe(_on_wake: impl Fn() + Send + Sync + 'static) -> Observer {
+    Observer {}
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn observe_power_off(_on_off: impl Fn() + Send + Sync + 'static) -> Observer {
     Observer {}
 }

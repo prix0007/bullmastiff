@@ -2,7 +2,7 @@
 // setting, the Claude status line, and the Settings switch's copy.
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { ApplyField, ApplySnapshot } from '../src/api';
-import { attemptStateText, canAcceptDraft, chipLabel, chipTone, claudeStatus, fieldMarks, isEditable, pagesText } from '../src/stages/resumes/apply-model';
+import { attemptStateText, canAcceptDraft, chipLabel, chipTone, claudeStatus, fieldMarks, isEditable, pagesText, trailText } from '../src/stages/resumes/apply-model';
 import { FILL_ALL_CONFIRM, FILL_ALL_COVERS, FILL_ALL_NEVER, fillAllRequest } from '../src/stages/settings/apply-defaults-model';
 import { applyContract } from './apply-contract';
 import { applyBrowser } from '../src/lib/browser-name';
@@ -141,6 +141,11 @@ describe('multi-step progress and failure reasons (apply-agent-context)', () => 
     expect(pagesText({ ...s, pages_done: 1, page_line: 'Page 2 of ~3: filled 7, 2 need you' })).toBe('Page 2 of ~3: filled 7, 2 need you');
     expect(pagesText({ ...s, pages_done: 2, page_line: null })).toBe('3 pages read');
     expect(pagesText({ ...s, pages_done: 0, page_line: null })).toBeNull();
+    expect(trailText({ trail: [] })).toBeNull();
+    expect(trailText({ trail: [{ text: 'Pressed "Join us"', why: 'It leads to the form.' }, { text: 'The form is on Greenhouse', why: null }] })).toEqual({
+      text: 'Found the form in 2 steps',
+      tip: '1. Pressed "Join us" (Claude: It leads to the form.) · 2. The form is on Greenhouse',
+    });
   });
 
   it('names why an attempt failed', () => {

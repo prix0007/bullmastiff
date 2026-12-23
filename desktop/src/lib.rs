@@ -12,11 +12,13 @@
 pub mod autostart;
 pub mod boot;
 pub mod dirs;
+pub mod downloads;
 pub mod notices;
 pub mod policy;
 pub mod quit;
 pub mod snapshot;
 pub mod tray;
+pub mod updates;
 pub mod wake;
 
 use boot::BootState;
@@ -25,7 +27,7 @@ use resume::app::{self, Fakes, Layout, RunningServer, StartOpts};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::TrayIconBuilder;
 use tauri::webview::DownloadEvent;
@@ -36,6 +38,7 @@ use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_notification::NotificationExt;
 use tauri_plugin_opener::OpenerExt;
 use tokio::sync::watch;
+use updates::Phase;
 
 /// The window's label (capabilities/boot.json grants its commands to this window only).
 pub const MAIN_WINDOW: &str = "main";
@@ -58,7 +61,14 @@ pub struct Shell {
     pause_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     /// The wake-from-sleep observer (kept alive here) and its one-check-per-wake gate.
     wake: Mutex<Option<wake::Observer>>,
+    power_off: Mutex<Option<wake::Observer>>,
+    /// When macOS last said it is logging out or shutting down.
+    going_down: Mutex<Option<Instant>>,
     wake_gate: Mutex<wake::WakeGate>,
+    downloads: downloads::Downloads,
+    updates: updates::Updates,
+    /// The downloaded update, until it is installed.
+    pending_update: Mutex<Option<tauri_plugin_updater::Update>>,
 }
 
 /// After a wake, at most one inbox check per this long.
@@ -249,7 +259,7 @@ impl tray::ShellActions for Actions {
     }
 
     fn check_updates(&self) {
-        tauri::async_runtime::spawn(check_for_update(self.0.clone(), true));
+        tauri::async_runtime::spawn(check_from_menu(self.0.clone()));
     }
 }
 
@@ -280,6 +290,18 @@ fn notify(app: &AppHandle, title: &str, body: &str) {
     if let Err(e) = app.notification().builder().title(title).body(body).show() {
         eprintln!("Bullmastiff: couldn't show a notification: {e}");
     }
+}
+
+/// Hand an event to the HUD page (it has no native IPC).
+fn tell_hud(app: &AppHandle, name: &str, detail: &serde_json::Value) {
+    if let Some(w) = app.get_webview_window(MAIN_WINDOW) {
+        let _ = w.eval(downloads::event_script(name, detail));
+    }
+}
+
+/// The main window is in front: the HUD's own message is seen, so no notification is needed.
+fn hud_in_front(app: &AppHandle) -> bool {
+    app.get_webview_window(MAIN_WINDOW).is_some_and(|w| w.is_focused().unwrap_or(false))
 }
 
 /// The HUD's native bridge (pickers, Open at login), answered here so the HUD page needs no IPC.
@@ -328,6 +350,33 @@ impl resume::api::desktop_api::DesktopBridge for Bridge {
         eprintln!("Bullmastiff: Open at login {}", if on { "on" } else { "off" });
         al.is_enabled().map_err(|e| anyhow::anyhow!("{e}"))
     }
+
+    fn reveal_download(&self) -> anyhow::Result<()> {
+        let path = self.0.state::<Shell>().downloads.last().ok_or_else(|| anyhow::anyhow!("The file isn't in Downloads any more."))?;
+        self.0.opener().reveal_item_in_dir(path).map_err(|e| anyhow::anyhow!("{e}"))
+    }
+
+    fn update_status(&self) -> serde_json::Value {
+        self.0.state::<Shell>().updates.view()
+    }
+
+    fn set_auto_update(&self, on: bool) -> anyhow::Result<()> {
+        self.0.state::<Shell>().updates.set_auto(on)?;
+        eprintln!("Bullmastiff: automatic updates {}", if on { "on" } else { "off" });
+        if on {
+            self.check_update();
+        }
+        Ok(())
+    }
+
+    fn check_update(&self) {
+        tauri::async_runtime::spawn(check_for_update(self.0.clone()));
+    }
+
+    fn install_update(&self) -> resume::api::desktop_api::Install {
+        let app = self.0.clone();
+        Box::pin(async move { restart_to_update(app).await })
+    }
 }
 
 /// Restart the server onto a staged pre-update backup (Settings → Restore): stop it, start it
@@ -362,7 +411,7 @@ fn request_quit(app: &AppHandle) {
         let shell = app.state::<Shell>();
         let active = shell.server.lock().await.as_ref().is_some_and(RunningServer::apply_active);
         if !quit::needs_confirm(active) {
-            graceful_exit(app.clone()).await;
+            quit_and_update(app.clone()).await;
             return;
         }
         show_main(&app);
@@ -374,7 +423,7 @@ fn request_quit(app: &AppHandle) {
             .buttons(MessageDialogButtons::OkCancelCustom(quit::CONFIRM_OK.into(), quit::CONFIRM_CANCEL.into()))
             .show(move |ok| {
                 if ok {
-                    tauri::async_runtime::spawn(graceful_exit(then));
+                    tauri::async_runtime::spawn(quit_and_update(then));
                 }
             });
     });
@@ -406,61 +455,180 @@ async fn shutdown_server(app: &AppHandle) {
     }
 }
 
-/// Check for an update on launch, when the build has a real updater key (D9).
-async fn check_for_update(app: AppHandle, manual: bool) {
-    use tauri_plugin_updater::UpdaterExt;
-    let key = app.config().plugins.0.get("updater").and_then(|u| u.get("pubkey")).and_then(|k| k.as_str()).unwrap_or("");
-    if key.is_empty() || key == UPDATER_KEY_PLACEHOLDER {
-        eprintln!("Bullmastiff: updates are not set up in this build (no updater key)");
-        if manual {
-            info(&app, "Updates aren't set up", "This build can't check for updates.");
+/// The user's Quit: a downloaded update is installed on the way out, so the next launch is the new
+/// version. Only while automatic updates are on, and only when it needs no password. A logout or a
+/// signal goes through [`graceful_exit`] alone: macOS may cut that short.
+async fn quit_and_update(app: AppHandle) {
+    shutdown_server(&app).await;
+    update_on_quit(&app).await;
+    app.exit(0);
+}
+
+/// With the server stopped: install the downloaded update, when this quit may.
+async fn update_on_quit(app: &AppHandle) {
+    let easy = std::env::current_exe().is_ok_and(|e| updates::replaceable_bundle(&e));
+    if easy && app.state::<Shell>().updates.auto() && app.state::<Shell>().updates.phase() == Phase::Ready {
+        match install_pending(app).await {
+            Ok(()) => eprintln!("Bullmastiff: updated on quit"),
+            Err(e) => eprintln!("Bullmastiff: the update on quit failed: {e}"),
         }
+    }
+}
+
+fn updater_key(app: &AppHandle) -> Option<String> {
+    let key = app.config().plugins.0.get("updater")?.get("pubkey")?.as_str()?.trim();
+    (!key.is_empty() && key != UPDATER_KEY_PLACEHOLDER).then(|| key.to_string())
+}
+
+/// Publish the update state to the HUD.
+fn update_phase(app: &AppHandle, phase: Phase) {
+    let up = &app.state::<Shell>().updates;
+    up.set(phase);
+    tell_hud(app, updates::EVENT, &up.view());
+}
+
+/// Look for an update, download it and check its signature. Never installs, never asks: the HUD
+/// shows what happened, and a notification says an update is ready when the window isn't in front.
+async fn check_for_update(app: AppHandle) {
+    let shell = app.state::<Shell>();
+    if !shell.updates.begin_check() {
         return;
     }
-    let update = match app.updater().map_err(anyhow::Error::from) {
-        Ok(u) => u.check().await.map_err(anyhow::Error::from),
-        Err(e) => Err(e),
-    };
-    let update = match update {
-        Ok(Some(u)) => u,
-        Ok(None) => {
-            if manual {
-                info(&app, "You're up to date", &format!("Bullmastiff {} is the newest version.", app.package_info().version));
+    tell_hud(&app, updates::EVENT, &shell.updates.view());
+    match fetch_update(&app).await {
+        Ok(None) => update_phase(&app, Phase::UpToDate),
+        Ok(Some(update)) => {
+            let version = update.version.clone();
+            *lock(&shell.pending_update) = Some(update);
+            eprintln!("Bullmastiff: update {version} is ready");
+            update_phase(&app, Phase::Ready);
+            if !hud_in_front(&app) {
+                notify(&app, "Update ready", &format!("Bullmastiff {version} is ready. Restart the app to update."));
             }
-            return;
         }
         Err(e) => {
             eprintln!("Bullmastiff: the update check failed: {e:#}");
-            if manual {
-                info(&app, "Couldn't check for updates", &format!("{e:#}"));
-            }
-            return;
+            update_phase(&app, Phase::Failed("Couldn't get the update. Check your connection and try again.".into()));
         }
-    };
-    let version = update.version.clone();
-    let then = app.clone();
-    app.dialog()
-        .message(format!("Bullmastiff {version} is ready. Restart to update; a backup of your data is made first."))
-        .title("Update ready")
-        .buttons(MessageDialogButtons::OkCancelCustom("Restart now".into(), "Later".into()))
-        .show(move |ok| {
-            if !ok {
-                return;
-            }
-            tauri::async_runtime::spawn(async move {
-                let busy = then.state::<Shell>().server.lock().await.as_ref().is_some_and(RunningServer::apply_active);
-                if busy {
-                    info(&then, "Update waits", "An application is being filled. Restart after it is sent or cancelled.");
-                    return;
+    }
+}
+
+/// The newest version, downloaded to the data folder and verified; None when this is the newest.
+async fn fetch_update(app: &AppHandle) -> anyhow::Result<Option<tauri_plugin_updater::Update>> {
+    use tauri_plugin_updater::UpdaterExt;
+    let Some(update) = app.updater()?.check().await? else { return Ok(None) };
+    let shell = app.state::<Shell>();
+    let up = &shell.updates;
+    up.downloading(&update.version);
+    tell_hud(app, updates::EVENT, &up.view());
+    let file = up.file();
+    // Downloaded before the app was last closed: used again if the signature still fits.
+    if tokio::fs::read(&file).await.is_ok_and(|b| update.verify(&b).is_ok()) {
+        return Ok(Some(update));
+    }
+    let mut got = 0u64;
+    let bytes = update
+        .download(
+            |chunk, total| {
+                got += chunk as u64;
+                if up.progress(got, total) {
+                    tell_hud(app, updates::EVENT, &up.view());
                 }
-                if let Err(e) = update.download_and_install(|_, _| {}, || {}).await {
-                    info(&then, "Couldn't update", &format!("{e:#}"));
-                    return;
-                }
-                shutdown_server(&then).await;
-                then.restart();
-            });
-        });
+            },
+            || {},
+        )
+        .await?;
+    if let Some(dir) = file.parent() {
+        tokio::fs::create_dir_all(dir).await?;
+    }
+    tokio::fs::write(&file, &bytes).await?;
+    Ok(Some(update))
+}
+
+/// Replace the app with the downloaded update. The file waited on disk, so its signature is
+/// checked again on the bytes that are installed.
+async fn install_pending(app: &AppHandle) -> Result<(), String> {
+    let shell = app.state::<Shell>();
+    if !shell.updates.begin_install() {
+        return Err("No update is ready.".into());
+    }
+    let update = lock(&shell.pending_update).clone();
+    let file = shell.updates.file();
+    let done = tauri::async_runtime::spawn_blocking(move || -> anyhow::Result<()> {
+        let update = update.ok_or_else(|| anyhow::anyhow!("the update is gone"))?;
+        let bytes = std::fs::read(&file)?;
+        // Checks the signature before it changes anything.
+        update.install(&bytes)?;
+        let _ = std::fs::remove_file(&file);
+        Ok(())
+    })
+    .await
+    .map_err(anyhow::Error::from)
+    .and_then(|r| r);
+    done.map_err(|e| {
+        eprintln!("Bullmastiff: the update wasn't installed: {e:#}");
+        let _ = std::fs::remove_file(shell.updates.file());
+        *lock(&shell.pending_update) = None;
+        let msg = "The update couldn't be installed. Check for updates to try again.";
+        update_phase(app, Phase::Failed(msg.into()));
+        msg.to_string()
+    })
+}
+
+/// "Restart to update": refused while an application is being filled.
+async fn restart_to_update(app: AppHandle) -> Result<(), String> {
+    let busy = app.state::<Shell>().server.lock().await.as_ref().is_some_and(RunningServer::apply_active);
+    if busy {
+        return Err("An application is being filled. Restart after it is sent or cancelled.".into());
+    }
+    install_pending(&app).await?;
+    // After the answer to the HUD is on its way: this stops the server that sends it.
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        shutdown_server(&app).await;
+        app.restart();
+    });
+    Ok(())
+}
+
+/// The menu bar's "Check for updates…": the same check, answered in a dialog.
+async fn check_from_menu(app: AppHandle) {
+    check_for_update(app.clone()).await;
+    let up = &app.state::<Shell>().updates;
+    match up.phase() {
+        Phase::Unavailable => info(&app, "Updates aren't set up", "This build can't check for updates."),
+        Phase::Failed(m) => info(&app, "Couldn't update", &m),
+        Phase::Ready => {
+            let then = app.clone();
+            app.dialog()
+                .message(format!("Bullmastiff {} is ready. Restart to update.", up.version().unwrap_or_default()))
+                .title("Update ready")
+                .buttons(MessageDialogButtons::OkCancelCustom("Restart to update".into(), "Later".into()))
+                .show(move |ok| {
+                    if ok {
+                        tauri::async_runtime::spawn(async move {
+                            if let Err(e) = restart_to_update(then.clone()).await {
+                                info(&then, "Couldn't update", &e);
+                            }
+                        });
+                    }
+                });
+        }
+        Phase::Idle | Phase::UpToDate => info(&app, "You're up to date", &format!("Bullmastiff {} is the newest version.", app.package_info().version)),
+        Phase::Checking | Phase::Downloading | Phase::Installing => info(&app, "Update in progress", "Bullmastiff will tell you when it's ready."),
+    }
+}
+
+/// Automatic updates: soon after launch, then every few hours, while they are on.
+async fn keep_updated(app: AppHandle) {
+    let mut wait = updates::FIRST_CHECK;
+    loop {
+        tokio::time::sleep(wait).await;
+        wait = updates::CHECK_EVERY;
+        if app.state::<Shell>().updates.auto() {
+            check_for_update(app.clone()).await;
+        }
+    }
 }
 
 /// A file name not yet taken in `dir` ("report.pdf", "report (1).pdf", ...).
@@ -517,6 +685,7 @@ pub fn run() {
             eprintln!("Bullmastiff {} starting (data: {})", app.package_info().version, data_dir.display());
             let (boot_tx, _) = watch::channel(BootState::Starting);
             let origin: Arc<Mutex<Option<String>>> = Arc::default();
+            let updates = updates::Updates::new(&data_dir, &app.package_info().version.to_string(), updater_key(app.handle()).is_some());
             app.manage(Shell {
                 boot: boot_tx,
                 server: tokio::sync::Mutex::new(None),
@@ -527,7 +696,12 @@ pub fn run() {
                 starting: AtomicBool::new(false),
                 pause_item: Mutex::new(None),
                 wake: Mutex::new(None),
+                power_off: Mutex::new(None),
+                going_down: Mutex::new(None),
                 wake_gate: Mutex::new(wake::WakeGate::new(WAKE_GAP)),
+                downloads: downloads::Downloads::default(),
+                updates,
+                pending_update: Mutex::new(None),
             });
             // The HUD's native bridge, the restart after a restore, and reply notifications.
             resume::api::desktop_api::set_bridge(Some(Arc::new(Bridge(app.handle().clone()))));
@@ -608,8 +782,11 @@ pub fn run() {
                 }
             });
             *lock(&app.state::<Shell>().wake) = Some(observer);
+            let off_app = app.handle().clone();
+            let observer = wake::observe_power_off(move || *lock(&off_app.state::<Shell>().going_down) = Some(Instant::now()));
+            *lock(&app.state::<Shell>().power_off) = Some(observer);
             tauri::async_runtime::spawn(start_server(app.handle().clone()));
-            tauri::async_runtime::spawn(check_for_update(app.handle().clone(), false));
+            tauri::async_runtime::spawn(keep_updated(app.handle().clone()));
             Ok(())
         })
         .build(tauri::generate_context!())
@@ -624,10 +801,20 @@ pub fn run() {
             }
         }
         // Cmd-Q, the Dock's Quit, an AppleEvent quit or logout end the loop without asking first:
-        // still stop the server cleanly (the 5 s limit applies) before the process goes.
+        // still stop the server cleanly (the 5 s limit applies) before the process goes, and install a
+        // downloaded update unless the Mac is logging out.
         RunEvent::Exit => {
             if !app.state::<Shell>().quitting.load(Ordering::SeqCst) {
-                tauri::async_runtime::block_on(shutdown_server(app));
+                // A logout that was cancelled long ago doesn't count.
+                let logout = lock(&app.state::<Shell>().going_down).is_some_and(|t| t.elapsed() < Duration::from_secs(600));
+                tauri::async_runtime::block_on(async {
+                    shutdown_server(app).await;
+                    if logout {
+                        eprintln!("Bullmastiff: the Mac is logging out or shutting down");
+                    } else {
+                        update_on_quit(app).await;
+                    }
+                });
             }
         }
         #[cfg(target_os = "macos")]
@@ -681,16 +868,25 @@ fn guard_webview<'a>(
             tauri::webview::NewWindowResponse::Deny
         })
         .on_download(|webview, event| {
+            let app = webview.app_handle();
+            let shell = app.state::<Shell>();
             match event {
-                DownloadEvent::Requested { destination, .. } => {
+                DownloadEvent::Requested { url, destination } => {
                     // Into ~/Downloads under a name that doesn't overwrite anything.
                     if let (Some(dl), Some(name)) = (downloads_dir(), destination.file_name().and_then(|n| n.to_str()).map(str::to_string)) {
                         *destination = unique_in(&dl, &name);
                     }
+                    shell.downloads.started(url.as_str(), destination.clone());
                 }
-                DownloadEvent::Finished { path: Some(p), success: true, .. } => {
-                    eprintln!("Bullmastiff: saved {}", p.display());
-                    notify(webview.app_handle(), "Download finished", &notices::saved_body(&p));
+                DownloadEvent::Finished { url, path, success } => {
+                    let end = shell.downloads.finished(url.as_str(), path, success);
+                    eprintln!("Bullmastiff: a download {}", if end.ok { "finished" } else { "failed" });
+                    tell_hud(app, downloads::EVENT, &serde_json::json!({ "ok": end.ok, "file": end.file }));
+                    // The HUD says it too; the notification is for when that isn't in front.
+                    if !hud_in_front(app) {
+                        let (title, body) = notices::download_notice(end.ok, end.file.as_deref());
+                        notify(app, title, &body);
+                    }
                 }
                 _ => {}
             }

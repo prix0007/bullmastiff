@@ -79,13 +79,15 @@ impl AtsAdapter for Generic {
         &[
             Marker::Selector("form :is(input[type=\"email\"], input[type=\"tel\"], input[type=\"file\"], textarea, select, input[type=\"radio\"])"),
             Marker::Selector("[role=\"form\"] :is(input[type=\"email\"], input[type=\"tel\"], input[type=\"file\"], textarea, select, input[type=\"radio\"])"),
+            // An application built without a form element.
+            Marker::Selector("main:not(:has(form, [role=\"form\"])) :is(input[type=\"email\"], input[type=\"tel\"], input[type=\"file\"], textarea)"),
         ]
     }
     fn form_selector(&self) -> &'static str {
-        "form, [role=\"form\"]"
+        "form, [role=\"form\"], main:not(:has(form, [role=\"form\"]))"
     }
     fn submit_selector(&self) -> &'static str {
-        "button[type=\"submit\"], input[type=\"submit\"], button:not([type])"
+        "button[type=\"submit\"], input[type=\"submit\"], button:not([type]), main:not(:has(form, [role=\"form\"])) button[type=\"button\"]"
     }
     fn confirmation_markers(&self) -> &'static [Marker] {
         &[

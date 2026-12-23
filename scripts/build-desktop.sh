@@ -6,8 +6,8 @@
 #   scripts/build-desktop.sh --arch universal    both, one universal app (the release build)
 #   scripts/build-desktop.sh --fetch             also download missing sidecars first
 #   scripts/build-desktop.sh --skip-frontend     reuse the committed frontend/dist
-#   scripts/build-desktop.sh --release-config    also make updater artifacts (needs
-#                                                TAURI_SIGNING_PRIVATE_KEY[_PASSWORD]; CI only)
+#   scripts/build-desktop.sh --release-config    also make the archive automatic updates install
+#                                                (unsigned: scripts/sign-update.sh signs it after)
 #
 # Signing and notarization come only from the environment, never from the repo:
 #   APPLE_SIGNING_IDENTITY  a codesigning identity in your keychain (its name or SHA-1 hash;
@@ -130,13 +130,10 @@ fi
 # ------------------------------------------------------------------ 3. cargo tauri build
 step "cargo tauri build --target $triple"
 set -- --target "$triple" --bundles app,dmg --ci --config "$bundle_config"
-if [ "$release_config" = 1 ]; then
-  [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ] || fail "--release-config needs TAURI_SIGNING_PRIVATE_KEY (the updater key; CI secret)."
-  set -- "$@" --config tauri.release.conf.json
-fi
 # Notarization runs below with the keychain profile, never through Tauri's Apple ID variables.
 # CI=true also skips the Finder layout script in the DMG step (no Automation prompt).
-(cd "$root/desktop" && env -u APPLE_ID -u APPLE_PASSWORD -u APPLE_TEAM_ID -u APPLE_API_KEY -u APPLE_API_ISSUER -u APPLE_API_KEY_PATH \
+# The updater key never reaches the build, which runs every dependency's build script.
+(cd "$root/desktop" && env -u TAURI_SIGNING_PRIVATE_KEY -u TAURI_SIGNING_PRIVATE_KEY_PASSWORD -u APPLE_ID -u APPLE_PASSWORD -u APPLE_TEAM_ID -u APPLE_API_KEY -u APPLE_API_ISSUER -u APPLE_API_KEY_PATH \
   CI=true cargo tauri build "$@")
 
 bundle="$root/target/$triple/release/bundle"
@@ -196,9 +193,10 @@ rm -rf "$dist"
 mkdir -p "$dist"
 version=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' "$root/desktop/tauri.conf.json" | head -n 1)
 cp "$dmg" "$dist/Bullmastiff_${version}_${label}.dmg"
-for f in "$bundle"/macos/*.app.tar.gz "$bundle"/macos/*.app.tar.gz.sig; do
-  [ -f "$f" ] && cp "$f" "$dist/"
-done
+if [ "$release_config" = 1 ]; then
+  # Made here, after stapling, so an updated app carries its notarization ticket too.
+  COPYFILE_DISABLE=1 tar -czf "$dist/Bullmastiff_${version}_${label}.app.tar.gz" -C "$bundle/macos" Bullmastiff.app
+fi
 sh "$root/scripts/desktop-sums.sh" "$dist"
 
 app_size=$(du -sh "$app" | awk '{print $1}')

@@ -5,10 +5,11 @@ Where Bullmastiff is going, in order. There are no dates: this is a small projec
 ## Now: the first public release (macOS, 0.1.0)
 
 - A signed and notarized DMG for Apple silicon and Intel, built on GitHub.
-- The security review's open points: keep "this came from an email or a listing" for a whole assistant thread, and sign updates in a step that builds no code.
+- The security review's open point: keep "this came from an email or a listing" for a whole assistant thread.
 
 ## Next
 
+- **Automatic updates** for the Mac app, and **auto-apply that finds its own way** to the form (both in the next release).
 - **Export and import that fit together.** One backup file you can export, move to another computer and import, including into an app you already use, with a preview before anything changes.
 - **Show what Claude changed** in a resume's summary, with one click back to yours.
 - **Faster, wider job search:** a local index of company job boards, refreshed politely in the background.

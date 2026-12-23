@@ -6,6 +6,8 @@
 //!   driver seam; [`fake`] is the scripted driver for tests.
 //! - [`fields`] and [`defaults`]: classification, value sources, the honesty rules, the fact guard
 //!   and the application defaults.
+//! - [`navigate`]: finding the way from a listing to its form (which links and buttons may be
+//!   pressed; Claude picks among them when it isn't obvious).
 //! - [`state`] and [`session`]: the state machine and the one-at-a-time session runner.
 
 pub mod adapters;
@@ -18,6 +20,7 @@ pub mod driver;
 pub mod fake;
 pub mod fields;
 pub mod lease;
+pub mod navigate;
 pub mod session;
 pub mod snapshot;
 pub mod state;
@@ -33,6 +36,11 @@ pub mod js {
     /// The Next click between the pages of a multi-step form (apply-agent A6): never the final
     /// submit, which only [`SUBMIT`] clicks.
     pub const STEP: &str = include_str!("js/step.js");
+    /// The navigator ([`super::navigate`]): what can be pressed, one allowed press, and a closed
+    /// dropdown's options.
+    pub const OBSERVE: &str = include_str!("js/observe.js");
+    pub const ACT: &str = include_str!("js/act.js");
+    pub const OPTIONS: &str = include_str!("js/options.js");
     /// The submit click (D19 step 5): `requestSubmit()` on the button's form, else `click()`.
     /// Only the session's Submit command handler runs it (a test checks).
     pub const SUBMIT: &str = r#"function (arg) {
