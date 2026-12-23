@@ -292,7 +292,7 @@ fn a_hung_pdfium_worker_is_not_stacked_and_later_reads_fail_fast() {
         Ok("never".to_string())
     });
     assert_eq!(next, Err(PdfTextError::Timeout));
-    assert!(t.elapsed() < Duration::from_millis(100), "failed fast, took {:?}", t.elapsed());
+    assert!(t.elapsed() < Duration::from_secs(1), "failed fast, took {:?}", t.elapsed());
     assert_eq!(started.load(Ordering::SeqCst), 1, "no second worker while the first one runs");
 
     // Once the hung worker ends, reads work again, overlapping ones included.

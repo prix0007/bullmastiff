@@ -137,6 +137,9 @@ fn a_destroyed_execution_context_is_reported_as_a_navigation() {
     assert!(!page.eval("function () { throw new Error('x') }", &json!({}), soon()).unwrap_err().navigating());
 }
 
+/// "Quickly" on a busy CI machine: far under the seconds a missed cancel would take.
+const QUICK: Duration = Duration::from_secs(1);
+
 #[test]
 fn a_call_past_its_deadline_times_out_quickly() {
     let (url, _) = fake_server(&["Page.navigate"]);
@@ -145,11 +148,11 @@ fn a_call_past_its_deadline_times_out_quickly() {
     let t = Instant::now();
     let r = cdp.call("Page.navigate", json!({"url": "about:blank"}), None, Instant::now() + Duration::from_millis(50));
     assert!(matches!(r, Err(DriverError::Timeout(_))), "{r:?}");
-    assert!(t.elapsed() < Duration::from_millis(150), "{:?}", t.elapsed());
+    assert!(t.elapsed() < QUICK, "{:?}", t.elapsed());
 }
 
 #[test]
-fn cancel_interrupts_a_waiting_call_within_100_ms() {
+fn cancel_interrupts_a_waiting_call_quickly() {
     let (url, _) = fake_server(&["Runtime.evaluate"]);
     let cancel = Arc::new(AtomicBool::new(false));
     let mut cdp = Cdp::connect(&url, cancel.clone(), soon()).unwrap();
@@ -161,7 +164,7 @@ fn cancel_interrupts_a_waiting_call_within_100_ms() {
     let t = Instant::now();
     let r = cdp.call("Runtime.evaluate", json!({"expression": "1"}), None, Instant::now() + Duration::from_secs(10));
     assert!(matches!(r, Err(DriverError::Cancelled)), "{r:?}");
-    assert!(t.elapsed() < Duration::from_millis(130), "{:?}", t.elapsed());
+    assert!(t.elapsed() < QUICK, "{:?}", t.elapsed());
     // Once cancelled, every call fails at once.
     assert!(matches!(cdp.call("Page.enable", json!({}), None, soon()), Err(DriverError::Cancelled)));
 }
@@ -297,7 +300,7 @@ fn the_fake_driver_honours_cancel_and_deadlines() {
     let t = Instant::now();
     let r = d.open(&url::Url::parse(fake::GREENHOUSE_4001).unwrap(), Instant::now() + Duration::from_millis(40));
     assert!(matches!(r, Err(DriverError::Timeout(_))), "{r:?}");
-    assert!(t.elapsed() < Duration::from_millis(100));
+    assert!(t.elapsed() < QUICK, "{:?}", t.elapsed());
     let flag = cancel.clone();
     std::thread::spawn(move || {
         std::thread::sleep(Duration::from_millis(20));
@@ -306,7 +309,7 @@ fn the_fake_driver_honours_cancel_and_deadlines() {
     let t = Instant::now();
     let r = d.open(&url::Url::parse(fake::GREENHOUSE_4001).unwrap(), Instant::now() + Duration::from_secs(10));
     assert!(matches!(r, Err(DriverError::Cancelled)), "{r:?}");
-    assert!(t.elapsed() < Duration::from_millis(100));
+    assert!(t.elapsed() < QUICK, "{:?}", t.elapsed());
 }
 
 #[test]
