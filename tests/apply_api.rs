@@ -560,6 +560,9 @@ fn a_captcha_box_on_the_form_is_left_for_last_and_holds_submit() {
     let refused = |rev| assert_eq!(code(ws.apply.submit(&sid, rev, true).unwrap_err()), (409, "captcha_waiting"));
     refused(s.review_rev);
     assert!(ws.ctl.fronts() > fronts, "the window with the CAPTCHA comes to the front");
+    // Told once the box has waited a few looks: a slow machine takes longer over them.
+    let told = || notices.lock().unwrap().iter().filter(|n: &&resume::scheduler::notify::Native| n.app_id.as_deref() == Some(app.as_str())).cloned().collect::<Vec<_>>();
+    wait(&ws, &sid, |_| !told().is_empty());
     // The picture puzzle opened from the box is still the user's turn, not a new hand-off.
     ws.ctl.set_captcha_wall(true);
     std::thread::sleep(Duration::from_millis(100));
@@ -577,7 +580,7 @@ fn a_captcha_box_on_the_form_is_left_for_last_and_holds_submit() {
     ws.apply.submit(&sid, s.review_rev, true).unwrap();
     wait_state(&ws, &sid, St::Submitted);
     assert_eq!(ws.ctl.submit_clicks(), 1);
-    let told: Vec<_> = notices.lock().unwrap().iter().filter(|n: &&resume::scheduler::notify::Native| n.app_id.as_deref() == Some(app.as_str())).cloned().collect();
+    let told = told();
     assert_eq!(told.len(), 1, "one notification: {told:?}");
     assert!(told[0].title.ends_with(" needs you") && told[0].body.contains("CAPTCHA"), "{told:?}");
 }
