@@ -12,7 +12,7 @@ import { formatElapsed } from '../../lib/time';
 import { toasts } from '../../lib/toast';
 import { sandbox } from '../../tutorials/sandbox';
 import { tutorialSignal } from '../../tutorials/signals';
-import { canAcceptDraft, chipLabel, chipTone, claudeStatus, cooldownLeft, fieldMarks, groupFields, isBlocked, isEditable, pagesText, trailText, progressSteps, reapplyText, sessionLive, shortDate, submitReason, summaryText } from './apply-model';
+import { canAcceptDraft, carriesOn, chipLabel, chipTone, claudeStatus, cooldownLeft, fieldMarks, groupFields, isBlocked, isEditable, pagesText, trailText, progressSteps, reapplyText, sessionLive, shortDate, submitReason, summaryText } from './apply-model';
 import '../../components/hud-chip';
 import '../../components/hud-drawer';
 import '../../components/hud-error';
@@ -708,7 +708,7 @@ export class HudApplyCard extends LitElement {
       announce(this.note);
       return true;
     }
-    if (e.code === 'rev_conflict' || e.code === 'bad_state' || e.code === 'blocked_fields' || e.code === 'cooldown') {
+    if (e.code === 'rev_conflict' || e.code === 'bad_state' || e.code === 'blocked_fields' || e.code === 'captcha_waiting' || e.code === 'cooldown') {
       await applyStore.refresh();
       if (e.code === 'rev_conflict') this.note = 'The form changed since you looked at it. Check it, then press Submit again.';
       else if (e.code === 'cooldown') this.note = '';
@@ -1163,6 +1163,12 @@ export class HudApplyCard extends LitElement {
     return html`<div class="card" data-testid="apply-fields">
       <p class="summary" data-testid="apply-summary" tabindex="-1">${summaryText(s)}</p>
       ${this.renderClaude(s)}
+      ${s.captcha_waiting
+        ? html`<div class="alert" data-testid="apply-captcha" role="alert">
+            <p><b>This form has a CAPTCHA.</b> Complete it in ${browserWindow()} to unlock Submit.</p>
+            <div class="actions"><button type="button" class="btn sm" data-testid="apply-captcha-show" @click=${() => void this.showBrave()}><sl-icon name="window" aria-hidden="true"></sl-icon>Show the CAPTCHA</button></div>
+          </div>`
+        : nothing}
       ${s.site_errors.length
         ? html`<div class="alert bad" data-testid="apply-site-errors" role="alert">
             <p><b>The site asked for changes:</b></p>
@@ -1201,7 +1207,7 @@ export class HudApplyCard extends LitElement {
   private renderHandoff(s: ApplySnapshot) {
     return html`<div class="alert" data-testid="apply-handoff" role="alert">
       ${s.handoff?.message ? html`<p>${s.handoff.message}</p>` : nothing}
-      <p class="note">${BrowserName()} is waiting for you. When you're done there, press Continue.</p>
+      <p class="note">${BrowserName()} is waiting for you. ${carriesOn(s) ? "Auto-apply carries on when you're done." : "When you're done there, press Continue."}</p>
     </div>`;
   }
 

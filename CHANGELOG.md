@@ -11,6 +11,16 @@ The version lives in `Cargo.toml`; `desktop/Cargo.toml`, `frontend/package.json`
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
+### Changed
+
+- A CAPTCHA on an application form no longer stops the filling: auto-apply fills in everything else, and
+  Submit unlocks once you have completed the CAPTCHA.
+- After a CAPTCHA or bot check in front of a page, auto-apply carries on by itself. You no longer press
+  Continue. Bullmastiff still never solves a CAPTCHA.
+- The Mac app sends a notification when a CAPTCHA is waiting for you.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

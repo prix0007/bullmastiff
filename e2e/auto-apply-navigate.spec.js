@@ -4,7 +4,7 @@
 // press shows up as a `login` hand-off.
 import { test, expect } from '@playwright/test';
 import {
-  APPLY_BASE, APPLY_E2E, APPLY_PENDING, JORDAN, applyApi, atsSubmissions, buildMission, cancelLeftover, card, ensureApplyReady, openApplyMenu, openResumes, resetAts,
+  APPLY_BASE, APPLY_E2E, APPLY_PENDING, JORDAN, applyApi, atsSubmissions, buildMission, cancelLeftover, card, ensureApplyReady, hand, openApplyMenu, openResumes, resetAts,
   resolveBlocking, trackSession, waitCooldown, waitForState,
 } from './apply.helpers.js';
 
@@ -87,6 +87,21 @@ test.describe('Auto-apply finds its way to the form', () => {
     expect(snap.handoff, JSON.stringify(snap.handoff)).toBeNull();
     expect(snap).toMatchObject({ ats: 'greenhouse', trail: [{ text: 'The form is on Greenhouse' }] });
     expect(snap.fields.find((f) => f.key === 'email')).toMatchObject({ value: JORDAN.email, status: 'filled' });
+    expect(await atsSubmissions(request)).toEqual([]);
+  });
+
+  test('5. A check in front of the form: handed over, then auto-apply carries on without Continue', async ({ page, request }) => {
+    let snap = await go(request, 'job-check');
+    expect(snap).toMatchObject({ state: 'handoff', handoff: { reason: 'captcha', submit_clicked: false }, fields: [] });
+    await openResumes(page, snap.app_id);
+    await (await openApplyMenu(page, snap.app_id)).getByTestId('apply-auto').click();
+    await expect(card(page).getByTestId('apply-handoff')).toContainText("Auto-apply carries on when you're done.");
+    // Continue with the check still there changes nothing.
+    const still = await applyApi.rescan(request, snap.session_id);
+    expect(await still.json()).toMatchObject({ state: 'handoff', handoff: { reason: 'captcha' } });
+    await hand(request, { action: 'clear_captcha', path: `/ats/${G}job-check` });
+    snap = await waitForState(request, ['review', 'needs_input']);
+    expect(byLabel(snap, 'Full name')).toMatchObject({ value: JORDAN.name, status: 'filled' });
     expect(await atsSubmissions(request)).toEqual([]);
   });
 

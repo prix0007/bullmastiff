@@ -162,6 +162,7 @@ function view(d: Demo): ApplySnapshot {
     pages_done: 0,
     page_line: null,
     trail: [],
+    captcha_waiting: false,
   };
 }
 

@@ -293,6 +293,8 @@ fn a_solved_captcha_is_not_a_hand_off() {
         assert!(probe.contains(token), "probe.js checks {token}");
     }
     assert!(probe.contains("solved"), "the CAPTCHA flag is off once a token is present");
+    assert!(resume::apply::js::SCAN.contains("(g-recaptcha|h-captcha|cf-turnstile)-response"), "the answer is never read as a form field");
+    assert!(!resume::apply::js::FILL.contains("captcha") && !resume::apply::js::ACT.contains("captcha"), "nothing fills or presses a CAPTCHA");
 }
 
 #[test]

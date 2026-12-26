@@ -1801,6 +1801,8 @@ export interface ApplySnapshot {
   page_line?: string | null;
   /** How the app got from the listing to the form: what it pressed, and Claude's reason when Claude chose. */
   trail?: Array<{ text: string; why: string | null }>;
+  /** The form is filled in and its CAPTCHA box waits for the user: no Submit until it's done. */
+  captcha_waiting?: boolean;
 }
 
 export type OverrideAction = 'set' | 'accept_draft' | 'skip' | 'decline' | 'reload';

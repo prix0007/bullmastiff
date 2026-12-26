@@ -57,7 +57,10 @@ pub struct FakePage {
     /// The adapter's page markers are on the page.
     pub markers: bool,
     pub fields: Vec<ScannedField>,
+    /// A CAPTCHA box on the form (with `markers`), or a check in the way of everything.
     pub captcha: bool,
+    /// The CAPTCHA covers the page: nothing can be filled in behind it.
+    pub captcha_wall: bool,
     pub login: bool,
     pub mfa: bool,
     pub bot_check: bool,
@@ -104,6 +107,7 @@ impl FakePage {
             markers: true,
             fields,
             captcha: false,
+            captcha_wall: false,
             login: false,
             mfa: false,
             bot_check: false,
@@ -191,6 +195,13 @@ impl FakeControl {
 
     pub fn set_captcha(&self, on: bool) {
         self.with_page(|p| p.captcha = on);
+    }
+    /// A CAPTCHA that covers the page.
+    pub fn set_captcha_wall(&self, on: bool) {
+        self.with_page(|p| {
+            p.captcha = on;
+            p.captcha_wall = on;
+        });
     }
 
     pub fn set_login(&self, on: bool) {
@@ -491,7 +502,7 @@ impl FakeDriver {
             "next": flag(|p| p.markers && !p.steps.is_empty()) && !w.confirmation,
             "final_submit": flag(|p| p.markers && p.steps.is_empty()) && !w.confirmation,
             "confirmation": w.confirmation,
-            "captcha": flag(|p| p.captcha), "login": flag(|p| p.login), "mfa": flag(|p| p.mfa), "bot_check": flag(|p| p.bot_check),
+            "captcha": flag(|p| p.captcha), "captcha_box": flag(|p| p.captcha && p.markers && !p.captcha_wall && !p.weak) && !w.confirmation, "login": flag(|p| p.login), "mfa": flag(|p| p.mfa), "bot_check": flag(|p| p.bot_check),
             "site_errors": errors,
             // probe.js's candidates: never a final submit or a back/cancel/save-for-later button.
             "buttons": page.filter(|p| on_page && p.markers && !p.steps.is_empty() && !w.confirmation).map(|p| Self::buttons(p).into_iter().filter(|b| !guarded(b)).collect::<Vec<_>>()).unwrap_or_default(),

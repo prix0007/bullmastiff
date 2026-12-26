@@ -68,7 +68,7 @@ async fn the_export_carries_attempts_without_values_or_screenshots() {
     sign_in(&h).await;
     let app = mission(&h.ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4002);
     let sid = start(&h.ws, &app).session_id;
-    wait_state(&h.ws, &sid, St::Handoff);
+    wait_state(&h.ws, &sid, St::NeedsInput);
     h.ws.ctl.confirm_in_browser();
     wait_state(&h.ws, &sid, St::Submitted);
     let res = tower::ServiceExt::oneshot(h.app.clone(), req(Method::POST, "/api/export?format=json", Some(json!({})), false)).await.unwrap();

@@ -179,7 +179,7 @@ describe('the apply card names the chosen browser', () => {
 
   it('hand-off: "Edge is waiting for you" with Show in Edge', async () => {
     await mount('session-handoff.json');
-    expect(text()).toContain("Edge is waiting for you. When you're done there, press Continue.");
+    expect(text()).toContain("Edge is waiting for you. Auto-apply carries on when you're done.");
     expect(card.shadowRoot!.querySelector('[data-testid="apply-show-browser"]')?.textContent?.trim()).toBe('Show in Edge');
     expect(text()).toContain('Done in the Edge window?');
     expect(text()).not.toContain('Brave');

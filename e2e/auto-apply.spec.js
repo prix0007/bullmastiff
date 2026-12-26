@@ -498,40 +498,33 @@ test.describe('Auto-apply in the HUD (D29)', () => {
       expect(subs[1].fields.phone).toBe(JORDAN.phone);
     });
 
-    test('5a. Hand-off on a CAPTCHA (4002): the message, Continue while still blocked, the 3 s gap, then Continue after the user is done', async ({ page, request }) => {
+    test('5a. A CAPTCHA box on the form (4002): everything else is filled first, Submit waits, and opens by itself once the user has done it', async ({ page, request }) => {
       await need(request, ['captcha']);
       await page.setViewportSize({ width: 1440, height: 900 });
       await resetAts(request);
       await openResumes(page, apps.captcha);
       await startFromMenu(page, apps.captcha);
-      let snap = await waitForState(request, 'handoff');
-      expect(snap.handoff).toMatchObject({ reason: 'captcha', submit_clicked: false });
-      const alert = card(page).getByTestId('apply-handoff');
-      await expect(alert).toHaveAttribute('role', 'alert');
-      await expect(alert).toContainText("This site wants you to prove you're human. Complete the check in the auto-apply window yourself. Bullmastiff never solves these.");
-      await expect(alert).toContainText("Brave is waiting for you. When you're done there, press Continue.");
-      const buttons = card(page).locator('.confirm-row button');
-      await expect(card(page).getByTestId('apply-continue')).toHaveClass(/primary/);
-      await expect(buttons.last()).toHaveText('Continue');
-
-      // Continue with the CAPTCHA still there: still handoff; a second Continue within 3 s is 429.
-      // Wait for the UI's own rescan to land first, so the API call below is the second one.
-      const [first] = await Promise.all([page.waitForResponse((r) => /\/rescan$/.test(new URL(r.url()).pathname)), card(page).getByTestId('apply-continue').click()]);
-      expect(first.status()).toBe(200);
-      snap = await waitForState(request, 'handoff');
-      expect(snap.handoff.reason).toBe('captcha');
-      const quick = await applyApi.rescan(request, snap.session_id);
-      expect(quick.status()).toBe(429);
-      expect((await quick.json()).code).toBe('cooldown');
-
-      // The user completes the check in Brave; Continue fills the form.
-      await hand(request, { action: 'clear_captcha', path: `/ats/${FIX.captcha}` });
-      await waitCooldown(request);
-      await page.waitForTimeout(3_100);
-      await card(page).getByTestId('apply-continue').click();
-      snap = await waitForState(request, ['review', 'needs_input']);
+      let snap = await waitForState(request, ['review', 'needs_input', 'handoff']);
+      expect(snap.handoff).toBeNull();
+      expect(snap).toMatchObject({ captcha_waiting: true, can_submit: false });
       expect(snap.fields.find((f) => f.key === 'first_name')).toMatchObject({ value: JORDAN.first, status: 'filled' });
+      expect(snap.fields.some((f) => /captcha/i.test(f.label)), 'the CAPTCHA is not a field').toBe(false);
+      const alert = card(page).getByTestId('apply-captcha');
+      await expect(alert).toHaveAttribute('role', 'alert');
+      await expect(alert).toContainText('This form has a CAPTCHA.');
+
+      snap = await resolveBlocking(request, snap);
+      const early = await applyApi.submit(request, snap.session_id, snap.review_rev);
+      expect(early.status()).toBe(409);
+      expect((await early.json()).code).toBe('captcha_waiting');
+      await expect(card(page).getByTestId('apply-submit')).toHaveAttribute('aria-disabled', 'true');
       expect(await atsSubmissions(request)).toEqual([]);
+
+      // The user completes the check in Brave: no Continue, no Re-check.
+      await hand(request, { action: 'clear_captcha', path: `/ats/${FIX.captcha}` });
+      await expect(alert).toHaveCount(0);
+      await expect(card(page).getByTestId('apply-submit')).toHaveAttribute('aria-disabled', 'false');
+      expect(await atsSubmissions(request), 'completing it never submits').toEqual([]);
 
       // Cancel: nothing sent, the mission unchanged.
       await card(page).locator('.confirm-row').getByTestId('apply-cancel').click();
@@ -541,13 +534,13 @@ test.describe('Auto-apply in the HUD (D29)', () => {
       expect((await mission(request, apps.captcha)).status).toBe('generated');
     });
 
-    test('5b. Sent by hand in Brave during a hand-off: "You sent it in Brave" asks "Mark as Applied?" and marks only on the click', async ({ page, request }) => {
+    test('5b. Sent by hand in Brave while its CAPTCHA waits: "You sent it in Brave" asks "Mark as Applied?" and marks only on the click', async ({ page, request }) => {
       await need(request, ['captcha']);
       await page.setViewportSize({ width: 1440, height: 900 });
       await resetAts(request);
       await openResumes(page, apps.captcha);
       await startFromMenu(page, apps.captcha);
-      await waitForState(request, 'handoff');
+      await waitForState(request, ['review', 'needs_input']);
       expect(await atsSubmissions(request)).toEqual([]);
       // The user completes the CAPTCHA and presses the site's own submit button in Brave.
       await hand(request, { action: 'clear_captcha', path: `/ats/${FIX.captcha}` });

@@ -54,5 +54,6 @@
   "fill_all": false,
   "pages_done": 0,
   "page_line": null,
-  "trail": []
+  "trail": [],
+  "captcha_waiting": false
 }

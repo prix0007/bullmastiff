@@ -100,11 +100,38 @@ describe('each snapshot renders its view (D18)', () => {
     const alert = q('[data-testid="apply-handoff"]')!;
     expect(alert.getAttribute('role')).toBe('alert');
     expect(alert.textContent).toContain("This site wants you to prove you're human.");
-    expect(alert.textContent).toContain("Brave is waiting for you. When you're done there, press Continue.");
+    expect(alert.textContent).toContain("Brave is waiting for you. Auto-apply carries on when you're done.");
     const buttons = qa('.confirm-row button');
     expect(buttons.map((b) => b.textContent?.trim())).toEqual(['Cancel', 'Continue']);
     expect(buttons[1]!.classList.contains('primary')).toBe(true);
     expect(primaries()).toHaveLength(1);
+  });
+
+  it('a sign-in, or a check after the Submit click, still asks for Continue', async () => {
+    const s = snap('session-handoff.json');
+    await mountWith({ ...s, handoff: { ...s.handoff!, submit_clicked: true } });
+    expect(q('[data-testid="apply-handoff"]')!.textContent).toContain("When you're done there, press Continue.");
+    applyStore.track({ ...s, event_seq: s.event_seq + 1, handoff: { ...s.handoff!, reason: 'login' } });
+    await settle(card);
+    expect(q('[data-testid="apply-handoff"]')!.textContent).toContain("When you're done there, press Continue.");
+  });
+
+  it("a CAPTCHA on the form: says so, offers the window, and Submit sends nothing until it's done", async () => {
+    const f = fakeFetch({});
+    const s = { ...snap('session-review.json'), captcha_waiting: true, can_submit: false };
+    await mountWith(s);
+    expect(q('[data-testid="apply-captcha"]')!.getAttribute('role')).toBe('alert');
+    expect(q('[data-testid="apply-captcha-show"]')?.textContent?.trim()).toBe('Show the CAPTCHA');
+    const submit = q<HTMLButtonElement>('[data-testid="apply-submit"]')!;
+    expect(submit.getAttribute('aria-disabled')).toBe('true');
+    expect(q('[data-testid="apply-submit-reason"]')?.textContent?.trim()).toBe('Complete the CAPTCHA in the Brave window first.');
+    submit.click();
+    await settle(card);
+    expect(f.calls.filter((c) => c.method === 'POST')).toEqual([]);
+    applyStore.track({ ...s, event_seq: s.event_seq + 1, captcha_waiting: false, can_submit: true });
+    await settle(card);
+    expect(q('[data-testid="apply-captcha"]')).toBeNull();
+    expect(q('[data-testid="apply-submit"]')!.getAttribute('aria-disabled')).toBe('false');
   });
 
   it('failed: hud-error with the message and Retry, Show in Brave and Close Brave', async () => {

@@ -132,6 +132,8 @@ function (arg) {
     const type = (el.getAttribute('type') || '').toLowerCase();
     // A2: a password is never read or filled (a sign-up form hands off as a login instead).
     if (el.tagName === 'INPUT' && ['hidden', 'submit', 'button', 'reset', 'image', 'password'].includes(type)) continue;
+    // A CAPTCHA's answer is the user's and the site's: never read as a field, never filled.
+    if (/^(g-recaptcha|h-captcha|cf-turnstile)-response/.test(el.name || '')) continue;
     const control = controlOf(el);
     // Styled upload buttons often hide the real input: its wrapper decides.
     const shown = control === 'file' ? visible(el) || visible(el.parentElement) : visible(el);
