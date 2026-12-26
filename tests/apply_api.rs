@@ -294,7 +294,7 @@ fn no_submit_click_without_a_submit_command_with_the_current_rev_and_confirm() {
     assert_eq!(code(ws.apply.submit(&sid, s2.review_rev, false).unwrap_err()), (400, "bad_request"));
     assert_eq!(ws.ctl.submit_clicks(), 0, "after refused submits");
     // Hand-off and cancel: no click.
-    ws.ctl.set_captcha(true);
+    ws.ctl.set_captcha_wall(true);
     wait_state(&ws, &sid, St::Handoff);
     assert_eq!(code(ws.apply.submit(&sid, s2.review_rev, true).unwrap_err()), (409, "bad_state"));
     ws.apply.cancel(&sid).unwrap();
@@ -500,7 +500,7 @@ fn no_confirmation_fails_without_marking_applied() {
 
 #[test]
 fn a_confirmation_the_user_sent_in_brave_asks_before_marking_applied() {
-    let ws = ws();
+    let ws = ws_with(vec![walled_4002()], fast());
     let app = mission(&ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4002);
     let sid = start(&ws, &app).session_id;
     let s = wait_state(&ws, &sid, St::Handoff);
@@ -535,9 +535,76 @@ fn mark_applied_is_refused_for_the_apps_own_submission_and_while_running() {
 
 // ------------------------------------------------------------------ hand-offs (D21)
 
+/// 4002 with its CAPTCHA in front of the whole page.
+pub fn walled_4002() -> FakePage {
+    let mut p = fake::greenhouse_4002();
+    p.captcha_wall = true;
+    p
+}
+
+#[test]
+fn a_captcha_box_on_the_form_is_left_for_last_and_holds_submit() {
+    let notices = Arc::new(std::sync::Mutex::new(vec![]));
+    let sink = notices.clone();
+    resume::scheduler::notify::set_native_sink(Some(Arc::new(move |n| sink.lock().unwrap().push(n))));
+    let ws = ws();
+    let app = mission(&ws, "Demo-Robotics-Captcha-Box", fake::GREENHOUSE_4002);
+    let sid = start(&ws, &app).session_id;
+    let s = wait(&ws, &sid, |s| matches!(s.state, St::NeedsInput | St::Review | St::Handoff));
+    assert_ne!(s.state, St::Handoff, "the rest is filled in first");
+    assert_eq!(field(&s, "last_name").value, "Sample");
+    assert!(s.captcha_waiting);
+    let s = to_review(&ws, &sid);
+    assert!(s.captcha_waiting && !s.can_submit);
+    let fronts = ws.ctl.fronts();
+    let refused = |rev| assert_eq!(code(ws.apply.submit(&sid, rev, true).unwrap_err()), (409, "captcha_waiting"));
+    refused(s.review_rev);
+    assert!(ws.ctl.fronts() > fronts, "the window with the CAPTCHA comes to the front");
+    // Told once the box has waited a few looks: a slow machine takes longer over them.
+    let told = || notices.lock().unwrap().iter().filter(|n: &&resume::scheduler::notify::Native| n.app_id.as_deref() == Some(app.as_str())).cloned().collect::<Vec<_>>();
+    wait(&ws, &sid, |_| !told().is_empty());
+    // The picture puzzle opened from the box is still the user's turn, not a new hand-off.
+    ws.ctl.set_captcha_wall(true);
+    std::thread::sleep(Duration::from_millis(100));
+    let s = ws.apply.get(&sid).unwrap();
+    assert_eq!((s.state, s.captcha_waiting, s.can_submit), (St::Review, true, false));
+    refused(s.review_rev);
+    // Done: Submit opens. The answer expires: it closes again.
+    ws.ctl.set_captcha_wall(false);
+    wait(&ws, &sid, |s| s.can_submit && !s.captcha_waiting);
+    ws.ctl.set_captcha(true);
+    wait(&ws, &sid, |s| !s.can_submit && s.captcha_waiting);
+    ws.ctl.set_captcha(false);
+    let s = wait(&ws, &sid, |s| s.can_submit);
+    assert_eq!(ws.ctl.submit_clicks(), 0, "completing the CAPTCHA never submits");
+    ws.apply.submit(&sid, s.review_rev, true).unwrap();
+    wait_state(&ws, &sid, St::Submitted);
+    assert_eq!(ws.ctl.submit_clicks(), 1);
+    let told = told();
+    assert_eq!(told.len(), 1, "one notification: {told:?}");
+    assert!(told[0].title.ends_with(" needs you") && told[0].body.contains("CAPTCHA"), "{told:?}");
+}
+
+#[test]
+fn a_check_after_the_submit_click_never_carries_on_by_itself() {
+    let mut p = fake::greenhouse_4001();
+    p.on_submit = vec![SubmitOutcome::Captcha];
+    let ws = ws_with(vec![p], fast());
+    let app = mission(&ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4001);
+    let sid = start(&ws, &app).session_id;
+    let s = to_review(&ws, &sid);
+    ws.apply.submit(&sid, s.review_rev, true).unwrap();
+    wait_state(&ws, &sid, St::Handoff);
+    ws.ctl.set_captcha(false);
+    std::thread::sleep(Duration::from_millis(150));
+    assert_eq!(ws.apply.get(&sid).unwrap().state, St::Handoff, "the site may be sending it");
+    ws.ctl.confirm_in_browser();
+    assert_eq!(wait_state(&ws, &sid, St::Submitted).result.unwrap().submitted_by, "app");
+}
+
 #[test]
 fn hand_offs_name_their_reason_and_fill_nothing() {
-    let ws = ws();
+    let ws = ws_with(vec![walled_4002(), fake::greenhouse_4003()], fast());
     let cases = [
         (fake::GREENHOUSE_4002, "captcha", "This site wants you to prove you're human. Complete the check in the auto-apply window yourself. Bullmastiff never solves these."),
         (fake::GREENHOUSE_4003, "login", "This listing asks you to sign in. Sign in in the auto-apply window (it's a separate browser profile just for auto-apply), then press Continue. Bullmastiff never creates accounts or types passwords."),
@@ -585,15 +652,16 @@ fn missing_markers_hand_off_as_unknown_page_and_continue_after_the_user_fixes_it
 }
 
 #[test]
-fn continue_after_login_fills_and_keeps_what_the_user_typed() {
-    let ws = ws();
+fn a_completed_check_carries_on_without_continue_and_keeps_what_the_user_typed() {
+    let ws = ws_with(vec![walled_4002()], fast());
     let app = mission(&ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4002);
     let sid = start(&ws, &app).session_id;
     wait_state(&ws, &sid, St::Handoff);
+    std::thread::sleep(Duration::from_millis(150));
+    assert_eq!(ws.apply.get(&sid).unwrap().state, St::Handoff, "nothing moves until the user has done it");
+    assert!(ws.ctl.fills().is_empty());
     ws.ctl.set_value("#first_name", "Jo");
-    ws.ctl.set_captcha(false);
-    std::thread::sleep(Duration::from_millis(250));
-    ws.apply.rescan(&sid).unwrap();
+    ws.ctl.set_captcha_wall(false);
     let s = wait(&ws, &sid, |s| matches!(s.state, St::NeedsInput | St::Review));
     let first = field(&s, "first_name");
     assert_eq!((first.value.as_str(), first.source.as_str()), ("Jo", "browser"));
@@ -794,7 +862,7 @@ fn a_hand_sent_confirmation_not_marked_needs_apply_again_anyway() {
     let ws = ws();
     let app = mission(&ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4002);
     let sid = start(&ws, &app).session_id;
-    wait_state(&ws, &sid, St::Handoff);
+    wait_state(&ws, &sid, St::NeedsInput);
     ws.ctl.confirm_in_browser();
     wait_state(&ws, &sid, St::Submitted);
     // "Not now": the mission stays Generated, and the next start asks first.
@@ -838,7 +906,7 @@ fn a_marked_hand_send_set_back_to_generated_warns_as_sent_in_brave() {
     let ws = ws();
     let app = mission(&ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4002);
     let sid = start(&ws, &app).session_id;
-    wait_state(&ws, &sid, St::Handoff);
+    wait_state(&ws, &sid, St::NeedsInput);
     ws.ctl.confirm_in_browser();
     wait_state(&ws, &sid, St::Submitted);
     ws.apply.mark_applied(&sid).unwrap();
@@ -1122,7 +1190,7 @@ pub mod http {
         let mut hang = fake::greenhouse_4005();
         hang.url = fake::GREENHOUSE_4001.into();
         hang.hang_on_load = true;
-        let h = hws_with(vec![fake::greenhouse_4002(), hang], fast(), false);
+        let h = hws_with(vec![walled_4002(), hang], fast(), false);
         sign_in(&h).await;
         let a = mission(&h.ws, "Demo-Robotics-Captcha", fake::GREENHOUSE_4002);
         let (_, v) = call(&h.app, req(Method::POST, &format!("/api/apply/{a}/start"), Some(json!({})), false)).await;
@@ -1362,7 +1430,7 @@ pub mod http {
         let _ = call(&h3b.app, post(format!("/api/apply/sessions/{sid3}/cancel"), json!({}))).await;
         let _ = ok;
         // maybe_applied (D32): sent in Brave, not marked, then a start without "Apply again anyway".
-        let h5 = hws();
+        let h5 = hws_with(vec![walled_4002()], fast(), false);
         sign_in(&h5).await;
         let m5 = mission(&h5.ws, "Demo-Robotics-Captcha", fake::GREENHOUSE_4002);
         let (_, v) = call(&h5.app, post(format!("/api/apply/{m5}/start"), json!({}))).await;
@@ -1595,18 +1663,18 @@ mod review {
         let s = to_review(&ws, &sid);
         ws.apply.submit(&sid, s.review_rev, true).unwrap();
         wait_state(&ws, &sid, St::NeedsInput);
-        ws.ctl.set_captcha(true);
+        ws.ctl.set_captcha_wall(true);
         let s = wait_state(&ws, &sid, St::Handoff);
         assert!(!s.handoff.unwrap().submit_clicked, "the refused click is over");
         ws.apply.cancel(&sid).map(|_| ()).unwrap_or_else(|e| panic!("cancel is still possible: {e}"));
         // And in a session that is not cancelled: the user sends it in Brave.
-        ws.ctl.set_captcha(false);
+        ws.ctl.set_captcha_wall(false);
         let app2 = mission(&ws, "Demo-Robotics-Frontend-Two", fake::GREENHOUSE_4005);
         let sid2 = start(&ws, &app2).session_id;
         let s = to_review(&ws, &sid2);
         ws.apply.submit(&sid2, s.review_rev, true).unwrap();
         wait_state(&ws, &sid2, St::NeedsInput);
-        ws.ctl.set_captcha(true);
+        ws.ctl.set_captcha_wall(true);
         wait_state(&ws, &sid2, St::Handoff);
         ws.ctl.confirm_in_browser();
         let s = wait_state(&ws, &sid2, St::Submitted);
@@ -1649,7 +1717,7 @@ mod review {
         let ws = ws();
         let app = mission(&ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4002);
         let sid = start(&ws, &app).session_id;
-        wait_state(&ws, &sid, St::Handoff);
+        wait_state(&ws, &sid, St::NeedsInput);
         ws.ctl.confirm_in_browser();
         wait_state(&ws, &sid, St::Submitted);
         let a = ws.tracker().get(&app).cloned().unwrap();
@@ -1716,7 +1784,7 @@ mod review {
         let ws = ws();
         let app = mission(&ws, "Demo-Robotics-Frontend", fake::GREENHOUSE_4002);
         let sid = start(&ws, &app).session_id;
-        wait_state(&ws, &sid, St::Handoff);
+        wait_state(&ws, &sid, St::NeedsInput);
         ws.ctl.confirm_in_browser();
         wait_state(&ws, &sid, St::Submitted);
         let (a, b) = (ws.apply.clone(), ws.apply.clone());

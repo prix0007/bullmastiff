@@ -1,6 +1,6 @@
 import type { Application, ApplyField, ApplySnapshot, ApplyState, FieldGroup, FieldSource, MissionApply, MissionsDoc } from '../../api';
 import type { ChipTone } from '../../components/hud-chip';
-import { browserName } from '../../lib/browser-name';
+import { browserName, browserWindow } from '../../lib/browser-name';
 
 /**
  * Pure helpers behind auto-apply's Apply menu and review card (add-auto-apply, design D1, D11, D18,
@@ -121,17 +121,23 @@ export function cooldownLeft(s: Pick<ApplySnapshot, 'cooldown_until_ms'>, now = 
   return left > 0 ? Math.ceil(left / 1000) : 0;
 }
 
-/** Submit sends nothing: outside review, or with fields that need the user. */
-export function isBlocked(s: Pick<ApplySnapshot, 'state' | 'blocking'>): boolean {
-  return s.state !== 'review' || s.blocking.length > 0;
+/** Submit sends nothing: outside review, with fields that need the user, or before the form's CAPTCHA is done. */
+export function isBlocked(s: Pick<ApplySnapshot, 'state' | 'blocking' | 'captcha_waiting'>): boolean {
+  return s.state !== 'review' || s.blocking.length > 0 || !!s.captcha_waiting;
 }
 
 /** The line under Submit (D18.5). */
 export function submitReason(s: ApplySnapshot, now = Date.now()): string {
   if (s.blocking.length) return blockingText(s.blocking.length);
+  if (s.captcha_waiting) return `Complete the CAPTCHA in ${browserWindow()} first.`;
   const left = cooldownLeft(s, now);
   if (left) return `You can submit again in ${left} s.`;
   return 'Nothing is sent until you press this.';
+}
+
+/** A hand-off that ends by itself once the check is done (never after the Submit click). */
+export function carriesOn(s: Pick<ApplySnapshot, 'handoff'>): boolean {
+  return !!s.handoff && !s.handoff.submit_clicked && (s.handoff.reason === 'captcha' || s.handoff.reason === 'bot_check');
 }
 
 /** How the session's state reads in "Show auto-apply (<state>)". */

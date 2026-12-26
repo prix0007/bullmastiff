@@ -237,6 +237,9 @@ pub struct Snapshot {
     /// How the app got from the listing to the form ([`navigate`]).
     #[serde(default)]
     pub trail: Vec<navigate::TrailStep>,
+    /// The form is filled in and its CAPTCHA box waits for the user: no Submit until it's done.
+    #[serde(default)]
+    pub captcha_waiting: bool,
 }
 
 /// One event (D27): never values, labels or URLs.
@@ -671,6 +674,7 @@ impl ApplyState {
             pages_done: 0,
             page_line: None,
             trail: vec![],
+            captcha_waiting: false,
         };
         let (tx, rx) = mpsc::channel();
         let (events, _) = tokio::sync::broadcast::channel(CHANNEL);
@@ -917,6 +921,9 @@ struct Probe {
     confirmation: bool,
     #[serde(default)]
     captcha: bool,
+    /// The CAPTCHA is only a box on the application form.
+    #[serde(default)]
+    captcha_box: bool,
     #[serde(default)]
     login: bool,
     #[serde(default)]
@@ -983,6 +990,12 @@ impl From<DriverError> for Stop {
 
 /// How long a read-only page script is retried while the page navigates (Task C).
 const PROBE_RETRY: Duration = Duration::from_secs(3);
+/// How often a session carries on by itself after a CAPTCHA or bot check; then Continue does it.
+const MAX_AUTO_CONTINUES: u32 = 5;
+/// Looks in a row that must show the check gone before carrying on.
+const CLEAR_LOOKS: u32 = 2;
+/// Looks before the user is notified: some checks pass on their own within seconds.
+const NOTIFY_LOOKS: u32 = 5;
 /// The failure codes of a page that can't be read right now: waited out while the user may be
 /// acting in Brave (opening, a hand-off, review), never `internal`.
 const UNREADABLE: [&str; 4] = ["page_changed", "page_unreadable", "browser_not_responding", "browser_error"];
@@ -1057,6 +1070,14 @@ struct Runner {
     /// The form as last read has a closed section; the sections opened so far.
     closed: bool,
     sections: Vec<String>,
+    /// The form's CAPTCHA box is still open in review (the snapshot's `captcha_waiting`).
+    captcha_waiting: bool,
+    /// Looks in a row that showed a check waiting, and whether the user was notified of it.
+    captcha_looks: u32,
+    captcha_told: bool,
+    /// Looks in a row that showed the hand-off's check gone, and the times it carried on.
+    clear_looks: u32,
+    auto_continues: u32,
 }
 
 /// What one look for the way to the form came to.
@@ -1126,6 +1147,11 @@ impl Runner {
             options: HashMap::new(),
             closed: false,
             sections: vec![],
+            captcha_waiting: false,
+            captcha_looks: 0,
+            captcha_told: false,
+            clear_looks: 0,
+            auto_continues: 0,
         }
     }
 
@@ -1203,6 +1229,8 @@ impl Runner {
         if to != from {
             eprintln!("auto-apply: {} -> {}", from.as_str(), to.as_str());
         }
+        self.captcha_waiting &= matches!(to, St::Review | St::NeedsInput);
+        let captcha = self.captcha_waiting;
         let blocking_n = self.fields.iter().filter(|f| f.view.blocking).count();
         self.s.update(|s| {
             if s.state != to {
@@ -1214,7 +1242,8 @@ impl Runner {
                 other => step_for(other).into(),
             };
             s.can_cancel = !to.terminal() && to != St::Submitting;
-            s.can_submit = to == St::Review;
+            s.captcha_waiting = captcha;
+            s.can_submit = to == St::Review && !captcha;
             if to != St::Handoff {
                 s.handoff = None;
             }
@@ -1664,11 +1693,21 @@ impl Runner {
         if p.host != self.listing.target_host {
             return Some("off_domain");
         }
+        // Everything else can be filled in first; Submit waits for it (`captcha_waiting`).
+        if self.captcha_on_form(p) {
+            return None;
+        }
         p.blocker()
+    }
+
+    /// The CAPTCHA is a box on the form, or the puzzle the user opened from it.
+    fn captcha_on_form(&self, p: &Probe) -> bool {
+        p.captcha_box || (p.captcha && p.page && self.captcha_waiting)
     }
 
     fn handoff_message(&self, reason: &str, detail: Option<&str>, host: &str) -> String {
         match reason {
+            "captcha" if self.submit_clicked => "This site wants you to prove you're human. Complete the check in the auto-apply window yourself. Bullmastiff never solves these. If the page doesn't move on after that, press Continue.".into(),
             "captcha" => "This site wants you to prove you're human. Complete the check in the auto-apply window yourself. Bullmastiff never solves these.".into(),
             "login" => "This listing asks you to sign in. Sign in in the auto-apply window (it's a separate browser profile just for auto-apply), then press Continue. Bullmastiff never creates accounts or types passwords.".into(),
             "step_stuck" => "The form didn't move to the next page. Check the auto-apply window, then press Continue.".into(),
@@ -1692,6 +1731,7 @@ impl Runner {
         let message = self.handoff_message(reason, detail, &host);
         let clicked = self.submit_clicked;
         let _ = self.drv().bring_to_front();
+        (self.captcha_looks, self.captcha_told, self.clear_looks) = (0, false, 0);
         self.s.update(|s| {
             s.handoff = Some(Handoff { reason: reason.into(), message, submit_clicked: clicked });
             s.progress = None;
@@ -1941,6 +1981,8 @@ impl Runner {
         if !self.after_fill()? {
             return Ok(());
         }
+        // Submit is never open for a moment while the form's CAPTCHA isn't done.
+        self.captcha_waiting = self.probe().is_ok_and(|p| p.captcha_box);
         self.settle("review");
         Ok(())
     }
@@ -2196,6 +2238,11 @@ impl Runner {
         if let Some(reason) = self.blocker_of(&p) {
             return self.handoff(reason, None);
         }
+        // Next waits for the form's CAPTCHA too: `note_captcha` tries again once it's done.
+        if self.captcha_on_form(&p) {
+            self.note_captcha(true);
+            return Ok(());
+        }
         // apply-agent-context B: the agent's Next pick, when the page still shows that button.
         let pick = self.plan_next.clone().filter(|b| p.buttons.contains(b));
         if p.confirmation || p.final_submit || (!p.next && pick.is_none()) {
@@ -2279,6 +2326,8 @@ impl Runner {
         if !self.after_fill()? {
             return Ok(());
         }
+        // Submit is never open for a moment while the form's CAPTCHA isn't done.
+        self.captcha_waiting = self.probe().is_ok_and(|p| p.captcha_box);
         self.settle("review");
         if again {
             self.try_next = false;
@@ -2529,8 +2578,76 @@ impl Runner {
             if let Some(reason) = self.blocker_of(&p) {
                 return self.handoff(reason, None);
             }
+            self.note_captcha(self.captcha_on_form(&p));
+        }
+        self.tell_captcha();
+        if st == St::Handoff {
+            self.carry_on(&p);
         }
         Ok(())
+    }
+
+    /// In review: the form's CAPTCHA box appeared, was completed, or expired again.
+    fn note_captcha(&mut self, on: bool) {
+        if self.captcha_waiting == on {
+            return;
+        }
+        self.captcha_waiting = on;
+        let review = self.state() == St::Review;
+        self.s.update(|s| {
+            s.captcha_waiting = on;
+            s.can_submit = review && !on;
+        });
+        self.try_next |= !on && review && self.adapter.steps().is_some();
+        self.s.emit("review");
+    }
+
+    /// One notification per hand-off, and one per session for the box on the form, once the check
+    /// has waited a few looks.
+    fn tell_captcha(&mut self) {
+        let handoff = self.s.snapshot().handoff.filter(|h| matches!(h.reason.as_str(), "captcha" | "bot_check"));
+        if !self.captcha_waiting && handoff.is_none() {
+            self.captcha_looks = 0;
+            return;
+        }
+        self.captcha_looks += 1;
+        if self.captcha_told || self.captcha_looks < NOTIFY_LOOKS {
+            return;
+        }
+        self.captcha_told = true;
+        let company = self.s.snapshot().company;
+        crate::scheduler::notify::native(crate::scheduler::notify::captcha_notice(&company, &self.app.id, self.captcha_waiting, handoff.is_some_and(|h| h.submit_clicked)));
+    }
+
+    /// The user completed the check (or the site let the browser through): carry on without
+    /// Continue. Never after the Submit click, when the site may be sending the application.
+    fn carry_on(&mut self, p: &Probe) {
+        let check = self.s.snapshot().handoff.is_some_and(|h| !h.submit_clicked && matches!(h.reason.as_str(), "captcha" | "bot_check"));
+        let look_again = self.look_again(p);
+        if !check || self.auto_continues >= MAX_AUTO_CONTINUES || !p.ready || self.blocker_of(p).is_some() || !(p.page || look_again) {
+            self.clear_looks = 0;
+            return;
+        }
+        self.clear_looks += 1;
+        if self.clear_looks >= CLEAR_LOOKS {
+            self.auto_continues += 1;
+            self.last_activity = Instant::now();
+            self.resume_filling(look_again);
+        }
+    }
+
+    /// Past a check, and the listing is back: the app looks for the form again.
+    fn look_again(&self, p: &Probe) -> bool {
+        !p.page && self.listing.ats == Ats::Generic && self.untouched()
+    }
+
+    fn resume_filling(&mut self, look_again: bool) {
+        if look_again {
+            self.nav_pressed.clear();
+            self.nav_seen.clear();
+        }
+        self.go(Ev::BlockerGone);
+        self.s.emit("state");
     }
 
     /// D6: the app's own submission only while its click is still the one in flight (a hand-off
@@ -2565,11 +2682,7 @@ impl Runner {
             }
             // Past a sign-in or a check, and the listing is back: the app looks for the form again.
             let wall = self.s.snapshot().handoff.is_some_and(|h| matches!(h.reason.as_str(), "login" | "mfa" | "captcha" | "bot_check"));
-            let look_again = wall && !p.page && self.listing.ats == Ats::Generic && self.untouched();
-            if look_again {
-                self.nav_pressed.clear();
-                self.nav_seen.clear();
-            }
+            let look_again = wall && self.look_again(&p);
             if p.confirmation {
                 self.confirmed(self.confirmed_by()).map_err(to_err)?;
                 return Ok(self.s.snapshot());
@@ -2583,8 +2696,7 @@ impl Runner {
                 self.s.emit("handoff");
                 return Ok(self.s.snapshot());
             }
-            self.go(Ev::BlockerGone);
-            self.s.emit("state");
+            self.resume_filling(look_again);
             return Ok(self.s.snapshot());
         }
         let changed = self.sync_from_page().map_err(to_err)?;
@@ -2874,6 +2986,11 @@ impl Runner {
         if let Some(reason) = self.blocker_of(&p).or(if p.page { None } else { Some("unknown_page") }) {
             self.handoff(reason, None).map_err(unavailable)?;
             return Err(ApplyError::bad_state(St::Handoff));
+        }
+        if self.captcha_on_form(&p) {
+            self.note_captcha(true);
+            let _ = self.drv().bring_to_front();
+            return Err(ApplyError::new(409, "captcha_waiting", "Complete the CAPTCHA in the auto-apply window first, then press Submit again."));
         }
         // A6: a multi-step form is sent only from its last page, by its final submit button.
         if self.adapter.steps().is_some() && !p.final_submit {

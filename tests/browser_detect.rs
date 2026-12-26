@@ -526,7 +526,7 @@ async fn the_test_launch_opens_and_closes_the_browser_and_waits_for_a_running_se
     assert_eq!(v["ok"], true);
     assert_eq!(h.ctl.launches(), before + 1);
     // A session holds the browser: the test is refused, nothing launched.
-    let app_id = mission(&h, "Demo-Robotics-Handoff", fake::GREENHOUSE_4002);
+    let app_id = mission(&h, "Demo-Robotics-Handoff", fake::GREENHOUSE_4003);
     let a = Tracker::load(h.store.clone()).unwrap().get(&app_id).cloned().unwrap();
     let sid = h.apply.start(&a).unwrap().session_id;
     wait_state(&h, &sid, St::Handoff);
@@ -547,7 +547,7 @@ async fn the_profile_reset_is_refused_during_a_session_and_removes_the_folder_af
     let profile = h.data.join("apply-browser");
     std::fs::create_dir_all(profile.join("Default")).unwrap();
     std::fs::write(profile.join("Default/Cookies"), b"demo").unwrap();
-    let app_id = mission(&h, "Demo-Robotics-Handoff", fake::GREENHOUSE_4002);
+    let app_id = mission(&h, "Demo-Robotics-Handoff", fake::GREENHOUSE_4003);
     let a = Tracker::load(h.store.clone()).unwrap().get(&app_id).cloned().unwrap();
     let sid = h.apply.start(&a).unwrap().session_id;
     wait_state(&h, &sid, St::Handoff);

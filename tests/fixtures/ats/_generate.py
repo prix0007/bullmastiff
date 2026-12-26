@@ -165,6 +165,11 @@ fieldset{border:0;padding:0;margin:0}
 #login_form{max-width:360px}
 """
 
+GH_CAPTCHA_CSS = """
+.g-recaptcha{width:304px;height:78px;border:1px solid #d3d3d3;border-radius:3px;background:#f9f9f9;display:flex;align-items:center;gap:12px;padding:0 12px;margin-top:16px;box-shadow:0 0 4px rgba(0,0,0,.08)}
+.g-recaptcha .box{width:24px;height:24px;border:2px solid #c1c1c1;border-radius:2px;background:#fff}
+"""
+
 GH_HIDDEN = (
     '<input type="hidden" name="utf8" value="&#x2713;">\n'
     '<input type="hidden" name="authenticity_token" value="fixture-not-a-real-token">\n'
@@ -989,6 +994,26 @@ write("generic/demo-robotics/apply-custom.html", page("Apply - Demo Robotics car
 </script>
 """))
 
+# A check in front of the page: the form appears once the person has completed it.
+write("generic/demo-robotics/job-check.html", page("Operations Analyst - Demo Robotics careers", GN_CSS + GH_CAPTCHA_CSS, f"""
+<main>
+<h1>Operations Analyst</h1>
+<div id="description">{jd_html("Operations Analyst")}</div>
+<div class="g-recaptcha" data-size="normal" data-sitekey="fixture-not-a-real-key" role="group" aria-label="CAPTCHA (fixture placeholder)"><span class="box" aria-hidden="true"></span><span>I'm not a robot</span></div>
+<form method="post" action="/ats/generic/demo-robotics/apply/submit" enctype="multipart/form-data" hidden>
+{gn_row("full_name", "Full name", "text", required=True)}{gn_row("email", "Email address", "email", required=True)}{gn_row("phone", "Phone", "tel")}
+<div class="actions"><button type="submit" class="primary">Submit application</button></div>
+</form>
+</main>
+<script>
+new MutationObserver(function (_, o) {{
+  if (document.querySelector('.g-recaptcha')) return;
+  document.querySelector('form').hidden = false;
+  o.disconnect();
+}}).observe(document.body, {{ childList: true, subtree: true }});
+</script>
+""", ld=jsonld("Operations Analyst", "DR-GN-0009")))
+
 # An application with no form element at all: its button sends what the boxes hold.
 write("generic/demo-robotics/apply-bare.html", page("Apply - Demo Robotics careers", GN_CSS, f"""
 <main>
@@ -1031,6 +1056,7 @@ rows = [
     ("Generic careers page: a three-step form (apply-agent-context)", "generic/demo-robotics/apply-steps.html"),
     ("Generic Workday-shaped job page, no form yet (apply-agent-context)", "generic/demo-robotics/job-workday.html"),
     ("Generic heavy app boot before the form (apply-agent-context)", "generic/demo-robotics/job-workday-boot.html"),
+    ("A check in front of the form", "generic/demo-robotics/job-check.html"),
     ("Navigator: a listing whose dialog offers ways to apply", "generic/demo-robotics/job-dialog.html"),
     ("Navigator: a listing whose way is oddly worded", "generic/demo-robotics/job-worded.html"),
     ("Navigator: a listing that embeds the job board's form", "generic/demo-robotics/job-embed.html"),

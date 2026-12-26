@@ -182,6 +182,8 @@ describe('the Activity row (D23)', () => {
     expect(applyBadge(needs())).toEqual({ variant: 'warning', text: 'Needs you', busy: false });
     expect(applyBadge({ ...needs(), state: 'handoff' })).toEqual({ variant: 'warning', text: 'Waiting for you', busy: false });
     expect(applyBadge(review())).toEqual({ variant: 'primary', text: 'Ready to submit', busy: false });
+    expect(applyBadge({ ...review(), captcha_waiting: true })).toEqual({ variant: 'warning', text: 'Needs you', busy: false });
+    expect(applyStepText({ ...review(), captcha_waiting: true })).toMatch(/^Complete the CAPTCHA in .+, then submit\.$/);
     expect(applyBadge(applyContract<ApplySnapshot>('session-submitted.json'))).toEqual({ variant: 'success', text: 'Sent', busy: false });
     expect(applyBadge(applyContract<ApplySnapshot>('session-failed.json'))).toEqual({ variant: 'danger', text: 'Failed', busy: false });
     expect(applyStepText(applyContract<ApplySnapshot>('session-failed.json'))).toBe("The listing didn't finish loading in 45 seconds.");

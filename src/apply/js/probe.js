@@ -27,6 +27,9 @@ function (arg) {
     || Array.from(document.querySelectorAll('.g-recaptcha')).some((el) => el.getAttribute('data-size') !== 'invisible' && visible(el))
     || anyVisible('.h-captcha, iframe[src*="hcaptcha.com"]')
     || anyVisible('.cf-turnstile, iframe[src*="challenges.cloudflare.com"]'));
+  // An open challenge (the picture puzzle) covers the page, unlike the box waiting on the form.
+  const onScreen = (el) => visible(el) && el.getBoundingClientRect().bottom > 0;
+  const challenge = Array.from(document.querySelectorAll('iframe[src*="recaptcha/api2/bframe"], iframe[title*="recaptcha challenge" i], iframe[src*="hcaptcha.com"][src*="frame=challenge"]')).some(onScreen);
   const login = anyVisible('input[type="password"]') || /\/(login|signin|sign_in|sso|auth)(\/|$)/i.test(location.pathname);
   const mfa = !!document.querySelector('input[autocomplete="one-time-code"]')
     || Array.from(document.querySelectorAll('label')).some((l) => visible(l) && /verification code|one-time (pass)?code|two-factor|2fa/i.test(l.innerText || ''));
@@ -91,6 +94,9 @@ function (arg) {
     // A text marker ("thank you for applying") may also be in the job description: it confirms
     // only once the form is gone. URL and selector markers count either way.
     confirmation: (arg.confirmation || []).some((m) => !(m.kind === 'text' && page) && matches(m)),
-    captcha, login: login || (signUp && !!arg.step), mfa, bot_check, site_errors: site_errors.slice(0, 20),
+    captcha,
+    // Only a box on the application form: everything else can be filled in first.
+    captcha_box: captcha && page && !weak && !challenge && !login && !mfa && !bot_check,
+    login: login || (signUp && !!arg.step), mfa, bot_check, site_errors: site_errors.slice(0, 20),
   };
 }

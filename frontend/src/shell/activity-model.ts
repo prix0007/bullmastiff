@@ -47,6 +47,7 @@ export function applyBadge(s: ApplySnapshot): { variant: ApplyBadgeVariant; text
     case 'submitting':
       return { variant: 'primary', text: 'Sending', busy: true };
     case 'review':
+      if (s.captcha_waiting) return { variant: 'warning', text: 'Needs you', busy: false };
       return { variant: 'primary', text: 'Ready to submit', busy: false };
     case 'needs_input':
       return { variant: 'warning', text: 'Needs you', busy: false };
@@ -64,6 +65,7 @@ export function applyBadge(s: ApplySnapshot): { variant: ApplyBadgeVariant; text
 /** The Activity row's step line. */
 export function applyStepText(s: ApplySnapshot): string {
   if (s.state === 'failed' || s.state === 'cancelled') return s.error?.message ?? s.step;
+  if (s.state === 'review' && s.captcha_waiting) return `Complete the CAPTCHA in ${browserName()}, then submit.`;
   if (s.state === 'review' || s.state === 'needs_input') return `${s.counts.filled} filled · ${s.blocking.length} need you · ${s.counts.skipped} skipped`;
   if (s.state === 'handoff') return `${BrowserName()} is waiting for you.`;
   if (s.state === 'submitted') return s.result?.needs_mark_applied ? 'Mark it as Applied?' : `Application sent to ${s.company}`;

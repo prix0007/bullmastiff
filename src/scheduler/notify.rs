@@ -61,6 +61,18 @@ pub fn reply_notice(mission: &str, app_id: &str) -> Native {
     Native { title: "New reply".into(), body: mission.into(), app_id: Some(app_id.into()) }
 }
 
+/// A CAPTCHA only the user can do, naming the company. `on_form`: the rest is filled in.
+pub fn captcha_notice(company: &str, app_id: &str, on_form: bool, sending: bool) -> Native {
+    let body = if sending {
+        "Complete the CAPTCHA in the auto-apply window to finish sending."
+    } else if on_form {
+        "Complete the CAPTCHA in the auto-apply window, then check the form and press Submit."
+    } else {
+        "Complete the CAPTCHA in the auto-apply window. Auto-apply then carries on."
+    };
+    Native { title: format!("{company} needs you"), body: body.into(), app_id: Some(app_id.into()) }
+}
+
 /// "Moved to <status>" naming the mission (a Gmail reply moved it in the pipeline).
 pub fn status_notice(status: &str, mission: &str, app_id: &str) -> Native {
     Native { title: format!("Moved to {status}"), body: mission.into(), app_id: Some(app_id.into()) }
