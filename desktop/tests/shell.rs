@@ -59,6 +59,17 @@ fn dangerous_schemes_are_blocked() {
     }
 }
 
+/// Tauri's drag handler is on by default and swallows every drop on a Mac, so the pipeline board and
+/// the resume drop area need it off. With it off, a file dropped elsewhere must not replace the app.
+#[test]
+fn the_page_gets_its_own_drags_and_a_stray_file_opens_nothing() {
+    let src = std::fs::read_to_string(crate_dir().join("src/lib.rs")).unwrap();
+    let guard = src.split("fn guard_webview").nth(1).expect("guard_webview");
+    let body = guard.split("\n}\n").next().unwrap();
+    assert!(body.contains(".disable_drag_drop_handler()"), "every app window turns Tauri's drag handler off");
+    assert_eq!(nav("file:///Users/jordan/Desktop/resume.pdf"), Nav::Block);
+}
+
 #[test]
 fn blob_downloads_from_our_origin_are_allowed() {
     // The HUD saves exports with <a download href="blob:..."> (frontend/src/lib/save-file.ts).

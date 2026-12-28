@@ -849,6 +849,10 @@ fn guard_webview<'a>(
     let (nav_app, nav_origin) = (app.clone(), origin.clone());
     let (win_app, win_origin) = (app.clone(), origin.clone());
     builder
+        // Tauri's own drag handler answers every drag as handled, so the page never gets the drop:
+        // no pipeline card could be moved and no resume dropped. The app doesn't use its events, and
+        // a file dropped elsewhere on the page is a `file:` navigation, which the policy blocks.
+        .disable_drag_drop_handler()
         .on_navigation(move |url| match policy::navigation(url, lock(&nav_origin).as_deref()) {
             Nav::Allow => true,
             Nav::OpenExternally => {
