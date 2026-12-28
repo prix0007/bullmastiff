@@ -11,6 +11,13 @@ The version lives in `Cargo.toml`; `desktop/Cargo.toml`, `frontend/package.json`
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-29
+
+### Fixed
+
+- Dragging works in the Mac app: pipeline cards move between columns, and a resume can be dropped on the
+  upload area. Before, the app's window swallowed every drop.
+
 ## [0.2.1] - 2026-12-27
 
 ### Changed
