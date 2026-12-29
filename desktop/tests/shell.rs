@@ -59,6 +59,16 @@ fn dangerous_schemes_are_blocked() {
     }
 }
 
+/// The opener plugin's click script is on by default. It cancels every `target=_blank` click and
+/// calls the shell instead, which the HUD's origin has no permission for, so no link opened.
+#[test]
+fn the_opener_plugin_leaves_link_clicks_to_the_window_policy() {
+    let src = std::fs::read_to_string(crate_dir().join("src/lib.rs")).unwrap();
+    assert!(src.contains("tauri_plugin_opener::Builder::new().open_js_links_on_click(false).build()"));
+    assert!(!src.contains("tauri_plugin_opener::init()"), "init() turns the click script on");
+    assert_eq!(policy::new_window(&Url::parse("https://jobs.example.com/1").unwrap(), Some(ORIGIN)), policy::NewWindow::OpenExternally);
+}
+
 /// Tauri's drag handler is on by default and swallows every drop on a Mac, so the pipeline board and
 /// the resume drop area need it off. With it off, a file dropped elsewhere must not replace the app.
 #[test]

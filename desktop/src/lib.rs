@@ -664,7 +664,10 @@ pub fn run() {
     let app = tauri::Builder::default()
         // First: a second launch focuses this one and exits.
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| show_main(app)))
-        .plugin(tauri_plugin_opener::init())
+        // Without the plugin's own click script: it cancels every new-tab link and asks the shell to
+        // open it, which the HUD's origin isn't allowed to do, so no link opened. `guard_webview`
+        // decides where links go.
+        .plugin(tauri_plugin_opener::Builder::new().open_js_links_on_click(false).build())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
         // Open at login (off by default): a LaunchAgent that starts the app hidden in the menu bar.
@@ -856,7 +859,7 @@ fn guard_webview<'a>(
         .on_navigation(move |url| match policy::navigation(url, lock(&nav_origin).as_deref()) {
             Nav::Allow => true,
             Nav::OpenExternally => {
-                let _ = nav_app.opener().open_url(url.as_str(), None::<&str>);
+                open_externally(&nav_app, url);
                 false
             }
             Nav::Block => false,
@@ -865,7 +868,7 @@ fn guard_webview<'a>(
             match policy::new_window(&url, lock(&win_origin).as_deref()) {
                 policy::NewWindow::Viewer => open_viewer(&win_app, &win_origin, url),
                 policy::NewWindow::OpenExternally => {
-                    let _ = win_app.opener().open_url(url.as_str(), None::<&str>);
+                    open_externally(&win_app, &url);
                 }
                 policy::NewWindow::Block => {}
             }
@@ -896,6 +899,13 @@ fn guard_webview<'a>(
             }
             true
         })
+}
+
+/// A web link, in the system browser. A failure is logged without the address.
+fn open_externally(app: &AppHandle, url: &url::Url) {
+    if let Err(e) = app.opener().open_url(url.as_str(), None::<&str>) {
+        eprintln!("Bullmastiff: couldn't open a link in the browser: {e}");
+    }
 }
 
 /// One of our pages "in a new tab" (a PDF, a screenshot): its own window on the same origin, which

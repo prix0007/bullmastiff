@@ -11,6 +11,13 @@ The version lives in `Cargo.toml`; `desktop/Cargo.toml`, `frontend/package.json`
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-29
+
+### Fixed
+
+- Links open in the Mac app: job listings and other sites in your browser, and PDFs and screenshots in
+  their own window. Before, clicking one did nothing.
+
 ## [0.2.2] - 2026-12-29
 
 ### Fixed
